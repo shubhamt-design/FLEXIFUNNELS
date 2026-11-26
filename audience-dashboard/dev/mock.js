@@ -92,7 +92,9 @@
         var lbl = ['12 NOV', '11 NOV', '10 NOV', '9 NOV', '07 NOV'][i] + ' 2026 10 Mins Workshop ';
         return { date: d, tabs: kinds.map(function (k) { return { name: lbl + k[0], label: '10 Mins Workshop ' + k[0], kind: k[1], rows: k[2] - i * 37, usable: true }; }) };
       });
-      return wait({ sheetName: 'Active Campaign List Upload 11 - 2026', sheetUrl: '#', days: days, other: [{ name: 'Attendees 21 Oct-11 Nov (no buyers, unique)', label: 'Attendees 21 Oct-11 Nov (no buyers, unique)', kind: 'attended (no buyers)', rows: 7999, usable: true }] }, 700);
+      days.forEach(function (d) { d.tabs.forEach(function (t) { t.src = 'past'; t.key = 'past::' + t.name; }); });
+      days.unshift({ date: '2026-11-25', tabs: kinds.map(function (k) { var n = '25 NOV 2026 10 Mins Workshop ' + k[0]; return { name: n, label: '10 Mins Workshop ' + k[0], kind: k[1], rows: k[2] + 300, usable: true, src: 'past12', key: 'past12::' + n }; }) });
+      return wait({ sheets: [{ name: 'Active Campaign List Upload 11 - 2026', url: '#' }, { name: 'Active Campaign List Upload 12 - 2026', url: '#' }], sheetName: 'Active Campaign List Upload 11 - 2026', sheetUrl: '#', days: days, other: [{ name: 'Attendees 21 Oct-11 Nov (no buyers, unique)', label: 'Attendees 21 Oct-11 Nov (no buyers, unique)', kind: 'attended (no buyers)', rows: 7999, usable: true }] }, 700);
     },
     getLiveList: function (names) {
       var past = names.filter(function (n) { return n.src === 'past'; }).length;

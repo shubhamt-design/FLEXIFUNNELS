@@ -54,7 +54,7 @@
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
       <div>
         <h2>Past webinar lists</h2>
-        <p class="hint" style="margin:0">From <a id="pvSheet" href="#" target="_blank" rel="noopener">the past webinar sheet ↗</a>. Tick lists to add to the reminder list — everything is combined and cleaned together.</p>
+        <p class="hint" style="margin:0">From <span id="pvSheet">the past webinar sheets</span>. Tick lists to add to the reminder list — everything is combined and cleaned together.</p>
       </div>
       <button class="btn small" id="pvLoad">↻ Refresh</button>
     </div>
@@ -175,7 +175,8 @@
 
   function pastTabs() {
     var m = {};
-    if (V.past) { V.past.days.forEach(function (d) { d.tabs.forEach(function (t) { m[t.name] = t; }); }); V.past.other.forEach(function (t) { m[t.name] = t; }); }
+    function k(t) { return t.key || ('past::' + t.name); }
+    if (V.past) { V.past.days.forEach(function (d) { d.tabs.forEach(function (t) { m[k(t)] = t; }); }); V.past.other.forEach(function (t) { m[k(t)] = t; }); }
     return m;
   }
   function renderPicked() {
@@ -191,7 +192,7 @@
       counts[s.key] = mine.length;
       if (mine.length) html += block(s.label, mine, m, function (k) { return splitKey(k).name; });
     });
-    if (past.length) html += block('Past webinar lists', past, pm, function (n) { return n; });
+    if (past.length) html += block('Past webinar lists', past, pm, function (k) { return splitKey(k).name; });
     a.$('lvPicked').innerHTML = html ? html + '<div class="tagline" style="margin-top:6px"><b>' + a.fmt(sum(live, m) + sum(past, pm)) + ' rows in total</b> before cleaning</div>' : 'Nothing selected yet.';
     a.$('lvGet').disabled = !(live.length || past.length);
     a.$('srcSwitch').querySelectorAll('[data-cnt]').forEach(function (el) { el.textContent = counts[el.getAttribute('data-cnt')] || ''; });
@@ -203,7 +204,9 @@
     if (!V.past) a.$('pvList').innerHTML = '<div class="empty"><span class="spin"></span> Reading past lists…</div>';
     return a.call('getPastLists', !!all || !!(V.past && V.past.all)).then(function (d) {
       V.past = d;
-      a.$('pvSheet').textContent = d.sheetName + ' ↗'; a.$('pvSheet').href = d.sheetUrl;
+      a.$('pvSheet').innerHTML = (d.sheets || [{ name: d.sheetName, url: d.sheetUrl }]).map(function (s) {
+        return '<a href="' + a.esc(s.url) + '" target="_blank" rel="noopener">' + a.esc(s.name) + ' ↗</a>';
+      }).join(' + ');
       var known = pastTabs(); V.pastPicked.forEach(function (n) { if (!known[n]) V.pastPicked.delete(n); });
       renderPast(); renderPicked();
     }).catch(function (e) { a.$('pvList').innerHTML = '<div class="empty">' + a.esc(a.errMsg(e)) + '</div>'; });
@@ -215,7 +218,8 @@
     var q = a.$('pvSearch').value.trim().toLowerCase();
     function keep(t) { return (!V.kind || t.kind === V.kind) && (!q || t.name.toLowerCase().indexOf(q) >= 0); }
     function row(t) {
-      return '<label class="sess-tab"><input type="checkbox" data-past="' + a.esc(t.name) + '"' + (V.pastPicked.has(t.name) ? ' checked' : '') + '>' +
+      var key = t.key || ('past::' + t.name);
+      return '<label class="sess-tab"><input type="checkbox" data-past="' + a.esc(key) + '"' + (V.pastPicked.has(key) ? ' checked' : '') + '>' +
         '<span class="lb" title="' + a.esc(t.name) + '">' + a.esc(t.label) + '</span><span class="ct">' + rowsTxt(t.rows) + ' rows</span></label>';
     }
     var days = V.past.days.map(function (d) { return { date: d.date, tabs: d.tabs.filter(keep) }; }).filter(function (d) { return d.tabs.length; });
@@ -283,7 +287,7 @@
     });
     a.$('lvGet').addEventListener('click', function () {
       var items = Array.from(V.picked).map(splitKey)
-        .concat(Array.from(V.pastPicked).map(function (n) { return { src: 'past', name: n }; }));
+        .concat(Array.from(V.pastPicked).map(splitKey));
       if (!items.length) return;
       var btn = this; a.busy(btn, true, 'Reading latest data…');
       a.call('getLiveList', items, a.$('lvPhoneOnly').checked).then(function (r) {
@@ -304,7 +308,7 @@
       var firstData = first && V.dataBy[first.src];
       var sess = firstData && firstData.sessions.filter(function (s) { return s.tabs.some(function (t) { return t.name === first.name; }); })[0];
       var names = keys;
-      var title = keys.length === 1 ? first.name : (sess && sess.title) || (keys.length ? 'Live list' : (np === 1 ? Array.from(V.pastPicked)[0] : np + ' past lists merged'));
+      var title = keys.length === 1 ? first.name : (sess && sess.title) || (keys.length ? 'Live list' : (np === 1 ? splitKey(Array.from(V.pastPicked)[0]).name : np + ' past lists merged'));
       if (np && names.length) title += ' + ' + np + ' past list' + (np > 1 ? 's' : '');
       var stamp = new Date(V.last.at);
       a.downloadCsv(title + ' – reminder ' + stamp.getDate() + '-' + (stamp.getMonth() + 1) + ' ' + stamp.getHours() + 'h' + ('0' + stamp.getMinutes()).slice(-2) + ' – ' + V.last.final,

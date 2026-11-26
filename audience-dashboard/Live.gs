@@ -4,8 +4,9 @@
  * LIVE: session tabs of each sheet in CONFIG.LIVE_SHEETS ("August 2026 UTM",
  *   "Sakshi 10 Min Data Sheet"), grouped by session
  *   (e.g. "... 10 Mins Busines" + "... 10 Mins Reg Team").
- * PAST: tabs of CONFIG.PAST_SHEET_ID ("Active Campaign List Upload 11 - 2026"),
- *   grouped by date (attended / pitch / non-pitch / missed).
+ * PAST: tabs of each sheet in CONFIG.PAST_SHEETS ("Active Campaign List Upload
+ *   11 - 2026", "… 12 - 2026"), all in one date list (attended / pitch /
+ *   non-pitch / missed).
  *
  * Speed: lists open from tab NAMES (one call per sheet). Only the newest
  * sessions are counted live; older tabs show the counts from the hourly
@@ -18,8 +19,14 @@ var FRESH_SESSIONS = 10;  // live sessions counted on every page open
 var FRESH_DAYS = 7;       // past-webinar dates counted on every page open
 
 /** Spreadsheet ID for a source key: 'past', a CONFIG.LIVE_SHEETS key, or 'live' (= the first live sheet). */
+/** Past-webinar sheets (older Code.gs had a single PAST_SHEET_ID). */
+function pastSheets_() {
+  return CONFIG.PAST_SHEETS || [{ key: 'past', id: CONFIG.PAST_SHEET_ID }];
+}
+
 function sheetIdFor_(src) {
-  if (src === 'past') return CONFIG.PAST_SHEET_ID;
+  var past = pastSheets_().filter(function (s) { return s.key === src; })[0];
+  if (past) return past.id;
   var live = CONFIG.LIVE_SHEETS.filter(function (s) { return s.key === src; })[0] || (src === 'live' ? CONFIG.LIVE_SHEETS[0] : null);
   if (!live) throw new Error('Unknown sheet: ' + src);
   return live.id;
@@ -27,7 +34,7 @@ function sheetIdFor_(src) {
 
 function allSources_() {
   return CONFIG.LIVE_SHEETS.map(function (s) { return { key: s.key, id: s.id }; })
-    .concat([{ key: 'past', id: CONFIG.PAST_SHEET_ID }]);
+    .concat(pastSheets_().map(function (s) { return { key: s.key, id: s.id }; }));
 }
 
 /** The live sheets, for the switch on the Live sessions page. */
@@ -141,10 +148,27 @@ function getLiveSessions(src, all) {
 /* Past webinar lists                                                   */
 /* ------------------------------------------------------------------ */
 
-/** Past lists grouped by date, newest first. The newest FRESH_DAYS dates are counted live; all=true counts every tab. */
+/**
+ * Past lists of all past-webinar sheets in one date list, newest first. Each
+ * tab carries `src` (its sheet) and `key` ("src::tab name"). The newest
+ * FRESH_DAYS dates of each sheet are counted live; all=true counts every tab.
+ */
 function getPastLists(all) {
   guard_();
-  var ss = SpreadsheetApp.openById(CONFIG.PAST_SHEET_ID);
+  var byDate = {}, other = [], sheets = [];
+  pastSheets_().forEach(function (p) {
+    var one = pastListsOf_(p, all);
+    sheets.push({ name: one.sheetName, url: one.sheetUrl });
+    one.days.forEach(function (d) { (byDate[d.date] = byDate[d.date] || []).push.apply(byDate[d.date], d.tabs); });
+    other = other.concat(one.other);
+  });
+  var days = Object.keys(byDate).sort().reverse().map(function (d) { return { date: d, tabs: byDate[d] }; });
+  return { sheets: sheets, sheetName: sheets.map(function (s) { return s.name; }).join(' + '),
+    sheetUrl: sheets[0] && sheets[0].url, days: days, other: other, all: !!all };
+}
+
+function pastListsOf_(p, all) {
+  var ss = SpreadsheetApp.openById(p.id);
   var names = ss.getSheets().map(function (s) { return s.getName(); });
   var g = groupByDate(names, new Date().getFullYear());
   var freshNames = [];
@@ -154,6 +178,7 @@ function getPastLists(all) {
   function withRows(t) {
     var x = info[t.name] ? { rows: info[t.name].rows, usable: !!info[t.name].cols } : cachedCount_(counts, t.name);
     t.rows = x.rows; t.usable = x.usable && x.rows !== 0; t.cached = !info[t.name];
+    t.src = p.key; t.key = p.key + '::' + t.name;
     return t;
   }
   var days = g.days.map(function (d) { return { date: d.date, tabs: d.tabs.map(withRows).filter(function (t) { return t.usable; }) }; })

@@ -26,7 +26,11 @@ var CONFIG = {
     { key: 'aug', label: 'August 2026 UTM', id: '1M-1GJ_W6xyTehUH_o_uikYy49rp-SP_WUsxmBNNR_Wo' },
     { key: 'sakshi', label: 'Sakshi 10 Min Data Sheet', id: '1t-I5_smVN1ETlVTu3y-eqU45p6dons7i5aojg1uSrBM' }
   ],
-  PAST_SHEET_ID: '1xQEivSCmMv4WBpN8fqlLrisj8EXJBy0YLXzWAX58NhI', // "Active Campaign List Upload 11 - 2026": past webinar lists
+  // Past-webinar sheets (attended / pitch / non-pitch / missed tabs per webinar). Add a sheet by adding a line.
+  PAST_SHEETS: [
+    { key: 'past', id: '1xQEivSCmMv4WBpN8fqlLrisj8EXJBy0YLXzWAX58NhI' },   // Active Campaign List Upload 11 - 2026
+    { key: 'past12', id: '1Ett6FqSVxHTxg_YbfVjXGVEdGr8w_Zjf9W9hsKl5SLQ' }  // Active Campaign List Upload 12 - 2026
+  ],
   SOURCE_SEARCH: 'UTM',                // lead sheets: every spreadsheet with this in its name
   IGNORE_EMAIL_DOMAINS: ['flexifunnels.com'], // test / staff entries skipped when pulling leads
   APP_TITLE: 'Audience Dashboard'
