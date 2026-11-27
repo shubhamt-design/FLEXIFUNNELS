@@ -414,7 +414,7 @@ table.tbl .muted { color: var(--text-3); font-size: 12px; }
 <script>
 (function () {
   'use strict';
-  var CHUNK = 4000;
+  var CHUNK = 2500;
   var SERIES = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6', '--s7'];
   var S = { audiences: [], parsed: null, lastBuild: null };
 
@@ -746,7 +746,15 @@ table.tbl .muted { color: var(--text-3); font-size: 12px; }
       function next() {
         if (i >= rows.length) return Promise.resolve();
         var chunk = rows.slice(i, i + CHUNK);
-        return call('appendUpload', staging, chunk).then(function () {
+        // a timed-out chunk is sent again (a chunk that arrived twice is de-duplicated anyway)
+        function send(tries) {
+          return call('appendUpload', staging, chunk).catch(function (e) {
+            if (tries >= 3) throw e;
+            $('upStatus').textContent = 'Google was slow, retrying…';
+            return new Promise(function (r) { setTimeout(r, 3000 * (tries + 1)); }).then(function () { return send(tries + 1); });
+          });
+        }
+        return send(0).then(function () {
           i += chunk.length;
           bar.style.width = Math.max(2, Math.round(i / rows.length * 85)) + '%';
           $('upStatus').textContent = 'Uploaded ' + fmt(i) + ' of ' + fmt(rows.length) + ' rows…';

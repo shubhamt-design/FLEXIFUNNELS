@@ -385,38 +385,56 @@ function cellLimitHint_(e) {
 }
 
 /**
- * One-time clean-up (run from the editor):
+ * Clean-up (run from the editor; run again if it says it is not finished):
  *  - trims every tab of the data sheet and the Used-leads sheet to the columns /
  *    rows it actually uses (Google counts empty cells towards the 10M limit);
  *  - deletes leftover EMPTY tabs that no audience uses (failed uploads/pulls);
  *  - lists contacts marked as used by a batch that never finished, as a batch
  *    named "Unfinished pull …" so it can be released or added to Audiences.
- * Nothing with data is deleted.
+ * Nothing with data is deleted. Works in steps of ~4 minutes and remembers
+ * which tabs are done, so a very large sheet never runs out of time.
  */
 function repairStorage() {
   var user = guard_();
   var lock = LockService.getScriptLock();
   lock.waitLock(300000);
+  var props = PropertiesService.getScriptProperties(), started = Date.now(), BUDGET = 240000;
   try {
-    var ss = db_(), report = { cellsBefore: 0, cellsAfter: 0, emptyTabsDeleted: [], unfinishedBatches: [] };
+    var ss = db_(), report = { finished: false, tabsDone: 0, tabsLeft: 0, emptyTabsDeleted: [], unfinishedBatches: [], cellsAfter: 0 };
+    var done = JSON.parse(props.getProperty('REPAIR_DONE') || '{}');
     var metaNames = {};
     readMeta_().forEach(function (r) { metaNames[r[M.NAME]] = true; });
-    var cells = function (sh) { return sh.getMaxRows() * sh.getMaxColumns(); };
-    ss.getSheets().forEach(function (sh) { report.cellsBefore += cells(sh); });
-    ss.getSheets().forEach(function (sh) {
-      var name = sh.getName(), system = name.charAt(0) === '_' && name.indexOf(STAGING_PREFIX) !== 0;
-      if (!system && !metaNames[name] && sh.getLastRow() <= 1 && ss.getSheets().length > 1) {
-        ss.deleteSheet(sh); report.emptyTabsDeleted.push(name); return;
+    var tabs = ss.getSheets();
+    for (var i = 0; i < tabs.length; i++) {
+      var sh = tabs[i], name = sh.getName();
+      if (done[name]) { report.tabsDone++; continue; }
+      if (Date.now() - started > BUDGET) { report.tabsLeft = tabs.length - i; break; }
+      var system = name.charAt(0) === '_' && name.indexOf(STAGING_PREFIX) !== 0;
+      try {
+        if (!system && !metaNames[name] && sh.getLastRow() <= 1 && ss.getSheets().length > 1) {
+          withRetry_(function () { ss.deleteSheet(sh); });
+          report.emptyTabsDeleted.push(name);
+        } else {
+          var cols = name === META_TAB ? META_HEADER.length : name === BATCHES_TAB ? BATCHES_HEADER.length
+            : name === SOURCES_TAB ? SOURCES_HEADER.length : name === LOG_TAB ? 4 : metaNames[name] ? 3 : 0;
+          withRetry_(function () { trimSheet_(sh, cols); });
+        }
+        done[name] = 1; report.tabsDone++;
+      } catch (e) {
+        report.tabsLeft = tabs.length - i;   // Google too slow right now: stop, the next run continues here
+        break;
       }
-      var cols = name === META_TAB ? META_HEADER.length : name === BATCHES_TAB ? BATCHES_HEADER.length
-        : name === SOURCES_TAB ? SOURCES_HEADER.length : name === LOG_TAB ? 4 : metaNames[name] ? 3 : 0;
-      trimSheet_(sh, cols);
-    });
-    ss.getSheets().forEach(function (sh) { report.cellsAfter += cells(sh); });
-    storeCells_(ss.getId(), true);
+    }
+    props.setProperty('REPAIR_DONE', JSON.stringify(done));
+    if (report.tabsLeft) {
+      report.message = 'NOT FINISHED YET: ' + report.tabsLeft + ' tabs left. Run repairStorage again to continue.';
+      Logger.log(report.message);
+      log_(user, 'Repairing storage', report.tabsDone + ' tabs done, ' + report.tabsLeft + ' left');
+      return report;
+    }
 
     var used = usedSheet_();
-    trimSheet_(used, USED_HEADER.length);
+    withRetry_(function () { trimSheet_(used, USED_HEADER.length); });
     // contacts of pulls that never finished (no row in _Batches)
     var bs = ss.getSheetByName(BATCHES_TAB), known = {};
     if (bs.getLastRow() > 1) bs.getRange(2, 1, bs.getLastRow() - 1, 1).getValues().forEach(function (r) { known[r[0]] = true; });
@@ -429,8 +447,12 @@ function repairStorage() {
       bs.appendRow([id, name, orphan[id].sheet, '', orphan[id].count, new Date(), user, '']);
       report.unfinishedBatches.push(name + ' (' + orphan[id].count + ' contacts)');
     });
-    log_(user, 'Repaired storage', 'cells ' + report.cellsBefore + ' → ' + report.cellsAfter + '; empty tabs deleted: ' +
-      report.emptyTabsDeleted.length + '; unfinished pulls found: ' + report.unfinishedBatches.length);
+    report.cellsAfter = storeCells_(ss.getId(), true);
+    report.finished = true;
+    report.message = 'FINISHED. The data sheet now uses ' + report.cellsAfter + ' of 10,000,000 cells.';
+    props.deleteProperty('REPAIR_DONE');
+    log_(user, 'Repaired storage', report.message + ' Empty tabs deleted: ' + report.emptyTabsDeleted.length +
+      '; unfinished pulls found: ' + report.unfinishedBatches.length);
     Logger.log(JSON.stringify(report, null, 2));
     return report;
   } finally {

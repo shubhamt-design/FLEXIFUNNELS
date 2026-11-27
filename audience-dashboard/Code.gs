@@ -151,8 +151,10 @@ function appendUpload(stagingTab, rows) {
   var sh = audienceSheet_(stagingTab);
   if (!sh) throw new Error('Upload expired, please upload the file again.');
   var clean = rows.map(function (r) { return [str_(r[0]), str_(r[1]), str_(r[2])]; });
-  ensureRows_(sh, sh.getLastRow() + clean.length);
-  sh.getRange(sh.getLastRow() + 1, 1, clean.length, 3).setValues(clean);
+  withRetry_(function () {
+    ensureRows_(sh, sh.getLastRow() + clean.length);
+    sh.getRange(sh.getLastRow() + 1, 1, clean.length, 3).setValues(clean);
+  });
   return clean.length;
 }
 
@@ -166,7 +168,7 @@ function finishUpload(stagingTab, name, source) {
     var ss = db_();
     var staging = audienceSheet_(stagingTab);
     if (!staging) throw new Error('Upload expired, please upload the file again.');
-    var raw = staging.getLastRow() ? staging.getRange(1, 1, staging.getLastRow(), 3).getValues() : [];
+    var raw = staging.getLastRow() ? withRetry_(function () { return staging.getRange(1, 1, staging.getLastRow(), 3).getValues(); }) : [];
     staging.getParent().deleteSheet(staging);
 
     var cleaned = cleanAndDedupe(raw, CONFIG.COUNTRY_CODE);
@@ -177,8 +179,10 @@ function finishUpload(stagingTab, name, source) {
       name: name, uploaded: raw.length, duplicates: cleaned.duplicates, invalid: cleaned.invalid,
       buyers: noBuyers.removed, saved: noBuyers.rows.length, withPhone: countPhones_(noBuyers.rows)
     };
-    ss.getSheetByName(META_TAB).appendRow([name, stats.saved, stats.withPhone, stats.uploaded,
-      stats.duplicates, stats.invalid, stats.buyers, source || '', new Date(), user]);
+    withRetry_(function () {
+      ss.getSheetByName(META_TAB).appendRow([name, stats.saved, stats.withPhone, stats.uploaded,
+        stats.duplicates, stats.invalid, stats.buyers, source || '', new Date(), user]);
+    });
     log_(user, 'Uploaded audience', name + ': ' + stats.uploaded + ' rows → ' + stats.saved +
       ' saved (' + stats.duplicates + ' duplicates, ' + stats.invalid + ' invalid, ' + stats.buyers + ' buyers/opt-outs removed)');
     return stats;

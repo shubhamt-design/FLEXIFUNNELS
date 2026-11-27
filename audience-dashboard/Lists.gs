@@ -250,7 +250,7 @@ function readAudience_(name) {
   if (findMetaRow_(name) < 0) throw new Error('Audience not found: ' + name);
   var sh = audienceSheet_(name);
   if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues()
+  return withRetry_(function () { return sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues(); })
     .map(function (r) { return [str_(r[0]), str_(r[1]), str_(r[2])]; });
 }
 
@@ -262,8 +262,12 @@ function writeAudienceTab_(name, rows, replace) {
   sh.clearContents();
   sh.getRange('A:C').setNumberFormat('@');
   var data = [['Name', 'Email', 'Phone']].concat(rows);
-  ensureRows_(sh, data.length);
-  sh.getRange(1, 1, data.length, 3).setValues(data);
+  withRetry_(function () { ensureRows_(sh, data.length); });
+  // write in blocks: one huge write is what most often times out
+  for (var i = 0; i < data.length; i += 5000) {
+    var block = data.slice(i, i + 5000);
+    withRetry_(function () { sh.getRange(i + 1, 1, block.length, 3).setValues(block); });
+  }
   sh.setFrozenRows(1);
   // Trim spare rows so big audiences don't waste the sheet's cell limit.
   var extra = sh.getMaxRows() - data.length;

@@ -11,6 +11,22 @@
 
 var STORE_LIMIT = 9000000;    // start a new spreadsheet before Google's 10,000,000-cell limit
 var STORE_MARGIN = 50000;     // room kept free for system tabs, logs, uploads in progress
+var STORE_MAX_TABS = 120;     // a spreadsheet with very many tabs gets slow ("Service Spreadsheets timed out")
+
+/**
+ * Run fn(); if Google answers with a temporary error (timeout, "service
+ * error", "try again"), wait and try again (up to 3 more times).
+ */
+function withRetry_(fn) {
+  var waits = [2000, 5000, 10000];
+  for (var i = 0; ; i++) {
+    try { return fn(); } catch (e) {
+      var msg = String(e && e.message || e);
+      if (i >= waits.length || !/timed out|timeout|service error|internal error|try again|temporarily|unavailable/i.test(msg)) throw e;
+      Utilities.sleep(waits[i]);
+    }
+  }
+}
 
 /** IDs of all storage spreadsheets: the main data sheet first, then Data 2, 3 … */
 function storeIds_() {
@@ -60,8 +76,10 @@ function audienceSheet_(name) {
 function storeForNew_(rows) {
   var need = (rows + 2) * 3 + STORE_MARGIN;
   var ids = storeIds_(), id = ids[ids.length - 1];
-  if (storeCells_(id) + need <= STORE_LIMIT) return SpreadsheetApp.openById(id);
-  if (storeCells_(id, true) + need <= STORE_LIMIT) return SpreadsheetApp.openById(id); // recount once to be sure
+  var last = SpreadsheetApp.openById(id);
+  var light = last.getSheets().length < STORE_MAX_TABS;       // too many tabs = slow: start a fresh sheet
+  if (light && storeCells_(id) + need <= STORE_LIMIT) return last;
+  if (light && storeCells_(id, true) + need <= STORE_LIMIT) return last; // recount once to be sure
   var ss = SpreadsheetApp.create('Audience Dashboard – Data ' + (ids.length + 1));
   var props = PropertiesService.getScriptProperties();
   props.setProperty('STORE_IDS', JSON.stringify(ids.slice(1).concat([ss.getId()])));
@@ -71,7 +89,7 @@ function storeForNew_(rows) {
   first.getRange(1, 1).setValue('Audience tabs that did not fit in the main data sheet. Managed by the Audience Dashboard.');
   trimSheet_(first, 1);
   storeCells_(ss.getId(), true);
-  try { log_('system', 'New storage sheet', ss.getName() + ' created because the previous one was nearly full'); } catch (e) {}
+  try { log_('system', 'New storage sheet', ss.getName() + ' created because the previous one was nearly full or had too many tabs'); } catch (e) {}
   return ss;
 }
 

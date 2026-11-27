@@ -297,4 +297,36 @@ assert.ok(!data2.getSheetByName('Overflow list'));
 const status = ctx.getStorageStatus();
 eq(status.map(x => x.name), ['Audience Dashboard – Data', 'Audience Dashboard – Data 2']);
 assert.ok(status[1].cells < 5000, 'Data 2 is tiny: ' + status[1].cells);
+// ---- Google timeouts ----
+// 1. a write that times out is retried: the upload still succeeds
+ctx.__failSetValues = 2;
+const upT = (function () { const id = ctx.startUpload('Timeout test'); ctx.appendUpload(id, [['T1', 't1@x.com', '9866666661'], ['T2', 't2@x.com', '9866666662']]); return ctx.finishUpload(id, 'Timeout test', 'test'); })();
+assert.strictEqual(upT.saved, 2);
+assert.strictEqual(ctx.__failSetValues, 0, 'both timeouts were absorbed by retries');
+eq(ctx.getAudienceRows('Timeout test').map(r => r[0]), ['T1', 'T2']);
+// a non-temporary error is NOT retried
+assert.throws(() => ctx.withRetry_(() => { throw new Error('Audience not found: x'); }), /Audience not found/);
+// 2. repairStorage that is interrupted continues where it stopped
+const dataNow = env.files[ctx.PropertiesService.getScriptProperties().getProperty('DB_ID')];
+dataNow.getSheets().forEach(t => { t.maxCols = 26; });
+let blocked = 'Web 3';
+dataNow.failTrim = name => name === blocked;
+const r1 = ctx.repairStorage();
+assert.strictEqual(r1.finished, false);
+assert.ok(r1.tabsLeft > 0 && /Run repairStorage again/.test(r1.message));
+const doneFirst = r1.tabsDone;
+blocked = null;
+const r2 = ctx.repairStorage();
+assert.strictEqual(r2.finished, true, r2.message);
+assert.ok(/FINISHED/.test(r2.message));
+assert.ok(dataNow.getSheets().every(t => t.maxCols <= 10), 'every tab trimmed after the second run');
+// 3. a storage sheet with too many tabs is not used for new audiences (it gets slow)
+const lastStoreId = JSON.parse(ctx.PropertiesService.getScriptProperties().getProperty('STORE_IDS')).slice(-1)[0];
+const lastStore = env.files[lastStoreId];
+for (let k = lastStore.getSheets().length; k < ctx.STORE_MAX_TABS; k++) { const t = lastStore.insertSheet('pad' + k); t.maxCols = 1; t.maxRows = 2; }
+ctx.getStorageStatus();
+(function () { const id = ctx.startUpload('Many tabs test'); ctx.appendUpload(id, [['U1', 'u1@x.com', '9877777771']]); return ctx.finishUpload(id, 'Many tabs test', 'test'); })();
+const holder = Object.values(env.files).find(f => f.getSheetByName('Many tabs test'));
+assert.notStrictEqual(holder.id, lastStoreId, 'went to a fresh storage sheet');
+assert.ok(/Data \d/.test(holder.name), holder.name);
 console.log('Server tests passed.');

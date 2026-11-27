@@ -21,6 +21,7 @@ function makeEnv(initial) {
     getDisplayValue() { return String(this.getValues()[0][0]); }
     getDisplayValues() { return this.getValues().map(r => r.map(String)); }
     setValues(v) {
+      if (ctx.__failSetValues > 0) { ctx.__failSetValues--; throw new Error('Service Spreadsheets timed out while accessing document with ID ' + this.sh.ss.id + '.'); }
       if (v.length !== this.nr || v[0].length !== this.nc) throw new Error('setValues size mismatch');
       if (this.r - 1 + this.nr > this.sh.maxRows) throw new Error('The coordinates of the range are outside the dimensions of the sheet.');
       v.forEach((row, i) => { const d = this.sh.data[this.r - 1 + i] = this.sh.data[this.r - 1 + i] || []; row.forEach((x, j) => { d[this.c - 1 + j] = x; }); });
@@ -33,7 +34,7 @@ function makeEnv(initial) {
   class Sheet {
     constructor(ss, name, data) { this.ss = ss; this.name = name; this.data = data || []; this.maxRows = Math.max(1000, this.data.length); this.maxCols = 26; this.id = Math.floor(Math.random() * 1e9); }
     getMaxColumns() { return this.maxCols; }
-    deleteColumns(start, n) { this.maxCols -= n; this.data.forEach(r => r.splice(start - 1, n)); }
+    deleteColumns(start, n) { if (this.ss.failTrim && this.ss.failTrim(this.name)) throw new Error('Service Spreadsheets timed out'); this.maxCols -= n; this.data.forEach(r => r.splice(start - 1, n)); }
     trim() { while (this.data.length && !(this.data[this.data.length - 1] || []).some(x => x !== '' && x != null)) this.data.pop(); }
     getName() { return this.name; } setName(n) { this.name = n; }
     getSheetId() { return this.id; } getParent() { return this.ss; }
@@ -77,11 +78,11 @@ function makeEnv(initial) {
         return { hasNext: () => i < list.length, next: () => { const f = list[i++]; return { getId: () => f.id, getName: () => f.name }; } }; },
     },
     MimeType: { GOOGLE_SHEETS: 'application/vnd.google-apps.spreadsheet', CSV: 'text/csv', PLAIN_TEXT: 'text/plain' },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = String(v); } }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; } }) },
     CacheService: { getScriptCache: () => ({ get: k => cacheStore[k] || null, put: (k, v) => { if (v.length > 100000) throw new Error('too big'); cacheStore[k] = v; } }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     Session: { getActiveUser: () => ({ getEmail: () => 'arman@flexifunnels.com' }) },
-    Utilities: { formatDate: (d) => 'T' + (ctx.__clock = (ctx.__clock || 0) + 1) },
+    Utilities: { formatDate: (d) => 'T' + (ctx.__clock = (ctx.__clock || 0) + 1), sleep: () => {} },
     ScriptApp: { getProjectTriggers: () => triggers, deleteTrigger: () => {}, newTrigger: h => ({ timeBased: () => ({ everyHours: () => ({ create: () => triggers.push({ getHandlerFunction: () => h }) }) }) }) },
     Logger: { log() {} },
     HtmlService: {},
