@@ -1,6 +1,6 @@
 # Sunday Meeting  
 
-**7:30 PM- Encore**
+**17:30 PM- Encore**
 
   - Replay to be processed and done
   - If not processed last Sunday, to be played.
@@ -9,7 +9,7 @@
   - Communication to be sent to missed aud instantly - **3 PM (Direct Zoom Reminder)**, 7:30 PM, 7 PM, 6 PM, 4:30 PM (3 hours left)  
       
   - Modify with different angles
-  -  Missed Aud from Live 
+  -  Missed Aud from Live ++\* 
   - 8:30 PM page to be updated for Tuesday.  
     Zoom & WhatsApp link to be given- 12 pm & 8:30 PM for Tuesday.  
       
@@ -121,7 +121,7 @@ All graphics - <https://drive.google.com/drive/folders/1hI0XpLc2rh2DLhG52XP2EYw4
 
   
 
-**Template Name** **-** pspmissed\_auidence
+**Template Name** **-** pspmissed\_auidence, missedtemp, missedtemp\_xf7cz,missedtempsession\_s87j2
 
 Media Drive Link: <https://drive.google.com/file/d/1m7dG4Oknd-vdTKJ-13R6ZEqn8J9Hz5UB/view?usp=drive_link>
 
@@ -161,7 +161,7 @@ Reply STOP to unsubscribe
 
   
 
-Or
+Or shorter version 
 
   
   
@@ -177,17 +177,21 @@ Or
   
   
 
-**4:30 PM**
+**4:30 PM** 
 
   
 
   
 
-Template Name-Cascacx\_ivvp5xxx\_hpscqd
+<https://drive.google.com/file/d/1inkTRXTjbIEOVzHryPQ5rLiFPqDJ70DI/view?usp=sharing> 
 
   
 
-**Picture \[\*turning your idea into an online business in just 10 minutes\!\*\]**
+Template Name-Cascacx\_ivvp5xxx\_hpscqd , maypromo1, cascacx, oldreminfer
+
+  
+
+**Picture \[turning your idea into an online business in just 10 minutes\!\]**
 
   
 
@@ -207,11 +211,11 @@ Topic: \[\***Launch Your Business Online in 10 Minutes\***\]
 
   
 
-\[🔗\***Register Now to watch the live build and get 2 days of free access to your own AI Business Launcher Tool\***:[ https://sb.flexifunnels.com/funnel-agent](https://sb.flexifunnels.com/funnel-agent) \]
+\[🔗 \*Register here\*: <https://cme.sh/Funnel-Build>   \]
 
   
 
-\[🚀 \***Watch us turn a real business idea into an online business in 10 minutes\***, then use your own AI Business Launcher Tool to start building yours alongside us\!\]
+\[🚀 \*You’ll watch a real idea go live, then get 2 days of access to the AI Business Launcher Tool (opens **{{day}} {{time}}**) to build yours alongside us\*.\]
 
   
 
@@ -273,7 +277,193 @@ Reply STOP to unsubscribe
 YES\! I've Registered
 
   
+
+**9 PM**
+
   
+  
+
+Template Name - pspmissed\_auidence, missedtemp\_xf7cz
+
+  
+
+Dear \[$FirstName, \***What if you could go from an idea to a LIVE online business in just 10 minutes?\*** 🚨\],
+
+  
+
+This is a reminder regarding your session, which is scheduled on \[\***3rd Nov (tomorrow) at 7:30 PM, Launch Your Business Online in 10 Minutes - Directly From Your Phone\***\].
+
+  
+
+\[Yesterday, 1500+ watched FlexiGenie turn an idea into a complete online business through just a conversation.\]
+
+  
+
+To confirm your attendance, click on **"Please Confirm Here"**.
+
+  
+
+\[No developers. No coding. No complicated tools. Just chat → your business goes LIVE. 🤯\]
+
+  
+
+\[👉 **REGISTER NOW**:[ https://cme.sh/Funnel-Build🔥](https://cme.sh/Funnel-Build%F0%9F%94%A5) **We’re showing it one more time plus you will get the FREE 2-day AI Business Launcher access starting tomorrow at 5:30 PM\!**\]
+
+  
+
+If you have already confirmed, you may ignore this message.
+
+For any assistance related to confirmation or joining the session, please reply to this message.
+
+  
+
+##### —Team Saurabh Bhatnagar
+
+Reply STOP to unsubscribe
+
+[Please Confirm Here](https://sb.flexifunnels.com/coaching-special1)
+
+YES\! I've Registered
+
+  
+
+**9 PM**
+
+  
+
+[**https://drive.google.com/file/d/1ETgNrk8FkCBzqSaRHYVOYUcpQ695PYj6/view?usp=sharing**](https://drive.google.com/file/d/1ETgNrk8FkCBzqSaRHYVOYUcpQ695PYj6/view?usp=sharing) 
+
+  
+
+**Imagine \[charging ₹80,000 for a funnel that takes you just 10 minutes to build.\]**
+
+  
+
+Dear \[$FirstName\],
+
+  
+
+\[Earlier, building one funnel for a client took a week - now it takes 10 minutes, just by chatting on your mobile.\]
+
+  
+
+\[I am showing a live demo of this brand-new **Funnel Builder Agent in our upcoming workshop** on 16th Aug | 11 AM. Grab your seat now:[ https://cme.sh/agenticfflaunch](https://cme.sh/agenticfflaunch) \]
+
+  
+
+\[**Product page, funnel, checkout, emails, split testing - all done through chat, live in hours**. \]
+
+  
+
+\[This means you can take on 20 clients a month instead of 4, at the same ₹80,000 per client.\]
+
+  
+
+For questions about this update, please reply to this message.
+
+  
+
+##### — Team FlexiFunnels
+
+[Confirm Your Seat](https://sb.flexifunnels.com/specialevent)
+
+  
+
+Dear \[$FirstName, **Imagine charging ₹80,000 for a funnel that takes you just 10 minutes to build.**\],
+
+  
+
+This is a reminder that your session is scheduled on \[**22nd Nov at 11 AM, with a live demo of our brand-new Funnel Builder Agent**\].
+
+  
+
+\[**A week's work per client, now done by chatting on your mobile: product page, funnel, checkout, emails and split testing.**\]
+
+  
+
+To confirm your attendance, tap the button below.
+
+  
+
+\[**That means taking on 20 clients a month instead of 4, at the same ₹80,000 per client. Grab your seat now:**[ https://cme.sh/Funnel-Build](https://cme.sh/Funnel-Build) \]
+
+  
+
+##### If you have already confirmed, you may ignore this message. For any assistance related to confirmation or joining the session, please reply to this message.
+
+— Team Saurabh Bhatnagar
+
+[Please Confirm Here](https://sb.flexifunnels.com/coaching-special1)
+
+YES\! I've Registered
+
+  
+  
+  
+
+**7.45 PM - Showup**
+
+  
+
+Template - showup\_reminder
+
+  
+
+<https://drive.google.com/file/d/1FgtuwX_Yn4xsyKE9oN7WKGuauKuIZvQM/view?usp=drive_link> 
+
+  
+
+Hi \[We're LIVE $FirstName 🔴 FREE GPT for all who join now only 25 more people can get\],
+
+  
+
+This is a quick reminder that your \[upcoming 10 Minutes Business Launch Event (1,800+ getting free) is Live.\]
+
+  
+
+Session Details: \[Join right now: https://sb.flexifunnels.com/genie-demo \]
+
+  
+
+\[Join live and get FREE Social Media Planner GPT, plan 30 days of posts in minutes. 💰 \]
+
+  
+
+\[You are losing the chance to earn up to ₹1 lakh/month managing social media for clients with the free giveaway.\]
+
+  
+
+\[Launch 6-9 figure automated online business in just 10 mins and session is almost housefull and only 25 more seats are extended. 🛑\]
+
+  
+
+We look forward to having you in the session\!
+
+  
+
+–Team FlexiFunnels
+
+  
+  
+
+# ALL Template -10min  
+
+  - 10minlivetemplate\_new - Image (Live)
+  - 10minlivetemplate - Image (Live)
+  - 10minlivetemplate\_new\_r9l0z - Video (Live), reminder10min\_kznpt\_91qrs 
+  - 10minremindertemplate - Image (zoom)1
+  - 10minremindertemplte - Image (zoom)
+  - 10minsunday8am - Image (community/zoom)
+  - aipromoremindernew2334\_9ke4q\_auaqt - Image (Community / zoom)
+  - Uisxuibxjabuixdemo- Image (Community / zoom)
+  - 10minreminder2cccc\_yfpvesss\_nwz44\_464sr - Video (Community / zoom)
+  - 10minreminder2cccc\_yfpvesss\_nwz44\_464sr\_wfby5 - Video (Community / Zoom)
+  - Qsazazazdemolive\_m0zma - Image ( Live)
+  - Newbusinessmosxd\_v9chjs - Video (zoom)
+  - 10minreminder2pmincome - Income
+  - 10minreminder2pmincome - Income
+  -   
+      
 
 # Tuesday 1daygap 7:30 PM-Aisensy  
 
@@ -310,19 +500,23 @@ Dear, \[$FirstName\]
 
   
 
-This is a quick reminder that your \[registered session on **"Flexi Genie - Launch Your Business Online in 10 Minutes\!" is happening on \[DATE\] at \[TIME\]**.\]
+This is a quick reminder that your \[registered session on **"\*Flexi Genie - Launch Your Business Online in 10 Minutes\!" is happening on {DATE} at {TIME}\***.\]
 
   
 
-Session Details: \[People inside the community are already discovering what happens when AI does the heavy lifting. **Join the community here:**🔗<https://sb.flexifunnels.com/private-community> \]
+Session Details: \[People inside the community are already discovering what happens when AI does the heavy lifting\]
 
   
 
-\[**Now it's your turn to see how a simple chat with Flexi Genie can turn an idea into a real online business**.**Plus, get FREE 2-day access to your own AI Business Launcher Tool, starting {{Date}} at 5:30 PM\!** \]
+\[\***Join the community here\*:** <https://sb.flexifunnels.com/genie-demo-comm> \]
 
   
 
-\[**Don't miss the LIVE build. Join the community here:**🔗<https://sb.flexifunnels.com/private-community> \]
+**\[**\***Now it's your turn to see how a simple chat with Flexi Genie can turn an idea into a real online business**.\*\]
+
+  
+
+\[\***Don't miss the LIVE build. Join the community here\*:** <https://sb.flexifunnels.com/genie-demo-comm> \]
 
   
 
@@ -352,7 +546,7 @@ Hi \[$FirstName\],
 
   
 
-This is a reminder for your upcoming \[**Launch where You can build your online Business in 10 Minutes - Directly From Your Phone | Live Build**\] session.
+This is a reminder for your upcoming \[\***Launch where You can build your online Business in 10 Minutes - Directly From Your Phone | Live Build\***\] session.
 
   
 
@@ -364,7 +558,7 @@ Date and time: \[**Tomorrow at 7:30 PM**\]
 
   
 
-\[We’re giving you exclusive **“Zero to One Crore”** training (Worth $497) for FREE. This alone has already helped 1,000+ beginners and creators generate real online income fast **(Reply below "INCOME" to grab your access)**\]
+\[We’re giving you exclusive \***“Zero to One Crore”\*** training (Worth $497) for FREE. This alone has already helped 1,000+ beginners and creators generate real online income fast \***(Reply below "INCOME" to grab your access)\***\]
 
   
 
@@ -388,7 +582,9 @@ INCOME
 
 **6 PM** 
 
-**Template -**  **10minreminder2cccc\_yfpvesss\_nwz44** 
+**Template -**  **10minreminder2cccc\_yfpvesss\_nwz44,**
+
+ 
 
 **Drive Link -** [**https://drive.google.com/file/d/1M5lMxxt9boiStZFG9u12vc7QF0d77xt-/view?usp=drive\_link**](https://drive.google.com/file/d/1M5lMxxt9boiStZFG9u12vc7QF0d77xt-/view?usp=drive_link) 
 
@@ -410,7 +606,7 @@ Date and time: \[**{{Date}} ( Tomorrow) at 7:30 PM** 🕰️\]
 
   
 
-\[🛠️ And you get your \***own AI tool tomorrow at 5:30 PM for Free to build a business live in 10 Minutes under my guidance\***. Join the community so you don’t miss any updates:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
+\[🛠️ Join the community so you don’t miss any updates:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
 
   
 
@@ -430,8 +626,6 @@ Team FlexiFunnels
 
 [Zoom Joining Link](https://cme.sh/ai-event-join)
 
-I am excited for my tool\!
-
 **================================================================**
 
   
@@ -442,14 +636,14 @@ I am excited for my tool\!
 
   
 
-**Template -** uisxuibxjabuixdemo 
+**Template -** uisxuibxjabuixdemo, session\_reminder 
 
 **Drive Link -** <https://drive.google.com/file/d/1fB7RZk44LmnZKj27PU72Tk1SX_ioJHEr/view?usp=drive_link>
 
   
   
 
-Hi \[**$FirstName\! At 5:30 PM today, you’ll unlock FREE access to our AI Business Builder Tool and build your own business LIVE with us, step by step**\],
+Hi \[**$FirstName\!**\],
 
   
 
@@ -489,78 +683,36 @@ We look forward to having you in the session\!
 
   
 
-**Webinar Day - 2:30 PM**
+**Webinar Day - 2:00 PM**
 
   
 
-**Template -** uisxuibxjabuixdemo
+**Template -** 10minreminder2pmincome
 
   
 
-  
-
-<https://drive.google.com/file/d/1-6_gdXDyr5wB7OEoy7tpGRVxxBRr2klQ/view?usp=sharing> 
+<https://drive.google.com/file/d/1eh5KY0Qi4eQCvUfNUK0EH9QXUzAx_OjH/view?usp=drive_link>
 
   
-
-Dear \[$FirstName\! 🚨 3 hours left before we send out logins\! Make sure you’ve signed up with the same email you used for the workshop, so your access reaches you on time\]
-
   
 
-This is a quick reminder that your \[**Flexi Genie Webinar is happening TONIGHT\!**\]
+Hi \[$FirstName\],
 
   
 
-Session Details: \[{{date & time}}\]
+This is a reminder for your upcoming \[\***Launch where You can build your online Business in 10 Minutes - Directly From Your Phone | Live Build\***\] session.
 
   
 
-\[See how Mayank built a complete **website in just 10 minutes** and showed it to his client during the session. No designer. No developer. Just **Flexi Genie**.\]
+Date and time: \[**Today at 7:30 PM**\]
 
   
 
-\[**Want to build like this? Join us tonight and see what you can create in 10 minutes**. Join our exclusive community for major updates:[ https://sb.flexifunnels.com/private-community](https://sb.flexifunnels.com/private-community) \]
+\[As part of your registration, session-related reference material is available.\]
 
   
 
-We look forward to having you in the session\!
-
-  
-
-—Team FlexiFunnels 
-
-  
-
------
-
- 5:30 PM - Tool Access
-
-Audience - All reg  
-Template - 10mintoolaccesstemp
-
-<https://drive.google.com/file/d/11ZDEvi74pNEvUq4j6ora6bsmYB8PvaEb/view?usp=sharing> 
-
-  
-
-  
-
-Hi \[$FirstName, 🚀 **Your FREE AI Business-Building Tool is LIVE\!**\],
-
-  
-
-This is a reminder for your upcoming \[**Launch Your Business Online in 10 Minutes**\] session.
-
-  
-
-Date and time: \[**Tonight at 7:30 PM** ( Before we go **LIVE in 2 hour, make sure you: ✅ Claim your access)**\]
-
-  
-
-\[👉 **Claim your FREE access here**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
-
-  
-
-\[✅ Sign up and log in ✅ **Keep the tool open and ready\! Claim your access now and be ready to BUILD with us at 7:30 PM IST**. 🚀\]
+\[We’re giving you exclusive \***“Zero to One Crore”\*** training (Worth $497) for FREE. This alone has already helped 1,000+ beginners and creators generate real online income fast \***(Reply below "INCOME" to grab your access)\***\]
 
   
 
@@ -576,6 +728,96 @@ Team FlexiFunnels
 
 ##### Reply STOP to unsubscribe.
 
+INCOME
+
+-----
+
+ 5:30 PM 
+
+Audience - All reg  
+Template - uisxuibxjabuixdemo 
+
+Graphic - 
+
+  
+
+Hi \[$FirstName\],
+
+  
+
+This is a quick reminder that your \[registered session **BUILD YOUR BUSINESS in 10 Minutes** is happening in 2hrs\]
+
+  
+
+Session Details: \[**Get your seat confirmation and session reminders directly on WhatsApp**.\]
+
+  
+
+\[👉 **Get your personal invite link**:[ https://wa.me/919156444522?text=Get%20my%20workshop%20reminders](https://wa.me/919156444522?text=Get%20my%20workshop%20reminders) \]
+
+  
+
+\[**Invite just 1 friend and unlock the $497 Marketing Automation Bundle FREE\!**\]
+
+  
+
+\[⚠️ The **session is LIVE only. No replay. Don’t miss the reminders\!**\]
+
+  
+
+We look forward to having you in the session\!
+
+  
+
+##### –Team FlexiFunnels
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+  
+
+Webinar day- 6:30 PM
+
+**Template - uisxuibxjabuixdemo\_zr6in - this Template is marketing for reference i’ve kept it** 
+
+Use these template instead - uisxuibxjabuixdemo, 10minreminder2cccc\_yfpvesss\_nwz44\_l1chp
+
+Graphic - 
+
+  
+
+Hi \[$FirstName ✅ **is your AI tool open?**\],
+
+  
+
+This is a quick reminder that your \[scheduled session **Launch Your Business Online in 10 Minutes is just 60 mins away.**\]
+
+  
+
+Session Details: \[**Date and time: Today at 7:30 PM IST, live in 60 minutes**\]
+
+  
+
+\[👉 **Here is the joining link**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+
+  
+
+\[👉 **Webinar ID**:  \]
+
+  
+
+\[⚠️**We build a business live and you build yours alongside us. Joining link**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) | Join on time at 7:15 PM.\]
+
+  
+
+We look forward to having you in the session\!
+
+  
+
+##### –Team FlexiFunnels
+
+[Here is Joining Link](https://sb.flexifunnels.com/genie-demo)
+
+  
   
 
 -----
@@ -608,11 +850,11 @@ Session Details: \[**Launch Your Business Online in 10 Minutes — Directly From
 
   
 
-\[**If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+\[👉 **Here is the joining link:** <https://sb.flexifunnels.com/genie-demo>\]
 
   
 
-\[👉 **Here is the joining link:** <https://sb.flexifunnels.com/genie-demo> |👉 **Webinar ID:** \]
+\[👉 **Webinar ID:** \]
 
   
 
@@ -700,7 +942,7 @@ Session topic: \[You can join if you are not there. **Showing it live, launching
 
   
 
-\[**760+ business people have already joined. If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+\[**760+ business people have already joined.**\]
 
   
 
@@ -742,7 +984,7 @@ This is a reminder for your \[registered session that is **LIVE RIGHT NOW** | Th
 
   
 
-Session topic: \[**The live 10 Minute Business Launch is happening, and don't miss this out\!. If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+Session topic: \[**The live 10 Minute Business Launch is happening now**\]
 
   
 
@@ -912,7 +1154,7 @@ Audience - Missed Audience
 
   
 
-Hi \[$FirstName\], I can see that you missed \[yesterday's session where we showed how to completely \***automate, build, and launch a business with phone in just 10 minutes**\*\]
+Hi \[$FirstName\], I can see that you missed \[yesterday's session where we showed how to completely \***automate, build, and launch a business with phone in just 10 minutes.**\*\]
 
   
 
@@ -920,7 +1162,7 @@ Could you please share the reason here?
 
   
 
-\[**\*Once I have it, I’ll share the next session invite so you can get started\***\]
+\[**\*Once I have it, I’ll share the next session invite so you can get started.\***\]
 
   
 
@@ -961,13 +1203,13 @@ Critical **Note (Non-Negotiable):** **
 
   
 
-**Template -** uisxuibxjabuixdemo 
+**Template -** uisxuibxjabuixdemo**, session\_reminder**
 
 **Drive Link -** [**https://drive.google.com/file/d/1fB7RZk44LmnZKj27PU72Tk1SX\_ioJHEr/view?usp=drive\_link**](https://drive.google.com/file/d/1fB7RZk44LmnZKj27PU72Tk1SX_ioJHEr/view?usp=drive_link) 
 
   
 
-Hi \[**$FirstName\! At 5:30 PM today, you’ll unlock FREE access to our AI Business Builder Tool and build your own business LIVE with us, step by step**\],
+Hi \[**$FirstName\!**\],
 
   
 
@@ -1010,7 +1252,7 @@ We look forward to having you in the session\!
 Missed Audience - 10 AM  
 Media Drive Link: <https://drive.google.com/file/d/1m7dG4Oknd-vdTKJ-13R6ZEqn8J9Hz5UB/view?usp=drive_link>
 
-**Template - pspmissed\_auidence111,** pspmissed\_auidence 
+**Template -** missedtemp, missedtempsession\_image, missedtempsession 
 
   
 
@@ -1054,7 +1296,7 @@ Reply STOP to unsubscribe
 
 Webinar Day - 2 PM 
 
-Temp - 10minreminder2pm\_ftsrds
+Temp - 10minreminder2pm\_ftsrds, flexi\_genie\_launch\_reminder\_utihe
 
 Drive Link - <https://drive.google.com/file/d/1eh5KY0Qi4eQCvUfNUK0EH9QXUzAx_OjH/view?usp=drive_link>
 
@@ -1098,67 +1340,12 @@ Reply STOP to unsubscribe.
 
   
 
-5:30 PM  
-Tool Access
+ 5:30 PM 
 
-Template - 10mintoolaccesstemp 
+Audience - All reg  
+Template - uisxuibxjabuixdemo 
 
-<https://drive.google.com/file/d/11ZDEvi74pNEvUq4j6ora6bsmYB8PvaEb/view?usp=sharing> 
-
-  
-
-  
-
-Hi \[$FirstName, 🚀 \***Your FREE AI Business-Building Tool is LIVE\!\***\],
-
-  
-
-This is a reminder for your upcoming \[\***Launch Your Business Online in 10 Minutes\***\] session.
-
-  
-
-Date and time: \[\***Tonight at 7:30 PM** ( Before we go **LIVE in 2 hour, make sure you: ✅ Claim your access)\***\]
-
-  
-
-\[👉 **Claim your FREE access here**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
-
-  
-
-\[✅ Sign up and login✅ **Keep the tool open and ready\! Claim your access now and be ready to BUILD with us at 7:30 PM IST**. 🚀\]
-
-  
-
-If you have any questions or need assistance regarding the session, please reply to this message.
-
-  
-
-Best regards,
-
-Team FlexiFunnels
-
-  
-
-##### Reply STOP to unsubscribe.
-
-  
-
------
-
-  
-
-Webinar Day - 7:00 PM
-
-Audience - All reg + missed of previous webinar
-
-Template: uisxuibxjabuixdemo\_zr6in  
-
-<https://drive.google.com/file/d/13zmabUXAkTDrsOnTDSv1rFX-QLlcnLfZ/view?usp=sharing> 
-
-  
-  
-
- 
+Graphic - 
 
   
 
@@ -1166,19 +1353,113 @@ Hi \[$FirstName\],
 
   
 
-This is a quick reminder that your \[**scheduled session is just 30 min away.**\]
+This is a quick reminder that your \[registered session **BUILD YOUR BUSINESS in 10 Minutes** is happening in 2hrs\]
 
   
 
-Session Details: \[**Launch Your Business Online in 10 Minutes — Directly From Your Phone | Live Build**\]
+Session Details: \[**Get your seat confirmation and session reminders directly on WhatsApp**.\]
 
   
 
-\[**If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+\[👉 **Get your personal invite link**:[ https://wa.me/919156444522?text=Get%20my%20workshop%20reminders](https://wa.me/919156444522?text=Get%20my%20workshop%20reminders) \]
 
   
 
-\[👉 **Here is the joining link:** <https://sb.flexifunnels.com/genie-demo> |👉 **Webinar ID:** \]
+\[**Invite just 1 friend and unlock the $497 Marketing Automation Bundle FREE\!**\]
+
+  
+
+\[⚠️ The **session is LIVE only. No replay. Don’t miss the reminders\!**\]
+
+  
+
+We look forward to having you in the session\!
+
+  
+
+##### –Team FlexiFunnels
+
+-----
+
+  
+
+**Webinar day- 6:30 PM**
+
+**Template - uisxuibxjabuixdemo\_zr6in - this Template is marketing for reference i’ve kept it** 
+
+**Use these template - uisxuibxjabuixdemo,** **10minreminder2cccc\_yfpvesss\_nwz44\_l1chp**
+
+**Graphic -** 
+
+  
+  
+
+Hi \[$FirstName, \],
+
+  
+
+This is a quick reminder that your \[scheduled session **Launch Your Business Online in 10 Minutes is just 60 mins away.**\]
+
+  
+
+Session Details: \[**Date and time: Today at 7:30 PM IST, live in 60 minutes**\]
+
+  
+
+\[👉 **Here is the joining link**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) | **Webinar ID**:   \]
+
+  
+
+\[⚠️ Want to grow as a content creator and never run out of post ideas? \]
+
+  
+
+\[🎁 Every live attendee gets our Social Media Planner GPT FREE, so you can plan 30 days of content in minutes and grow your audience, with earning potential of up to ₹1 Lakh/month 💰  **Joining link**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) | Join on time at 7:15 PM.\]
+
+  
+
+We look forward to having you in the session\!
+
+  
+
+##### –Team FlexiFunnels
+
+[Here is Joining Link](https://sb.flexifunnels.com/genie-demo)
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+  
+
+Webinar Day - 7:00 PM
+
+Audience - All reg + missed of previous webinar
+
+**Template - uisxuibxjabuixdemo\_zr6in - this Template is marketing for reference i’ve kept it** 
+
+**Use these template - uisxuibxjabuixdemo,** **10minreminder2cccc\_yfpvesss\_nwz44\_l1chp** 
+
+<https://drive.google.com/file/d/1d476C4zLY-WBoAPvMm_bH3ca1WZIEvsK/view?usp=drive_link> 
+
+  
+  
+
+Hi \[$FirstName\],
+
+  
+
+This is a quick reminder that your \[\***scheduled session is just 30 min away\*.**\]
+
+  
+
+Session Details: \[\***Launch Your Business Online in 10 Minutes — Directly From Your Phone | Live Build\***\]
+
+  
+
+\[👉 \***Here is the joining link:** <https://sb.flexifunnels.com/genie-demo> \]
+
+  
+
+\[👉 **Webinar ID:\*** \]
 
   
 
@@ -1198,39 +1479,41 @@ We look forward to having you in the session\!
 
   
 
-Webinar - 7:25 PM - 
+Webinar - 7:27 PM - 
 
 Audience - All reg + missed of previous webinar
 
-Template: qsazazazdemolive
+Template - uisxuibxjabuixdemo\_zr6in - this Template is marketing for reference i’ve kept it 
+
+Use this template - qsazazazdemolive\_m0zma 
 
 Drive Link - <https://drive.google.com/file/d/10zVLO4R5H-wuHs1HZz8dxpCmNEBJLhYZ/view?usp=sharing> 
 
   
+  
+  
+
+Hello \[$FirstName\], 🔴 **\*WE’RE LIVE\***
 
   
 
-Hello \[$FirstName\],
+**Your registered session is now live**: \[\***Launch Your Business Online in 10 Minutes - Directly From Your Phone | Live Build\***\]
 
   
 
-**Your registered session is now live**: \[**Launch Your Business Online in 10 Minutes - Directly From Your Phone | Live Build**\]
+Session topic: \[👉 **\*COME IN NOW\***:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) | **\*Webinar ID\***:\]
 
   
 
-Session topic: \[👉 COME IN NOW:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) | Webinar ID:\]
+\[It happens once. No rewind. No replay. \***Don't be the one seeing it in somebody else's screenshot tomorrow\*.**\]
 
   
 
-\[It happens once. No rewind. No replay. **Don't be the one seeing it in somebody else's screenshot tomorrow.**\]
+\[🎁 Bonus: Join now and get our Social Media Planner GPT FREE. Plan 30 days of posts in minutes, earn upto ₹1 Lakhs with this free gift.\]
 
   
 
-\[It's about to start. And you're still out here reading this.\]
-
-  
-
-**Join the live session here**: \[<https://sb.flexifunnels.com/genie-demo> \]
+**Join the live session here**: \[<https://sb.flexifunnels.com/genie-demo> | It's about to start. And you're still out here reading this \]
 
   
 
@@ -1244,9 +1527,63 @@ Session topic: \[👉 COME IN NOW:[ https://sb.flexifunnels.com/genie-demo](http
   
   
 
-7:30 PM (Reg + missed) 
+7:33 PM (Reg + missed) 
 
-Template- uisxuibxjabuixdemo\_zr6in, qsazazazdemolive
+  
+
+Template Name - showup\_reminder
+
+  
+
+Hi \[We're LIVE $FirstName 🔴 **FREE GPT for all who join now only 25 more people can get**\],
+
+  
+
+This is a reminder for your upcoming \[**"10 Minutes Business Launch Event" (1,800+ getting free) is Live**\] session.
+
+  
+
+Date and time: \[**Join right now**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+
+  
+
+\[**Join live and get FREE Social Media Planner GPT, plan 30 days of posts in minutes.** 💰\]
+
+  
+
+\[**Earn up to ₹1 lakh/month managing social media for clients, and get the free giveaway to launch your automated business in 10 mins. Only 25 extra seats left\!** 🛑\]
+
+  
+
+If you have any questions or need assistance regarding the session, please reply to this message.
+
+  
+
+Best regards,
+
+##### Team FlexiFunnels
+
+Reply STOP to unsubscribe.
+
+[Join Here](https://cme.sh/ai-event-join)
+
+I am Excited\!
+
+  
+
+**\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_**
+
+  
+
+Webinar Day -7:37 PM 
+
+Audience - All reg + missed of previous webinar
+
+  
+
+Template - uisxuibxjabuixdemo\_zr6in - this Template is marketing for reference i’ve kept it 
+
+Use this template - qsazazazdemolive\_m0zma 
 
   
 
@@ -1254,23 +1591,23 @@ Drive Link - <https://drive.google.com/file/d/1U8U1tbiXiqmR-dQRgUzrFJjc9jQMbX7j/
 
   
 
-Dear \[$FirstName, **Don't miss this**\],
+Dear \[$FirstName, \***Don't miss this\***\],
 
   
 
-This is a reminder for \[your registered session🚨 **IS HOUSEFULL - & The Live Flexi Genie Demo just started** 🔥\].
+This is a reminder for \[your registered session **IS HOUSEFULL | The Live Flexi Genie Demo has just started** 🔥\].
 
   
 
-Session topic: \[You can join if you are not there. **Showing it live, launching the business live in just 10 Minutes.**\]
+Session topic: \[You can join if you are not there. \***Showing it live, launching the business live in just 10 Minutes\*.**\]
 
   
 
-\[**760+ business people have already joined. If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+\[\***760+ business people have already joined.\***\]
 
   
 
-\[**If you haven't joined yet, join now as seats might get full**:[ ](https://cme.sh/Exclusive-live)<https://sb.flexifunnels.com/genie-demo> \]
+\[**If you haven't joined yet, join now as seats might get full\***:[ ](https://cme.sh/Exclusive-live)<https://sb.flexifunnels.com/genie-demo> \]
 
   
 
@@ -1283,16 +1620,15 @@ If you have any queries, please reply to this message.
 Reply STOP to unsubscribe
 
   
-
-**\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_**
-
   
 
-Webinar Day -7:35 PM 
+-----
 
-Audience - All reg + missed of previous webinar
+  
+  
+  
 
-Template - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
+Template - newbusinessmosxd\_v9chjs (use this one) uisxuibxjabuixdemo\_zr6in\_dws7x (don’t use this one it’s marketing)
 
   
 
@@ -1308,15 +1644,15 @@ This is a reminder for your \[registered session that is **LIVE RIGHT NOW** | Th
 
   
 
-Session topic: \[**The live 10 Minute Business Launch is happening, and don't miss this out\!. If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+Session topic: \[\***The live 10 Minute Business Launch is happening now**\]
 
   
 
-\[**Join Now**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+\[\***Join Now\***:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-\[Hurry Up\! **Last and Final Call\!** 🚨\]
+\[\*Hurry Up\! **Last and Final Call\!\*** 🚨\]
 
   
 
@@ -1332,13 +1668,100 @@ Reply STOP to unsubscribe
 
 I've Joined
 
+  
+
+**2nd Version - Ask Shubham sir which one to use** 
+
+**Webinar day - 7:35 PM**
+
+**TEmplate -** **uisxuibxjabuixdemo\_zr6in\_dws7x**
+
+**Graphic - above same one**
+
+  
+
+Hi \[$FirstName\],
+
+  
+
+This is a quick reminder that your \[registered session is **LIVE right now 🔴 The website is already built on screen. Next up: the product, checkout and payments**.\]
+
+  
+
+Session Details: \[**Join now**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+
+  
+
+\[**You haven’t missed the main part**.\]
+
+  
+
+\[Watch the business go live, from a phone, in the next 10 minutes.\]
+
+  
+
+\[**Hurry Up\! Join now. See you inside** 👇\]
+
+  
+
+We look forward to having you in the session\!
+
+  
+
+##### –Team FlexiFunnels
+
+[Here is Joining Link](https://sb.flexifunnels.com/genie-demo)
+
 **\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_**
 
   
 
-Webinar Day -7:40 PM - 
+Webinar Day -7:45 PM - 
 
-Template Name - qsazazazdemolive
+  
+
+Template Name- 10minlivetemplate\_new\_r9l0z
+
+  
+
+<https://drive.google.com/file/d/1PLmwkYZCq-9Rvw7RrJFay2KLdfElQI1R/view?usp=sharing> 
+
+  
+
+Hello \[$FirstName, ₹ 1 lakh per month is now possible to earn by launching a business from phone 🛑\],
+
+  
+
+**This is a Reminder \[that your registered session is live and if you want to build and launch business from phone in 10 Minutes even if you are a complete beginner this is for you.\]**
+
+  
+
+**Session topic:** \[**Join Now**:[ https://sb.flexifunnels.com/special-sessionredirect](https://sb.flexifunnels.com/special-sessionredirect) \]
+
+  
+
+\[**If you join now you get 16 Hours AI marketing course + Free Social media planning GPT to accelerate your earnings.** 🎁\]
+
+  
+
+\[**This is your final chance, you can ignore if not interested.**\]
+
+  
+
+**Join**: \[<https://sb.flexifunnels.com/special-sessionredirect> \]
+
+  
+
+If you have any questions, please feel free to reach out to us.
+
+  
+
+[We're LIVE (JOIN NOW)](https://sb.flexifunnels.com/genie-demo)
+
+  
+  
+
+Template Name - qsazazazdemolive\_m0zma
 
 Audience - All reg + missed of previous webinar
 
@@ -1350,19 +1773,19 @@ Hello \[$Name\],
 
   
 
-**Your registered session is now live**: \[\***One final chance to get in inside\!\***\]
+**Your registered session is now live**: \[\***One final chance to get inside\!\***\]
 
   
 
-Session topic: \[**Join Here (Last Chance)**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+Session topic: \[\***Join Here (Last Chance)\***:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-\[**Don't miss it\! ₹1.5 Lakhs+ worth of bonuses will be revealed now\!**\]
+\[\***Don't miss it\! ₹1.5 Lakhs+ worth of bonuses will be revealed now\!\***\]
 
   
 
-\[**Join in\! Don't wait\!** 🚨\]
+\[\***Join in\! Don't wait\!\*** 🚨\]
 
   
 
@@ -1380,7 +1803,7 @@ If you have any questions, please feel free to reach out to us.
 
 Webinar Day -7:50 
 
-Template - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
+Template - newbusinessmosxd\_v9chjs, 
 
 Audience - All reg + missed of previous webinar
 
@@ -1388,19 +1811,19 @@ Drive <https://drive.google.com/file/d/1r59qE-ZwOsGMexZX-5JWAS-Z9g6y-D9m/view?us
 
   
 
-Dear \[$FirstName, **you haven't missed out on the Flexi Genie demo yet**\],
+Dear \[$FirstName, \***you haven't missed out on the Flexi Genie demo yet\***\],
 
   
 
-This is a reminder that \[your registered session \[**is almost full**\].
+This is a reminder that your \[registered session \[**is almost full**\].
 
   
 
-Session topic: \[**This Live Flexi Genie Demo has just made everyone go crazy** 🔥\]
+Session topic: \[\***This Live Flexi Genie Demo has just made everyone go crazy\*** 🔥\]
 
   
 
-\[**Here is the link (Only last 50 spots left.❌):** <https://sb.flexifunnels.com/genie-demo>
+\[\***Here is the link (Only last 50 spots left.❌)\*:** <https://sb.flexifunnels.com/genie-demo>
 
 \]
 
@@ -1428,7 +1851,7 @@ I've Joined
 
 Webinar Day Last - 8:00 PM 
 
-Template - qsazazazdemolive,   video - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
+Template - qsazazazdemolive,   video - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x - marketing
 
 Audience - All reg + missed of previous webinar
 
@@ -1442,15 +1865,15 @@ Hello \[$Name\],
 
   
 
-Session topic: \[**Final Chance to join**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+Session topic: \[\***Final Chance to join\***:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-\[You can watch others build their success… **or start building yours.**\]
+\[You can watch others build their success… \***or start building yours.\***\]
 
   
 
-\[The choice is yours. **Join LIVE right now.**\]
+\[\*The choice is yours. **Join LIVE right now.\***\]
 
   
 
@@ -1479,7 +1902,7 @@ Audience - Missed Audience
 
   
 
-Hi \[$FirstName\] I can see that you missed \[yesterday's session where we showed how to completely \***automate, build and launch a business with phone in just 10 minutes**\*\]
+Hi \[$FirstName\] I can see that you missed \[yesterday's session where we showed how to completely \***automate, build and launch a business with phone in just 10 minutes.**\*\]
 
   
 
@@ -1487,7 +1910,7 @@ Could you please share the reason here?
 
   
 
-\[**\*Once I have it, I’ll share the next session invite so you can get started\***\]
+\[**\*Once I have it, I’ll share the next session invite so you can get started.\***\]
 
   
 
@@ -1509,7 +1932,7 @@ Reply STOP to Unsubscribe\!
 # Tuesday 1days/gap-7:30 PM community**  
 **
 
- Use this sequence specifically for 7:30 PM webinars where there is a 1-day gap from the previously conducted TFP webinar.
+aa Use this sequence specifically for 7:30 PM webinars where there is a 1-day gap from the previously conducted TFP webinar.
 
   
 
@@ -1537,7 +1960,7 @@ You're in. Here's what's happening on {{Webinar Date}}
 
   
 
-With a business, the room picks up on the spot. Plus, \*get exclusive free access to the 10-Minute AI Business Launcher tool tomorrow at 5:30 PM\!\* Set your alarms and join us to build a business live with step-by-step implementation.   
+With a business, the room picks up on the spot. Set your alarms and join us to build a business live with step-by-step implementation.   
   
 
 No laptop. No coding. No designer. Nothing pre-built.
@@ -1570,13 +1993,11 @@ What if you could get it all done in just 10 minutes — using AI and your phone
 
 🔥 \*Tomorrow at 7:30 PM, watch Saurabh Sir build a real business LIVE using Flexi Genie, from an idea to a website, product, checkout & payments\!\*
 
-🎁 \*BONUS: Get exclusive FREE access to the AI Business Builder Tool tomorrow at 5:30 PM so you can follow along and build your own business step by step\!\*
-
 ⏰ \*{{DATE}} • 7:30 PM IST\*
 
 \*No more just thinking about it. Let's build it\!\* 🚀
 
-  
+Poll
 
 📊 PLUS, LET'S BE HONEST\!
 
@@ -1625,7 +2046,7 @@ What if you could get it all done in just 10 minutes — using AI and your phone
 
   
 
-🚨 \***Set your alarms for tomorrow's session at 7:30 PM and be available at 5:30 PM to get 2-Day exclusive access to the AI Business Building Tool for FREE. Join at least 15 minutes early.\***
+🚨 \***Set your alarms for tomorrow's session at 7:30 PM. Join at least 15 minutes early.\***
 
   
 
@@ -1649,7 +2070,7 @@ What if you could get it all done in just 10 minutes — using AI and your phone
 
   
 
-Here’s a quick glimpse of what building with chat could look like, plus **\*FREE 2-Day access to the real AI 10-Minute Business Launcher tool, available tomorrow at 5:30 PM.\***
+Here’s a quick glimpse of what building with chat could look like
 
   
 
@@ -1691,7 +2112,7 @@ Note: This is a teaser experience created to give you a feel for how simple busi
 
 {{VIDEO}}-
 
-<https://drive.google.com/file/d/1n3-O49WMB5Pb6thoMiGHO-t6Hoy7pDF0/view?usp=sharing>
+[**https://drive.google.com/file/d/1M5lMxxt9boiStZFG9u12vc7QF0d77xt-/view?usp=drive\_link**](https://drive.google.com/file/d/1M5lMxxt9boiStZFG9u12vc7QF0d77xt-/view?usp=drive_link) 
 
 🔥 \*\[Important\] Do not forget to watch this video before we go live tomorrow at 7:30 PM\*
 
@@ -1704,8 +2125,7 @@ Just a few hours left🛑 before we reveal Flexi Genie — the AI brain for your
 {{COUNT}} people are already ready to experience this live. There are 2 steps to follow right now.
 
 1.  Join using the link above.
-2.  🎁 \*Get **FREE 2-day access to the AI Business Launcher Tool at 5:30 PM tomorrow** and build your business with us live\!\*
-3.  Set your alarm for 7:15 PM so that you don't miss out, and put a reminder on your calendar so that you don't miss this revolution.  
+2.  Set your alarm for 7:15 PM so that you don't miss out, and put a reminder on your calendar so that you don't miss this revolution.  
       
 
 We hope you are ready; show some excitement by reacting to this message.
@@ -1727,8 +2147,6 @@ Built on a phone. From zero. In front of everyone watching.
 And what do you need to bring? Nothing. No laptop, no idea, no design skills, no coding, no money.
 
 🔥 *The business we build hasn't been chosen yet.* It gets picked from replies to these messages — not prepared, not ours.
-
-🎁 \**BONUS: Get FREE 2-day access to the AI Business Launcher Tool tomorrow at 5:30 PM* and use it to build your own business, step by step\!\* 🚀
 
 🕐 \**{{DATE}}, 7:30 PM. Join by 7:15 PM.\**
 
@@ -1769,10 +2187,6 @@ You’ll see Flexi Genie turn an idea into a website, product, checkout & paymen
 
 Come ready. Today is going to be BIG\! 🔥
 
-**\*P.S. We'll give you exclusive access to the AI Business Builder Tool so you can implement the exact process with us live, step-by-step today at 5:30 PM.\***
-
-  
-
 **Poll**
 
 **\*Are you ready to build and launch your business in just 10 minutes? Are you excited?\***
@@ -1781,12 +2195,7 @@ Yes, I am\!
 
 I want to build my business from my phone\!
 
-No, it's impossible 
-
-I want my tool
-
-  
-  
+No, it's impossible
 
 -----
 
@@ -1797,13 +2206,12 @@ I want my tool
   
 
 *\*Good Afternoon\* 🌞**  
+**  
 **\*Dear Community Members,\**
 
 *\*We're excited to have you join the Launch Your Business Online in 10 Minutes workshop today at 7:30 PM.\* 🚀*
 
 *Before we go LIVE, we'd love to know your current profession, business idea, or biggest challenge in starting an online business.*
-
-*🎁 \*Get FREE access to the 10-Minute AI Business Launcher at 5:30 PM and build your business LIVE with us, step by step\!\**
 
 *Saurabh Sir will address your questions during the session — while you watch a real business go from an empty account to a live website, product, checkout & payment system in just 10 minutes.*
 
@@ -1854,9 +2262,7 @@ I. Others
   
   
 
-**\*React 👍 if you’ve watched the video and your 2026 goal is to** ***launch a complete online business in just 10 minutes using AI.\**** **  
-****  
-****🔥 \*P.S. Get ready\! At 5:30 PM today, you’ll unlock FREE access to our AI Business Builder Tool and build your own business LIVE with us, step by step\!\* 🚀**
+**\*React 👍 if you’ve watched the video and your 2026 goal is to** ***launch a complete online business in just 10 minutes using AI.\**** 
 
   
 
@@ -1865,10 +2271,6 @@ I. Others
   
 
 **4 PM**
-
-  
-
-  
 
 <https://drive.google.com/file/d/1-6_gdXDyr5wB7OEoy7tpGRVxxBRr2klQ/view?usp=sharing> 
 
@@ -1902,88 +2304,35 @@ And this is just one real example of what happens when you can build by simply c
 
 👉 \***Save the Joining Link\*:** <https://sb.flexifunnels.com/genie-demo> 
 
-  
-
-⚠️ \****IMPORTANT:*** **Your FREE 2-Day Access to the AI 10-Minute Business Launcher Tool unlocks TODAY at 5:30 PM. Don’t miss it\!\***
-
 -----
 
   
 
 **5:30 PM**
 
-  
+**Graphic - Only Text**
 
   
 
-<https://drive.google.com/file/d/11ZDEvi74pNEvUq4j6ora6bsmYB8PvaEb/view?usp=sharing> 
+📢 Registered for BUILD YOUR BUSINESS in 10 Minutes?
 
   
 
-🚀 \*Your FREE AI Business-Building Tool access is LIVE\!\*
+Get your seat confirmation + session reminders on WhatsApp, plus your personal invite link (1 friend = $497 Marketing Automation Bundle FREE) 👇
 
   
 
-This is the exact tool you’ll be using to build alongside us and launch a business in 10 minutes.
+👉 <https://wa.me/919156444522?text=Get%20my%20workshop%20reminders>
 
   
 
-\*Before we go LIVE in 2 hours, make sure you\*:
+Tap the link → hit Send → done in 5 seconds ✅
+
+⚠️ The session is LIVE only, no replay. Don't miss the reminders.
 
   
 
-✅ Claim your access
-
-✅ Sign up and log in
-
-✅ Keep the tool open and ready
-
-  
-
-👉 \*Claim your FREE access here\*:
-
-<https://sb.flexifunnels.com/funnel-agent-access> 
-
-  
-
-As we teach you how to build your offer, website, funnel, product, checkout and more, you’ll be building your own version alongside us.
-
-  
-
-So don’t wait for the session to start.
-
-  
-
-\*Claim your access now and be ready to BUILD with us at 7:30 PM IST.\* 🚀  
-  
-
-**Poll 6 PM**  
-  
-
-🚀 Have you accessed your FREE AI Business-Building Tool yet?
-
-  
-
-✅ Yes, I’m ready to build\!
-
-  
-
-⏳ Not yet, claiming it now\!
-
-  
-
-🔗 Link isn’t opening
-
-  
-
-⚠️ Facing a signup/login issue  
-  
-
-🙋 Need help setting it up
-
-  
-
------
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
   
 
@@ -1991,9 +2340,19 @@ So don’t wait for the session to start.
 
   
 
-  
+<https://drive.google.com/file/d/14v2rmIu_mmcpGRVFgUWGeqRk7dxl6Gk9/view?usp=sharing><https://drive.google.com/file/d/17e6dMsC-5qDnK2T7cSGJvIqY404hT4gL/view?usp=sharing> 
 
-<https://drive.google.com/file/d/17e6dMsC-5qDnK2T7cSGJvIqY404hT4gL/view?usp=sharing> 
+🔥 \[LIVE Today at 7:30 PM IST\] EXCLUSIVE LIVE BONUS
+
+Who here wants to grow as a content creator and never run out of post ideas? 👇
+
+🎁 Every live attendee gets our Social Media Planner GPT FREE. Plan 30 days of content in minutes and grow your audience, with earning potential of up to ₹1 Lakh/month 💰
+
+👉 Join at 7:30 PM : https://sb.flexifunnels.com/genie-demo
+
+(Free only for live attendees)
+
+Drop a 👍 if you’re joining\!
 
 🔥 \*\[LIVE in 1 Hour\] EXCLUSIVE LIVE BONUS (Only for the First 100 Attendees)\*
 
@@ -2026,11 +2385,7 @@ Drop a 👍 in the chat if you’re joining – would love to see who’s coming
 
   
 
-  
-
-<https://drive.google.com/file/d/13zmabUXAkTDrsOnTDSv1rFX-QLlcnLfZ/view?usp=sharing> 
-
-  
+<https://drive.google.com/file/d/1d476C4zLY-WBoAPvMm_bH3ca1WZIEvsK/view?usp=drive_link> 
 
 ⏰ \*10 Minutes Business Launch Live Implementation starts in 30 minutes\!\*
 
@@ -2038,19 +2393,13 @@ Drop a 👍 in the chat if you’re joining – would love to see who’s coming
 
 Get set now 👇
 
-1️⃣ AI tool open in one tab
+1️⃣ Zoom ready in another
 
-2️⃣ Zoom ready in another
-
-3️⃣ Notebook, pen, and your one idea
+2️⃣ Notebook, pen, and your one idea
 
   
 
 🔗 \***Join here\***: <https://sb.flexifunnels.com/genie-demo> 
-
-  
-
-\*If you haven’t got access to your AI tool yet here is the link\*: <https://sb.flexifunnels.com/funnel-agent-access> 
 
   
 
@@ -2065,18 +2414,7 @@ Come in by 7:15 PM. At 7:30 PM sharp, your idea starts becoming a real business 
 
   
 
-🛑 \*15 Minutes Left, before the implementation starts and you will be left behind if you will not have access.\*
-
-  
-
-Just click on the link, fill up the form, and get the credentials on your email. Sit with your tool open live.
-
-  
-
-**\*Here is the access link if you missed it\***: <https://sb.flexifunnels.com/funnel-agent-access>
-
-  
-  
+🛑 \*15 Minutes Left, before the implementation starts and you will be left behind if you will not Join.\*
 
 -----
 
@@ -2088,7 +2426,9 @@ Just click on the link, fill up the form, and get the credentials on your email.
 
   
 
-<https://drive.google.com/file/d/10zVLO4R5H-wuHs1HZz8dxpCmNEBJLhYZ/view?usp=drive_link> 
+<https://drive.google.com/file/d/10zVLO4R5H-wuHs1HZz8dxpCmNEBJLhYZ/view?usp=drive_link>   
+  
+<https://drive.google.com/file/d/1mAWXeAK-HTn4-dHNmmAdCxGVXTE79MIt/view?usp=sharing>
 
   
 
@@ -2145,7 +2485,7 @@ Don't be the one seeing it in somebody else's screenshot tomorrow. 🔥
 
 **\*If not here is the link\*:** <https://sb.flexifunnels.com/genie-demo> 
 
-\*Unlock your AI tool and start building your business faster:\*[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
+  
 
 -----
 
@@ -2157,9 +2497,7 @@ Don't be the one seeing it in somebody else's screenshot tomorrow. 🔥
 
 \*👋 Are you in? If you can't get into Zoom, reply here and we'll help you right away.\*
 
-⚠️ \*Don’t miss out\! *Claim your AI tool access now* before it’s gone\*:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
-
-  
+**\*If you haven't joined yet, join now as seats might get full:\*** <https://sb.flexifunnels.com/genie-demo> 
 
 -----
 
@@ -2177,15 +2515,11 @@ Many business people have already joined.
 
 **\*If you haven't joined yet, join now as seats might get full:\*** <https://sb.flexifunnels.com/genie-demo> 
 
-⏳ \*Your chance to build with AI is waiting\! *Activate your tool access now* and get ready to build your business\*:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
-
 -----
 
 **7:50 PM**
 
 ❤️ \*Missed the start? Don't worry, jump in now. We'll help you catch up in the 5 business model we are revealing now\*
-
-🚀 \*Don’t let your free AI tool access go unused\! *Activate it now* and start turning your business idea into reality\*:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
 
 -----
 
@@ -2213,8 +2547,6 @@ Join now to also get ₹1.5+ lakhs worth of attendees only bonuses.
 
 **\*Here is the link\*:** <https://sb.flexifunnels.com/genie-demo> 
 
-⏳ Don’t let this AI business-building opportunity pass you by\! *Secure your tool access now:*[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
-
   
 
 Only last 50 spots left.❌
@@ -2239,7 +2571,7 @@ I'm joining right now
 
   
 
-<https://drive.google.com/file/d/1PDHSVejWRLNqFN3RzBx2EJd9hHk4w1V6/view?usp=drive_link>  
+<https://drive.google.com/file/d/1eov9rAXJVPoB_KBbZJw88OewW2uUSuP7/view?usp=sharing>
 
   
 
@@ -2251,11 +2583,7 @@ Revealing \*5 Business Models\* to make \*easy money in 2026\* even as a \*begin
 
 You can \*watch others build their success…\* or \*start building yours.\*
 
-\*The choice is yours. Join LIVE right now:\* 
-
-⚠️ \*Don't miss your chance to build with AI\!\* Claim your \*tool access\* before you miss out: <https://sb.flexifunnels.com/funnel-agent-access>
-
-  
+\*The choice is yours. Join LIVE right now\*: <https://sb.flexifunnels.com/genie-demo> 
 
 -----
 
@@ -2277,9 +2605,7 @@ You can \*watch others build their success…\* or \*start building yours.\*
 
 **8:30 PM**
 
-🙏 \*We saved your seat. Even 15 minutes in the session can get you ahead and make you capable of building the business in just 10 minutes. Come in now.\*
-
-🚨 \**FINAL REMINDER:* Get your AI tool access and turn your business idea into action. Don’t wait—activate it now\*:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
+🙏 \*We saved your seat. Even 15 minutes in the session can get you ahead and make you capable of building the business in just 10 minutes. Come in now.\*  <https://sb.flexifunnels.com/genie-demo> 
 
 -----
 
@@ -2294,7 +2620,9 @@ We loved having you in the webinar\! 🙌 As promised, here are your \***exclusi
 
 **\*Claim & Watch These to Start Generating Online Results in 2026\*:**
 
-  - \*10-Minute AI Business Launcher tool (1 Day of Access Left)\* - <https://sb.flexifunnels.com/funnel-agent-access> 
+  - Social Media Planner Custom GPT - https://cme.sh/FREE-GPT   
+      
+    \*10-Minute AI Business Launcher tool (1 Day of Access Left)\* - <https://sb.flexifunnels.com/funnel-agent-access> 
   - **\*16-Hour AI Marketing Course\*** – <https://sb.flexifunnels.com/im-workshopreplay>
   - **\*150+ Ideas to Get High-Ticket Clients\*** – <https://youtu.be/At6LS1XYREM?si=FW8MPl27zQGJj6_J>
   - **\*1 Crore in 150 Days – Digital Product Selling\*** –[ https://youtu.be/T1F8GCKjCkM?si=CmaQhl4QwhzyssY6](https://youtu.be/T1F8GCKjCkM?si=CmaQhl4QwhzyssY6)
@@ -2334,10 +2662,6 @@ You’ll see Flexi Genie turn an idea into a website, product, checkout & paymen
 
 Come ready. Today is going to be BIG\! 🔥
 
-**\*P.S. We'll give you exclusive access to the AI Business Builder Tool so you can implement the exact process with us live, step-by-step today at 5:30 PM.\***
-
-  
-
 **Poll**
 
 **\*Are you ready to build and launch your business in just 10 minutes? Are you excited?\***
@@ -2348,8 +2672,7 @@ I want to build my business from my phone\!
 
 No, it's impossible 
 
-I want my tool
-
+  
   
   
   
@@ -2368,8 +2691,6 @@ I want my tool
 *\*We're excited to have you join the Launch Your Business Online in 10 Minutes workshop today at 7:30 PM.\* 🚀*
 
 *Before we go LIVE, we'd love to know your current profession, business idea, or biggest challenge in starting an online business.*
-
-*🎁 \*Get FREE access to the 10-Minute AI Business Launcher at 5:30 PM and build your business LIVE with us, step by step\!\**
 
 *Saurabh Sir will address your questions during the session — while you watch a real business go from an empty account to a live website, product, checkout & payment system in just 10 minutes.*
 
@@ -2421,10 +2742,8 @@ I. Others
   
 
 **\*React 👍 if you’ve watched the video and your 2026 goal is to** ***launch a complete online business in just 10 minutes using AI.\**** **  
-****  
-****🔥 \*P.S. Get ready\! At 5:30 PM today, you’ll unlock FREE access to our AI Business Builder Tool and build your own business LIVE with us, step by step\!\* 🚀**
-
   
+**
 
 -----
 
@@ -2433,7 +2752,7 @@ I. Others
 **4 PM**
 
   
-
+  
   
 
 <https://drive.google.com/file/d/1-6_gdXDyr5wB7OEoy7tpGRVxxBRr2klQ/view?usp=sharing> 
@@ -2470,92 +2789,63 @@ And this is just one real example of what happens when you can build by simply c
 
   
 
-⚠️ \****IMPORTANT:*** **Your FREE 2-Day Access to the AI 10-Minute Business Launcher Tool unlocks TODAY at 5:30 PM. Don’t miss it\!\***
-
 -----
 
   
 
 **5:30 PM**
 
-  
+**Graphic - Only Text**
 
   
 
-<https://drive.google.com/file/d/11ZDEvi74pNEvUq4j6ora6bsmYB8PvaEb/view?usp=sharing> 
+📢 Registered for BUILD YOUR BUSINESS in 10 Minutes?
 
   
 
-🚀 \*Your FREE AI Business-Building Tool access is LIVE\!\*
+Get your seat confirmation + session reminders on WhatsApp, plus your personal invite link (1 friend = $497 Marketing Automation Bundle FREE) 👇
 
   
 
-This is the exact tool you’ll be using to build alongside us and launch a business in 10 minutes.
+👉[ https://wa.me/919156444522?text=Get%20my%20workshop%20reminders](https://wa.me/919156444522?text=Get%20my%20workshop%20reminders)
 
   
 
-\*Before we go LIVE in 2 hours, make sure you\*:
+Tap the link → hit Send → done in 5 seconds ✅
+
+⚠️ The session is LIVE only, no replay. Don't miss the reminders.
 
   
 
-✅ Claim your access
-
-✅ Sign up and log in
-
-✅ Keep the tool open and ready
-
-  
-
-👉 \*Claim your FREE access here\*:
-
-<https://sb.flexifunnels.com/funnel-agent-access> 
-
-  
-
-As we teach you how to build your offer, website, funnel, product, checkout and more, you’ll be building your own version alongside us.
-
-  
-
-So don’t wait for the session to start.
-
-  
-
-\*Claim your access now and be ready to BUILD with us at 7:30 PM IST.\* 🚀
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
   
   
-
------
-
+  
+  
+  
+  
   
 
 **6:30 PM**
 
   
 
+<https://drive.google.com/file/d/14v2rmIu_mmcpGRVFgUWGeqRk7dxl6Gk9/view?usp=sharing>
+
   
 
-<https://drive.google.com/file/d/17e6dMsC-5qDnK2T7cSGJvIqY404hT4gL/view?usp=sharing> 
+🔥 \*\[LIVE Today at 7:30 PM IST\] EXCLUSIVE LIVE BONUS\*
 
-🔥 \*\[LIVE in 1 Hour\] EXCLUSIVE LIVE BONUS (Only for the First 100 Attendees)\*
+Who here wants to grow as a content creator and never run out of post ideas? 👇
 
-Quick question…
+🎁 \*Every live attendee gets our Social Media Planner GPT FREE. Plan 30 days of content in minutes and grow your audience, with earning potential of up to ₹1 Lakh/month\* 💰
 
-\*Who here wants to start getting high-paying clients in minutes?\* 👇
+👉 \*Join at 7:30 PM\* : https://sb.flexifunnels.com/genie-demo
 
-We know a lot of people here are trying to figure this out – so we’re doing something special today.
+(Free only for live attendees)
 
-\*Get Premium Training on “150+ Proven Ideas to Get Your First & Next Client.”\*
-
-Market Price: $497 – FREE for the first 100 live attendees
-
-👉\* Join here at 7:30 PM\*: https://sb.flexifunnels.com/genie-demo 
-
-(Bonuses disappear once the room fills)
-
-👉 \*If you have missed your free access to the AI Business Launcher Tool, which we build a business live with you, click here to get it now\*: <https://sb.flexifunnels.com/funnel-agent-access>
-
-Drop a 👍 in the chat if you’re joining – would love to see who’s coming live\!
+Drop a 👍 if you’re joining\!
 
   
   
@@ -2567,10 +2857,10 @@ Drop a 👍 in the chat if you’re joining – would love to see who’s coming
 **7 PM (30 Min)**
 
   
-
+  
   
 
-<https://drive.google.com/file/d/13zmabUXAkTDrsOnTDSv1rFX-QLlcnLfZ/view?usp=sharing> 
+[https://drive.google.com/file/d/1d476C4zLY-WBoAPvMm\_bH3ca1WZIEvsK/view?usp=drive\_link ](https://drive.google.com/file/d/1d476C4zLY-WBoAPvMm_bH3ca1WZIEvsK/view?usp=drive_link)
 
   
 
@@ -2580,19 +2870,13 @@ Drop a 👍 in the chat if you’re joining – would love to see who’s coming
 
 Get set now 👇
 
-1️⃣ AI tool open in one tab
+1️⃣ Zoom ready in another
 
-2️⃣ Zoom ready in another
-
-3️⃣ Notebook, pen, and your one idea
+2️⃣ Notebook, pen, and your one idea
 
   
 
 🔗 \***Join here\***: <https://sb.flexifunnels.com/genie-demo> 
-
-  
-
-\*If you haven’t got access to your AI tool yet here is the link\*: <https://sb.flexifunnels.com/funnel-agent-access> 
 
   
 
@@ -2607,26 +2891,38 @@ Come in by 7:15 PM. At 7:30 PM sharp, your idea starts becoming a real business 
   
   
   
+  
+  
+  
 
 **7:15 PM**
 
   
 
-🛑 \*15 Minutes Left, before the implementation starts and you will be left behind if you will not have access.\*
+🛑 \*15 Minutes Left, before the implementation starts and you will be left behind if you will not join.\*
 
   
-
-Just click on the link, fill up the form, and get the credentials on your email. Sit with your tool open live.
-
   
-
-**\*Here is the access link if you missed it\***: <https://sb.flexifunnels.com/funnel-agent-access>
-
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
 
 -----
 
+  
+  
   
 
 **7:25 PM**
@@ -2634,46 +2930,38 @@ Just click on the link, fill up the form, and get the credentials on your email.
   
 
   
+  
 
-<https://drive.google.com/file/d/10zVLO4R5H-wuHs1HZz8dxpCmNEBJLhYZ/view?usp=drive_link> 
+<https://drive.google.com/file/d/1mAWXeAK-HTn4-dHNmmAdCxGVXTE79MIt/view?usp=sharing>
+
+🔴 WE’RE LIVE NOW\!
 
   
 
-🔴 \***WE'RE LIVE — AND THE ROOM IS FILLING UP FAST.\***
+Watch a full business get built on a phone in just 10 minutes: website, checkout and payments, all automated 📱
 
   
 
-🔥 \*People are joining in right now. The chat is going wild. Everyone in there is waiting for the same one thing:\*
+🎁 Bonus: Join now and get our Social Media Planner GPT FREE. Plan 30 days of posts in minutes, earn upto ₹1 Lakhs with this free gift.
 
   
 
-A complete business, launched in 10 minutes — by chat, from a phone.
+👉 Join now: https://sb.flexifunnels.com/genie-demo
+
+(The bonus is only for those who join live)
 
   
 
-It's about to start. And you're still out here reading this.
+Drop a 👍 if you’re in\!
 
   
-
-👉 \***COME IN NOW\*:** [**https://sb.flexifunnels.com/genie-demo**](https://sb.flexifunnels.com/genie-demo) 
-
-  
-
-👉 \***Webinar ID:\*** 
-
-  
-
-It happens once. No rewind. No replay.
-
-  
-
-Don't be the one seeing it in somebody else's screenshot tomorrow. 🔥
-
   
   
 
 -----
 
+  
+  
   
 
 **7:35 PM**
@@ -2692,7 +2980,7 @@ Don't be the one seeing it in somebody else's screenshot tomorrow. 🔥
 
 **\*If not here is the link\*:** <https://sb.flexifunnels.com/genie-demo> 
 
-\*Unlock your AI tool and start building your business faster:\*[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
+  
 
 -----
 
@@ -2701,17 +2989,28 @@ Don't be the one seeing it in somebody else's screenshot tomorrow. 🔥
 **7:40 PM**
 
   
-  
 
 \*👋 Are you in? If you can't get into Zoom, reply here and we'll help you right away.\*
 
-⚠️ \*Don’t miss out\! *Claim your AI tool access now* before it’s gone\*:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
+**\*If you haven't joined yet, join now\*** <https://sb.flexifunnels.com/genie-demo> 
 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
 
 -----
-
-  
 
 ## **🕗 7:45 PM — Final pull-in**
 
@@ -2723,17 +3022,13 @@ You can join if you are not there. Launching the business live in just 10 Minute
 
 Many business people have already joined.
 
-**\*If you haven't joined yet, join now as seats might get full:\*** <https://sb.flexifunnels.com/genie-demo> 
-
-⏳ \*Your chance to build with AI is waiting\! *Activate your tool access now* and get ready to build your business\*:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
+**\*If you haven't joined yet, join now as seats might get full:\*** <https://sb.flexifunnels.com/genie-demo>
 
 -----
 
 **7:50 PM**
 
 ❤️ \*Missed the start? Don't worry, jump in now. We'll help you catch up in the 5 business model we are revealing now\*
-
-🚀 \*Don’t let your free AI tool access go unused\! *Activate it now* and start turning your business idea into reality\*:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
 
 -----
 
@@ -2761,8 +3056,6 @@ Join now to also get ₹1.5+ lakhs worth of attendees only bonuses.
 
 **\*Here is the link\*:** <https://sb.flexifunnels.com/genie-demo> 
 
-⏳ Don’t let this AI business-building opportunity pass you by\! *Secure your tool access now:*[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
-
   
 
 Only last 50 spots left.❌
@@ -2789,7 +3082,7 @@ I'm joining right now
 
   
 
-<https://drive.google.com/file/d/1PDHSVejWRLNqFN3RzBx2EJd9hHk4w1V6/view?usp=drive_link>  
+<https://drive.google.com/file/d/1eov9rAXJVPoB_KBbZJw88OewW2uUSuP7/view?usp=sharing>
 
   
 
@@ -2797,15 +3090,11 @@ I'm joining right now
 
 Revealing \*5 Business Models\* to make \*easy money in 2026\* even as a \*beginner using AI\*. 🔥
 
-\*Final chance to join right now:\* 
+\*Final chance to join right now:\* <https://sb.flexifunnels.com/genie-demo>
 
 You can \*watch others build their success…\* or \*start building yours.\*
 
-\*The choice is yours. Join LIVE right now:\* 
-
-⚠️ \*Don't miss your chance to build with AI\!\* Claim your \*tool access\* before you miss out: <https://sb.flexifunnels.com/funnel-agent-access>
-
-  
+\*The choice is yours. Join LIVE right now:\* <https://sb.flexifunnels.com/genie-demo> 
 
 -----
 
@@ -2825,7 +3114,7 @@ You can \*watch others build their success…\* or \*start building yours.\*
 👉 I'm learning how AI can build everything just by chatting.  
 👉 Getting so much value. Don't want to miss this LIVE build.  
 👉 I'm amazed by how fast this is\!  
-👉 I'm joining right now\!\!
+\*Hey\! 👋 How's the training going?\*
 
 -----
 
@@ -2834,8 +3123,6 @@ You can \*watch others build their success…\* or \*start building yours.\*
 **8:30 PM**
 
 🙏 \*We saved your seat. Even 15 minutes in the session can get you ahead and make you capable of building the business in just 10 minutes. Come in now.\*
-
-🚨 \**FINAL REMINDER:* Get your AI tool access and turn your business idea into action. Don’t wait—activate it now\*:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
 
 -----
 
@@ -2846,15 +3133,22 @@ You can \*watch others build their success…\* or \*start building yours.\*
   
 🎉 **Hey Amazing Doers\!**
 
-We loved having you in the webinar\! 🙌 As promised,1 here are your \***exclusive bonuses\***:
+We loved having you in the webinar\! 🙌 As promised, here are your \***exclusive bonuses\***:
 
 **\*Claim & Watch These to Start Generating Online Results in 2026\*:**
 
-  - \*10-Minute AI Business Launcher tool (1 Day of Access Left)\* - <https://sb.flexifunnels.com/funnel-agent-access> 
+  
+
+  - \*Social Media Planner Custom GPT\* - https://cme.sh/FREE-GPT **  
+      
+    **
   - **\*16-Hour AI Marketing Course\*** – <https://sb.flexifunnels.com/im-workshopreplay>
-  - **\*150+ Ideas to Get High-Ticket Clients\*** – <https://youtu.be/At6LS1XYREM?si=FW8MPl27zQGJj6_J>
-  - **\*1 Crore in 150 Days – Digital Product Selling\*** –[ https://youtu.be/T1F8GCKjCkM?si=CmaQhl4QwhzyssY6](https://youtu.be/T1F8GCKjCkM?si=CmaQhl4QwhzyssY6)
-  - **\*150+ Growth Hacks to Increase Sales\*** – <https://youtu.be/S8Y6Ds2K2uY?si=TEwgLKdxZ4LNcD-r>
+  - **  
+    ****\*150+ Ideas to Get High-Ticket Clients\*** – <https://youtu.be/At6LS1XYREM?si=FW8MPl27zQGJj6_J>
+  - **  
+    ****\*1 Crore in 150 Days – Digital Product Selling\*** –[ https://youtu.be/T1F8GCKjCkM?si=CmaQhl4QwhzyssY6](https://youtu.be/T1F8GCKjCkM?si=CmaQhl4QwhzyssY6)
+  - **  
+    ****\*150+ Growth Hacks to Increase Sales\*** – <https://youtu.be/S8Y6Ds2K2uY?si=TEwgLKdxZ4LNcD-r>
   - **\*Zero To One Crore Series\*** – <https://youtu.be/oj5xRFCwA4c?si=F-7wMevPrdCrSsgx>
 
 **\*Community Challenge\*:** Watch \***one video today** and **share one insight or tip\*** in the comments. Let’s help each other grow faster\! 🚀
@@ -2915,13 +3209,13 @@ Mr. Sundram: 9022868111
 
 # 11 AM-Aisensy - 2day/gap  
 
-dCritical **Note (Non-Negotiable):** **  
+Critical **Note (Non-Negotiable):** **  
 ****  
 ****1.** **Always give a space before and after the link;** **otherwise, the link will be invalid.**
 
 **2.** **Always check the date, time, and link of the webinar** **to ensure they are correct as per the webinar schedule.**
 
-**3.** **Always check the template category, whether it’s marketing or utility,** **before sending it to the real audience.** **Don’t send a marketing template****–reach out to your senior, get it approved in utility, then send.****  
+**3.** **Always check the template category, whether it’s marketing or utility,** **before sending it to the real audience.** **Don’t send a marketing template** **– reach out to your senior, get it approved in utility, then send.****  
   
 **
 
@@ -2942,21 +3236,40 @@ dCritical **Note (Non-Negotiable):** **
 
   
 
-Dear \[$Name\],
+Hi \[$FirstName\],
 
-##### This is a quick reminder that your \[entry for the session **Launch Your Business Online in 10 Minutes, Directly From Your Phone** has been successfully recorded.\]
+  
 
-\[**Join the exclusive community for major updates:**[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm)\]
+This is a quick reminder that your \[entry for the session **Launch Your Business Online in 10 Minutes, Directly From Your Phone has been successfully recorded**.\]
+
+  
+
+Session Details: \[**Join the exclusive community for major updates**:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
+
+  
 
 \[Can you please confirm if you'll be joining?\]
 
-\[**If yes, you can join the session using this link on {{Date}} at {{Time}}**:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm)\]
+  
 
-\[\***Your AI Business Launcher Tool access link will be available on {{Date}} at 9:00 AM, two hours before the live session\*.**\]
-
-##### If you have any questions or need assistance related to the session, please reply to this message.
+\[**If yes, you can join the session using this link on 22 Nov at 11 AM**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
+
+\[💡 Now it's your turn to **see how a simple chat with Flexi Genie can turn an idea into a real online business**.\]
+
+  
+
+We look forward to having you in the session\!
+
+  
+
+##### –Team FlexiFunnels
+
+[Join Community](https://sb.flexifunnels.com/genie-demo-comm)
+
+[Please Confirm Here](https://sb.flexifunnels.com/genie-demo)
+
   
 
 **\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_**
@@ -2964,7 +3277,7 @@ Dear \[$Name\],
   
 
 Missed Audience - 10 AM  
-Media Drive Link:  <https://drive.google.com/file/d/1m7dG4Oknd-vdTKJ-13R6ZEqn8J9Hz5UB/view?usp=drive_link>**Template - pspmissed\_auidence111,** pspmissed\_auidence 
+Media Drive Link:  <https://drive.google.com/file/d/1m7dG4Oknd-vdTKJ-13R6ZEqn8J9Hz5UB/view?usp=drive_link>**Template - pspmissed\_auidence111,** pspmissed\_auidence**, missedtemp**
 
   
 
@@ -3014,15 +3327,19 @@ Template - 10mintoolaccesstemp
 
   
 
-Hi \[$FirstName, **don't forget to claim your Special Exclusive access to Live AI business launcher tool for 2 days** 🛑\],
+Hi \[$FirstName\],
 
   
 
-This is a reminder for your upcoming \[**10 Minutes Business Launch Workshop" is scheduled to go live on Sunday**\] session.
+This is a quick reminder that your \[registered session **10 Minutes Business Launch Workshop" is scheduled to go live on Sunday**\]
 
   
 
-Date and time: \[**{{Date}} at 11:00 AM**\]
+Session Details: \[**22 Nov at 10 AM**\]
+
+  
+
+\[💬 **Join our WhatsApp community for updates, tips, and valuable business insights\!**:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
 
   
 
@@ -3030,27 +3347,19 @@ Date and time: \[**{{Date}} at 11:00 AM**\]
 
   
 
-\[**Don't miss the LIVE build. Join the community here**:[ ](https://sb.flexifunnels.com/whatsapp-family)<https://sb.flexifunnels.com/genie-demo-comm> \]
+\[**Save your joining link and be ready to join the live session on time**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-If you have any questions or need assistance regarding the session, please reply to this message.
+We look forward to having you in the session\!
 
   
 
-Best regards,
+##### –Team FlexiFunnels
 
-Team FlexiFunnels
+[Join Community](https://sb.flexifunnels.com/genie-demo-comm)
 
-  
-
-##### Reply STOP to unsubscribe.
-
-[Join Exclusive Community](https://sb.flexifunnels.com/whatsapp-family)
-
-[Here is your joining link](https://cme.sh/ai-event-join)
-
-I am excited for my tool\!
+[Please Confirm Here](https://sb.flexifunnels.com/genie-demo)
 
 **\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_**
 
@@ -3073,19 +3382,25 @@ Dear, \[$FirstName\]
 
   
 
-This is a quick reminder that your \[registered session on **"Flexi Genie - Launch Your Business Online in 10 Minutes\!" is happening on \[DATE\] at \[TIME\]**.\]
+This is a quick reminder that your \[registered session on **"Flexi Genie - Launch Your Business Online in 10 Minutes\!" is happening tomorrow\!**\]
 
   
 
-Session Details: \[People inside the community are already discovering what happens when AI does the heavy lifting. **Join the community here:**🔗<https://sb.flexifunnels.com/genie-demo-comm> \]
+Session Details: \[People inside the community are already discovering what happens when AI does the heavy lifting.\]
 
   
 
-\[Now it's your turn to see how a **\*simple chat with Flexi Genie can turn an idea into a real online business\***.Plus, get **\*FREE 2-day access to your own AI Business Launcher Tool, starting Sunday, 18 October at 9 AM\!\*** \]
+\[**Join the community here:**🔗<https://sb.flexifunnels.com/genie-demo-comm> \]
 
   
 
-\[**Don't miss the LIVE build. Join the community here:**🔗<https://sb.flexifunnels.com/genie-demo-comm> \]
+\[\***Now it's your turn to see how a simple chat with Flexi Genie can turn an idea into a real online business**.\* \]
+
+  
+
+\[**Don't miss the LIVE build. Join the community here:** <https://sb.flexifunnels.com/genie-demo>
+
+ \]
 
   
 
@@ -3149,7 +3464,7 @@ Reply STOP to unsubscribe.
 
 **6 PM** 
 
-**Template -**  **10minreminder2cccc\_yfpvesss\_nwz44** 
+**Template -**  uisxuibxjabuixdemo 
 
 **Drive Link -** [**https://drive.google.com/file/d/1M5lMxxt9boiStZFG9u12vc7QF0d77xt-/view?usp=sharing**](https://drive.google.com/file/d/1M5lMxxt9boiStZFG9u12vc7QF0d77xt-/view?usp=sharing)
 
@@ -3159,19 +3474,19 @@ Hi \[$FirstName\],
 
   
 
-This is a reminder for your upcoming \[**Launch Your Business Online in 10 Minutes is happening tomorrow**\] session.
+This is a reminder for your upcoming \[\***Launch Your Business Online in 10 Minutes is happening tomorrow\***\] session.
 
   
 
-Date and time: \[**{{Date}} ( Tomorrow) at 7:30 AM** 🕰️\]
+Date and time: \[\***{{Date}} ( Tomorrow) at 11 AM\*** 🕰️\]
 
   
 
-\[🚀 **What if your landing page could tell you exactly why people aren’t converting… and then actually fix it? That’s what Funnel Builder Agent is**\]
+\[🚀 \***What if your landing page could tell you exactly why people aren’t converting… and then actually fix it? That’s what a Funnel Builder Agent is.\***\]
 
   
 
-\[🛠️ And you get your **own AI tool tomorrow at 9 AM for Free to build a business live in 10 Minutes under my guidance**. Join the community so you don’t miss any updates:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
+\[🛠️ Join the community so you don’t miss any updates\*:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
 
   
 
@@ -3205,7 +3520,7 @@ I am excited for my tool\!
 
 Webinar Day - 8 AM
 
-Template- **Temp-**  **aipromoremindernew2334\_9ke4q**
+Template- **Temp-** 10minsunday8am
 
 Drive Link- [**https://drive.google.com/file/d/1CZ9IP5StTIWBtpoVcJGfhmkpKg2ZhZEA/view?usp=sharing**](https://drive.google.com/file/d/1CZ9IP5StTIWBtpoVcJGfhmkpKg2ZhZEA/view?usp=sharing) 
 
@@ -3215,11 +3530,11 @@ Hi \[$Name\],
 
   
 
-This is a quick reminder that your session on **how Flexi Genie can launch a business live in 10 MINUTES** is starting **SOON. HURRY\! 2000 PEOPLE ARE ALREADY IN...**\]
+This is a quick reminder that your \[session on **how Flexi Genie can launch a business live in 10 MINUTES** is starting **SOON. HURRY\! 2000 PEOPLE ARE ALREADY IN...**\]
 
   
 
-Session Details: \[**TODAY • 11 AM IST | Joining Link**:[ https://sb.flexifunnels.com/session-join](https://sb.flexifunnels.com/session-join) | **Webinar ID**: \]
+Session Details: \[**TODAY • 11 AM IST | Joining Link**:[ ](https://sb.flexifunnels.com/session-join)<https://sb.flexifunnels.com/genie-demo> | **Webinar ID**: \]
 
   
 
@@ -3227,9 +3542,7 @@ Session Details: \[**TODAY • 11 AM IST | Joining Link**:[ https://sb.flexifunn
 
   
 
-\[⚡ **10-minute live business** build📱 **Built directly from a phone**. Get your own AI Business Launcher Tool access link at **9 AM IST**, two hours before the session, so you can build alongside us\!
-
-\]
+\[⚡ **10-minute live business** build📱 **Built directly from a phone**.\]
 
   
 
@@ -3249,36 +3562,36 @@ We look forward to having you in the session\!
 
   
 
-Webinar Day - 9 AM   
-Template - 10mintoolaccesstemp
+Webinar Day - 9 AM 
 
-<https://drive.google.com/file/d/1J1v8ic6DZBbV4u4Q4qZTiqGgkQL5XYKP/view?usp=sharing> 
+Audience - All reg  
+Template - aipromoremindernew2334\_9ke4q\_auaqt
 
-  
-
-  
-
-Hi \[**$FirstName, 🚀 \*Your FREE AI Business-Building Tool access is LIVE\!\***\],
+Graphic - 
 
   
 
-This is a quick reminder that your \[\***exact tool you’ll be using to build alongside us and launch a business in 10 minutes.\***\]
+Hi \[$FirstName\],
 
   
 
-Session Details: \[\***Before we go LIVE in 2 hour, make sure you**:\* ✅ Claim your access\]
+This is a quick reminder that your \[registered session **BUILD YOUR BUSINESS in 10 Minutes** is happening in 2 hours.\]
 
   
 
-\[✅ Sign up and login✅ Keep the tool open and ready\! \***Claim your access now and be ready to BUILD with us at 11 AM IST.\*** 🚀\]
+Session Details: \[**Get your seat confirmation and session reminders directly on WhatsApp**.\]
 
   
 
-\[👉 \***Claim your FREE access here\*:**[ ](https://sb.flexifunnels.com/ai-event-access)<https://sb.flexifunnels.com/funnel-agent-access>  \]
+\[👉 **Get your personal invite link**:[ https://wa.me/919156444522?text=Get%20my%20workshop%20reminders](https://wa.me/919156444522?text=Get%20my%20workshop%20reminders) \]
 
   
 
-\[As I teach you how to build your offer, website, funnel, product, checkout and more, you’ll be building your own version alongside us.\]
+\[**Invite just 1 friend and unlock the $497 Marketing Automation Bundle FREE\!**\]
+
+  
+
+\[⚠️ The **session is LIVE only. No replay. Don’t miss the reminders\!**\]
 
   
 
@@ -3288,17 +3601,13 @@ We look forward to having you in the session\!
 
 ##### –Team FlexiFunnels
 
-[Join Community](https://sb.flexifunnels.com/genie-demo-comm)
-
-[Please Confirm Here](https://sb.flexifunnels.com/genie-demo)
-
 -----
 
   
 
-**10 AM REMINDER**
+**10 AM REMINDER 9**
 
-**Template** **-** uisxuibxjabuixdemo\_zr6in
+**Template** **-**10minremindertemplate, **uisxuibxjabuixdemo**
 
 <https://drive.google.com/file/d/1zPFOjgZxRe8v_O-2Uqok5B9mGzNITUHD/view?usp=sharing> 
 
@@ -3306,11 +3615,11 @@ We look forward to having you in the session\!
 
   
 
-Hi \[$FirstName, ✅ is your AI tool open?\],
+Hi \[$FirstName,\],
 
   
 
-This is a quick reminder that your \[scheduled session **Launch Your Business Online in 10 Minutes is just 60 mins away**\]
+This is a quick reminder that your \[scheduled session \***Launch Your Business Online in 10 Minutes is just 60 mins away.\***\]
 
   
 
@@ -3318,13 +3627,11 @@ Session Details: \[\*Date and time: Today at 11 AM IST, live in 60 minutes\*\]
 
   
 
-\[👉 \***Here is the joining link\*:** <https://sb.flexifunnels.com/genie-demo> | 👉 \***Webinar ID\***:  \]
+\[👉 \***Here is the joining link\*:** <https://sb.flexifunnels.com/genie-demo> \]
 
   
 
-\[\*👉 Log in to your you AI business launcher tool now so it’s ready when we start**\***:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access)
-
-\]
+\[👉 \***Webinar ID\***: \]
 
   
 
@@ -3344,7 +3651,7 @@ We look forward to having you in the session\!
 
 **10:30 AM -** 
 
-**Template -** uisxuibxjabuixdemo\_zr6in 
+**Template -**10minremindertemplate**, uisxuibxjabuixdemo**
 
 [**https://drive.google.com/file/d/1HzYlhPwRoGiHw5VqWpeAPMMJpIIstwNN/view?usp=sharing**](https://drive.google.com/file/d/1HzYlhPwRoGiHw5VqWpeAPMMJpIIstwNN/view?usp=sharing) 
 
@@ -3365,11 +3672,11 @@ Session Details: \[\***Launch Your Business Online in 10 Minutes — Directly Fr
 
   
 
-\[\***If you haven’t got access to your AI tool yet here is the link\***:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+\[👉 \***Joining Link\***:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-\[👉 \***Joining Link\***:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) | **Webinar ID**: \]
+\[ 👉 \***Webinar ID**:\* \]
 
   
 
@@ -3391,7 +3698,7 @@ We look forward to having you in the session\!
 
 **10:55 AM**
 
-**Template -** qsazazazdemolive
+**Template -** 10minlivetemplatejnfjsd, qsazazazdemolive\_m0zma
 
  [**https://drive.google.com/file/d/1qIY2KhIyBbXWmEZYEmkwE73gvOmrNbA9/view?usp=sharing**](https://drive.google.com/file/d/1qIY2KhIyBbXWmEZYEmkwE73gvOmrNbA9/view?usp=sharing) 
 
@@ -3431,9 +3738,9 @@ Session topic: \[👉 \***COME IN NOW\***:[ https://sb.flexifunnels.com/genie-de
 
   
 
-**11:05 AM**
+**11:03 AM**
 
-**Template -**  uisxuibxjabuixdemo\_zr6in, qsazazazdemolive
+**Template -** ,10minlivetemplatejnfjsd, qsazazazdemolive\_m0zma
 
   
 
@@ -3453,7 +3760,7 @@ Session topic: \[You can join if you are not there. **Showing it live: launching
 
   
 
-\[**760+ business people have already joined. If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+\[**760+ business people have already joined.**\]
 
   
 
@@ -3475,7 +3782,7 @@ Reply STOP to unsubscribe
 
 11:10 AM
 
-Template **-** newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
+Template **-** 10minlivetemplate\_new\_r9l0z newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x,newbusinessmosxd\_v9chjs
 
 Drive Link - <https://drive.google.com/file/d/15dXAF2dqQwC3-3sWXkA4FD3bZq6xiwRr/view?usp=drive_link> 
 
@@ -3515,7 +3822,7 @@ Session topic: \[The live **10 Minute Business Launch** is happening and don't m
 
 Webinar Day -11:15 AM - 
 
-Template Name - qsazazazdemolive
+Template Name - 10minlivetemplatejnfjsd, qsazazazdemolive\_m0zma
 
  Drive Link - <https://drive.google.com/file/d/1de50glZ5gsIif3o0LS8XPXqz78A3Cvq9/view?usp=drive_link>
 
@@ -3525,19 +3832,19 @@ Hello \[$FirstName\],
 
   
 
-**Your registered session is now live**: \[**One final chance to get in inside\!**\]
+**Your registered session is now live**: \[**One final chance to get in inside\!\***\]
 
   
 
-Session topic: \[**Join Here (Last Chance)**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+Session topic: \[\***Join Here (Last Chance)\***:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-\[Don't miss it\! **₹1.5 Lakhs+ worth of bonuses** will be revealed now\!\]
+\[Don't miss it\! \***₹1.5 Lakhs+ worth of bonuses\*** will be revealed now\!\]
 
   
 
-\[**Join in\! Don't wait\!** 🚨 \]
+\[\***Join in\! Don't wait\!\*** 🚨 \]
 
   
 
@@ -3556,31 +3863,29 @@ If you have any questions, please feel free to reach out to us.
 
 Webinar Day -11:25 AM 
 
-Template - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
-
-  
+Template -  10minlivetemplate\_new\_r9l0z , newbusinessmosxd\_v9chjs, 
 
 Drive <https://drive.google.com/file/d/1r59qE-ZwOsGMexZX-5JWAS-Z9g6y-D9m/view?usp=drive_link>
 
   
 
-Dear \[$FirstName, **you haven't missed out the Flexi Genie demo yet**\],
+Dear \[$FirstName, \***you haven't missed out the Flexi Genie demo yet\***\],
 
   
 
-This is a reminder for your registered session \[**is almost full**\].
+This is a reminder for your \[registered session \[**is almost full**\].
 
   
 
-Session topic: \[**This Live Flexi Genie Demo has just made everyone go crazy** 🔥\]
+Session topic: \[\***This Live Flexi Genie Demo has just made everyone go crazy\*** 🔥\]
 
   
 
-\[**Here is the link (Only last 50 spots left.❌):**[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+\[\***Here is the link (Only last 50 spots left.❌)\*:**[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-\[Join now to also get ₹1.5+ lakhs worth of attendees only bonuses.\]
+\[\*Join now to also get ₹1.5+ lakhs worth of attendees only bonuses.\*\]
 
   
 
@@ -3602,9 +3907,7 @@ I've Joined
 
 Webinar Day Last - 11:35 AM 
 
-Template - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
-
-  
+Template - 10minlivetemplate\_new\_r9l0z, newbusinessmosxd\_v9chjs, 
 
 Drive link - <https://drive.google.com/file/d/1PDHSVejWRLNqFN3RzBx2EJd9hHk4w1V6/view?usp=drive_link>
 
@@ -3618,7 +3921,7 @@ Hello \[$FirstName\],
 
   
 
-Session topic: \[**Final Chance to join:**[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+Session topic: \[\***Final Chance to join\*:**[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
@@ -3626,7 +3929,7 @@ Session topic: \[**Final Chance to join:**[ https://sb.flexifunnels.com/genie-de
 
   
 
-\[**The choice is yours. Join LIVE right now.**\]
+\[\***The choice is yours. Join LIVE right now.\***\]
 
   
 
@@ -3661,23 +3964,23 @@ Hi \[$FirstName\],
 
   
 
-This is a quick reminder that your \[registered session on **"Flexi Genie - Launch Your Business Online in 10 Minutes\!" is happening Today at 7:30 PM**.\]
+This is a quick reminder that your \[entry for the session **Launch Your Business Online in 10 Minutes, Directly From Your Phone has been successfully recorded**.\]
 
   
 
-Session Details: \[🎁**Get FREE 2-day access to the AI Business Launcher Tool inside our community\!**[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
+Session Details: \[**Join the exclusive community for major updates**:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
 
   
 
-\[Access opens at **5:30 PM today, two hours before the session**, so you can build alongside us.\]
+\[Can you please confirm if you'll be joining?\]
 
   
 
-\[**Now it's your turn to see how a simple chat with Flexi Genie can turn an idea into a real online business**.\]
+\[**If yes, you can join the session using this link on {{Date}} at {{Time}}**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-\[**Don't miss the LIVE build. Join the community here**:[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
+\[💡 Now it's your turn to **see how a simple chat with Flexi Genie can turn an idea into a real online business**.\]
 
   
 
@@ -3701,27 +4004,27 @@ We look forward to having you in the session\!
 
 <https://drive.google.com/file/d/1ATeNuhh_F4ca4LNIEQvFrgUG50O-WISA/view?usp=drive_link>   
   
-Hi \[$FirstName\],
+Hi \[**$FirstName\!**\],
 
   
 
-This is a quick reminder that your \[registered session on **Flexi Genie - Launch Your Business Online in 10 Minutes\! is Happening TONIGHT**\]
+This is a quick reminder that your \[registered session on **Flexi Genie - Launch Your Business Online in 10 Minutes - LIVE Today at 7:30 PM IST**.\]a
 
   
 
-Session Details: \[Get your access to **FREE AI 10 Minutes Business Launcher tool** inside the community. **Join the community here:** <https://sb.flexifunnels.com/genie-demo-comm> \]
+Session Details: \[**Join the community for major updates:**[ https://sb.flexifunnels.com/genie-demo-comm](https://sb.flexifunnels.com/genie-demo-comm) \]
 
   
 
-\[💡**Now it's your turn to see how a simple chat with Flexi Genie can turn an idea into a real online business**, that too with me in a live interactive implementation. **You have your own tool and build with me live. Tonight at 7:30 PM**\]
+\[💡 **Ready to turn your business idea into reality? See how Flexi Genie helps you build an online business, one simple conversation at a time.**\]
 
   
 
-\[🔴**Don't miss the LIVE build. Live Joining Link Here**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+\[🔴 **Don't miss the LIVE build. Here is the Joining Link:**[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
 
   
 
-\[⚡️**Join on time to avoid any rush**\]
+\[⚡️Join on time to avoid any rush.\]
 
   
 
@@ -3732,6 +4035,8 @@ We look forward to having you in the session\!
 ##### –Team FlexiFunnels
 
 [Join Community](https://sb.flexifunnels.com/genie-demo-comm)
+
+[Please Confirm Here](https://sb.flexifunnels.com/genie-demo)
 
   
 
@@ -3751,7 +4056,7 @@ This is a quick reminder that your \[registered session on **Flexi Genie - Launc
 
   
 
-Session Details: \[**Get your access to FREE AI 10 Minutes Business Launcher tool** inside the community. **Join the community here**🔗: <https://sb.flexifunnels.com/genie-demo-comm> \]
+Session Details: \[**Join the community here**🔗: <https://sb.flexifunnels.com/genie-demo-comm> \]
 
   
 
@@ -3763,7 +4068,7 @@ Session Details: \[**Get your access to FREE AI 10 Minutes Business Launcher too
 
   
 
-\[**Join on time to avoid any rush**\]
+\[**Join on time to avoid any rush.**\]
 
   
 
@@ -3781,54 +4086,38 @@ We look forward to having you in the session\!
 
   
 
-5:30 PM - 
+ 5:30 PM 
 
-Template - 10mintoolaccesstemp 
+Audience - All reg  
+Template - uisxuibxjabuixdemo 
 
-<https://drive.google.com/file/d/11ZDEvi74pNEvUq4j6ora6bsmYB8PvaEb/view?usp=sharing> 
+Graphic - 
 
-  
-
-Hi \[$FirstName, 🚀 **Your FREE AI Business-Building Tool is LIVE\!**\],
-
-  
-
-This is a reminder for your upcoming \[**Launch Your Business Online in 10 Minutes**\] session.
+<https://drive.google.com/file/d/1xjnMLzBlFFwuojlO-epBvyVa5U8esaDO/view?usp=drive_link> 
 
   
 
-Date and time: \[**Tonight at 7:30 PM** ( Before we go **LIVE in 1 hour, make sure you: ✅ Claim your access)**\]
+Hi \[$FirstName\],
 
   
 
-\[👉 **Claim your FREE access here**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+This is a quick reminder that your \[registered session “**BUILD YOUR BUSINESS in 10 Minutes”** is happening in 2 hours.\]
 
   
 
-\[✅ Sign up and login✅ **Keep the tool open and ready\! Claim your access now and be ready to BUILD with us at 7:30 PM IST**. 🚀\]
+Session Details: \[**Get your seat confirmation and session reminders directly on WhatsApp**.\]
 
   
 
-If you have any questions or need assistance regarding the session, please reply to this message.
+\[👉 **Get your personal invite link**:[ https://wa.me/919156444522?text=Get%20my%20workshop%20reminders](https://wa.me/919156444522?text=Get%20my%20workshop%20reminders) \]
 
   
 
-Best regards,
-
-Team FlexiFunnels
+\[**Invite just 1 friend and unlock the $497 Marketing Automation Bundle FREE\!**\]
 
   
 
-##### Reply STOP to unsubscribe.
-
-[Join Exclusive Community](https://sb.flexifunnels.com/whatsapp-family)
-
-[Here is your joining link](https://cme.sh/ai-event-join)
-
-I am excited for my tool\!
-
-  
-  
+\[⚠️ The **session is LIVE only. No replay. Don’t miss the reminders\!**\]
 
 **\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_**
 
@@ -3837,7 +4126,7 @@ I am excited for my tool\!
 
 Webinar Day - 7:00 PM
 
-Template: uisxuibxjabuixdemo\_zr6in  
+Template: 10minremindertemplate 
 
  Drive Link: <https://drive.google.com/file/d/13zmabUXAkTDrsOnTDSv1rFX-QLlcnLfZ/view?usp=sharing> 
 
@@ -3851,15 +4140,15 @@ This is a quick reminder that your \[**scheduled session is just 30 min away.**\
 
   
 
-Session Details: \[**Launch Your Business Online in 10 Minutes — Directly From Your Phone | Live Build**\]
+Session Details: \[\***Launch Your Business Online in 10 Minutes — Directly From Your Phone | Live Build.\***\]
 
   
 
-\[👉 **Here is the joining link:**[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) | 👉 **\*Webinar ID\***: \]
+\[👉 **Here is the joining link:** <https://sb.flexifunnels.com/genie-demo> \]
 
   
 
-\[**If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) 
+\[👉 **Webinar ID:** \]
 
   
 
@@ -3881,7 +4170,7 @@ We look forward to having you in the session\!
 
 Webinar - 7:25 PM - 
 
-Template: qsazazazdemolive
+Template: reminder10min\_kznpt
 
 Drive Link - [**https://drive.google.com/file/d/1qIY2KhIyBbXWmEZYEmkwE73gvOmrNbA9/view?usp=sharing**](https://drive.google.com/file/d/1qIY2KhIyBbXWmEZYEmkwE73gvOmrNbA9/view?usp=sharing) 
 
@@ -3921,7 +4210,7 @@ Session topic: \[👉 COME IN NOW:[ https://sb.flexifunnels.com/genie-demo](http
 
 7:30 PM (Reg + missed) 
 
-Template- qsazazazdemolive
+Template- reminder10min\_kznpt 
 
   
 
@@ -3929,44 +4218,41 @@ Drive Link - <https://drive.google.com/file/d/1U8U1tbiXiqmR-dQRgUzrFJjc9jQMbX7j/
 
   
 
-Hello \[$Name, **Don't miss this\!**\],
+Dear \[$FirstName, **Don't miss this**\],
 
   
 
-**Your registered session is now live**: \[🚨 **IS HOUSEFULL - & The Live Flexi Genie Demo just started 🔥**\]
+This is a reminder for \[your registered session🚨 **IS HOUSEFULL - & The Live Flexi Genie Demo just started** 🔥\].
 
   
 
-Session topic: \[**You can join if you are not there. Showing it live, launching the business live in just 10 Minutes.**\]
+Session topic: \[You can join if you are not there. **Showing it live, launching the business live in just 10 Minutes.**\]
 
   
 
-\[**760+ business people have already joined.****If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+\[**760+ business people have already joined.**\]
 
   
 
-\[**If you haven't joined yet, join now as seats might get full** you will miss the chance to see the live business building implementation. \]
+\[**If you haven't joined yet, join now as seats might get full**:[ ](https://cme.sh/Exclusive-live)<https://sb.flexifunnels.com/genie-demo> \]
 
   
 
-**Join the live session here**: \[<https://sb.flexifunnels.com/genie-demo> \]
+If you have any queries, please reply to this message.
 
   
 
-##### If you have any questions, please feel free to reach out to us.
+##### —Team Saurabh Bhatnagar
 
-  
-  
+Reply STOP to unsubscribe
 
-**\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_**
+**\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_**
 
   
 
 Webinar Day -7:40 PM 
 
-Template - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
-
-  
+Template - reminder10min\_kznpt\_91qrs\_sldux newbusinessmosxd\_v9chjs, 
 
 Drive 
 
@@ -3976,11 +4262,11 @@ Drive
 
 Dear \[$Name\]
 
-This is a reminder for your \[registered session \[that is **LIVE RIGHT NOW** | This is just insane; **all the freelancers, business owners, and solopreneurs are going crazy inside.** 🔥\].
+This is a reminder for your \[registered session that is **LIVE RIGHT NOW** | This is just insane; **all the freelancers, business owners, and solopreneurs are going crazy inside.** 🔥\].
 
   
 
-Session topic: \[**The live 10 Minute Business Launch is happening and don't miss this out. If you haven’t got access to your AI tool yet here is the link**:[ https://sb.flexifunnels.com/funnel-agent-access](https://sb.flexifunnels.com/funnel-agent-access) \]
+Session topic: \[**The live 10 Minute Business Launch is happening now**\]
 
   
 
@@ -4010,7 +4296,7 @@ I've Joined
 
 Webinar Day Last - 7:50 PM 
 
-Template - qsazazazdemolive,   video - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
+Template -reminder10min\_kznpt\_91qrs\_sldux,   video - newbusinessmosxd\_v9chjs, uisxuibxjabuixdemo\_zr6in\_dws7x
 
   
 
@@ -4046,6 +4332,38 @@ If you have any questions, please feel free to reach out to us.
 
 [Join Live](https://sb.flexifunnels.com/genie-demo)
 
+Hi \[$FirstName\],
+
+  
+
+This is a quick reminder that your \[registered session is **Revealing 5 Business Models to make easy money in 2026 even as a beginner using AI**. 🔥\]
+
+  
+
+Session Details: \[**Final Chance to join**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+
+  
+
+\[You can watch others build their success… or start building yours.\]
+
+  
+
+\[**The choice is yours. Join LIVE right now.**\]
+
+  
+
+\[**Join the live session here**:[ https://sb.flexifunnels.com/genie-demo](https://sb.flexifunnels.com/genie-demo) \]
+
+  
+
+We look forward to having you in the session\!
+
+  
+
+##### –Team FlexiFunnels
+
+[Here is Joining Link](https://sb.flexifunnels.com/genie-demo)
+
   
 **  
 **
@@ -4072,11 +4390,11 @@ If you have any questions, please feel free to reach out to us.
 You're in. Here's what's happening on {{Webinar Date}}  
   
 
-A complete business - website, product, checkout, payments, members area, automations - built live in 10 minutes. Typed into a phone. From an empty account. 
+\*A complete business - website, product, checkout, payments, members area, automations - built live in 10 minutes. Typed into a phone. From an empty account.\* 
 
   
 
-With a business, the room picks up on the spot. Plus, \*get exclusive free access to the 10-Minute AI Business Launcher tool Sunday at 9 AM\!\* Set your alarms and join us to build a business live with step-by-step implementation.   
+With a business, the room picks up on the spot. Set your alarms and join us to build a business live with step-by-step implementation.   
   
 
 No laptop. No coding. No designer. Nothing pre-built.
@@ -4085,9 +4403,7 @@ No laptop. No coding. No designer. Nothing pre-built.
 
 🔥 \*Live Like Workshop\* → {{Webinar Date}}  
   
-\*Joining Link and other updates will be dropped soon.\*
-
-  
+Joining Link and other updates will be dropped soon
 
 -----
 
@@ -4125,8 +4441,6 @@ To make sure you get maximum value from Sunday's session, we need to understand 
 
 ## (This helps us personalize the workshop experience for you.)
 
-## 🎁 *BONUS: Get FREE access to the AI Business Builder Tool on Sunday at 9 AM and build your own online business step by step, alongside us\!*
-
 ## \-----
 
 ## 👉 Stay Connected for Daily Value & Business Growth Updates:
@@ -4152,8 +4466,6 @@ We're here to help you win 🚀
 Hey everyone\! Hope you're doing great 😊
 
 This Sunday at 11 AM, we're building a REAL business live – from an empty account, on a phone, in just 10 minutes. ⏱️
-
-🎁 *BONUS: Get FREE access to the AI Business Builder Tool this Sunday at 9 AM for 2 days, so you can build your own business step by step\!*
 
 ✨ We're excited to meet you live – 19,500+ businesses already run on this platform.
 
@@ -4182,8 +4494,6 @@ Poll:
 \[FREE Bonus\] We're giving you exclusive premium training for FREE (Market Price – $497), so you can get ready before Sunday's workshop.
 
 ✅ "Zero to One Crore" training – already helped 1,000+ beginners, marketers, founders and creators generate real online income.
-
-**Your tool access will go live on Sunday at 9 AM, just 2 hours before the live session.** 
 
 React "👍" now to unlock it – free, for a limited time.
 
@@ -4215,6 +4525,8 @@ Watch it before Sunday's 11 AM workshop. When you see a business go live in 10 m
 
   
 
+[**https://drive.google.com/file/d/1zu5\_LWN8qTOqMzjg4XCZZ5Eu7fIRYWJN/view?usp=sharing**](https://drive.google.com/file/d/1zu5_LWN8qTOqMzjg4XCZZ5Eu7fIRYWJN/view?usp=sharing) 
+
 **☀️ \*GOOD MORNING, EVERYONE\!\***
 
 **🔥 \*TOMORROW\! At 11 AM, we’re about to show you something that could completely change the way you think about building a business.\***
@@ -4229,10 +4541,6 @@ You’ll see Flexi Genie turn an idea into a website, product, checkout & paymen
 
 Come ready. Tomorrow is going to be BIG\! 🔥
 
-**P.S. We will be giving you exclusive access to the AI Business Builder Tool to implement the exact process with us live, step-by-step, tomorrow at 9 AM.**
-
-  
-
 **Poll**
 
 **\*Are you ready to build and launch your business in just 10 minutes? Are you excited?\***
@@ -4242,10 +4550,6 @@ Yes, I am\!
 I want to build my business from my phone\!
 
 No, it's impossible 
-
-I want my tool
-
-  
 
 -----
 
@@ -4285,7 +4589,7 @@ Show me the demo right now\!
 
   
 
-🚨Set your alarms for tomorrow's session at 11 AM and be available at 9 AM to get 2-Day exclusive access to the AI Business Building Tool for FREE. Join at least 15 minutes early.
+🚨Set your alarms for tomorrow's session at 11 AM and Join at least 15 minutes early.
 
   
 
@@ -4299,14 +4603,17 @@ Show me the demo right now\!
 ## **🕕 6:00 PM — Demo teaser**
 
   
+  
 
-<https://drive.google.com/file/d/1oWIIcyOpXB_2sm3z_cX85MulqvsmpEYJ/view?usp=sharing> 
+<https://drive.google.com/file/d/1U3K99_LFyj6ZAW43Jav2h4rrDQi-eO72/view?usp=sharing> 
+
+ 
 
 🚨 \*THE FUNNEL BUILDER AGENT DEMO EXPERIENCE IS LIVE\!\* 👀
 
   
 
-\*Here’s a quick glimpse of what building with chat could look like, plus FREE 2-Day access to the real AI 10-Minute Business Launcher tool, available tomorrow at 11 AM\*.
+\*Here’s a quick glimpse of what building with chat could look like\*.
 
   
 
@@ -4344,15 +4651,15 @@ Note: This is a teaser experience created to give you a feel for how simple busi
 
 ## **🕗 8:00 PM — Pre-session video**
 
-{{VIDEO}}- <https://drive.google.com/file/d/1n3-O49WMB5Pb6thoMiGHO-t6Hoy7pDF0/view?usp=sharing>
+{{VIDEO}}- 
+
+[**https://drive.google.com/file/d/1M5lMxxt9boiStZFG9u12vc7QF0d77xt-/view?usp=drive\_link**](https://drive.google.com/file/d/1M5lMxxt9boiStZFG9u12vc7QF0d77xt-/view?usp=drive_link)
 
 🔥 \[Important\] Do not forget to watch this video before we go live tomorrow at 11 AM\!
 
 Just a Few Hours Left 🛑 Before We Reveal Flexi Genie That Can Put an AI Brain Into Your Business And Launch Your Complete Business In Just 10 Minutes\!
 
-🎁 **BONUS: Get FREE 2-Day Access to the Real AI 10-Minute Business Launcher Tool, available tomorrow at 9 AM\!**
-
-**Join here if you haven't joined yet:** {{LINK}}
+**Join here if you haven't joined yet:**  <https://sb.flexifunnels.com/genie-demo>
 
 **Date & Time: {{DATE}} | 11 AM IST | LIVE SESSION**
 
@@ -4365,37 +4672,9 @@ We hope you're ready\! Show some excitement by reacting to this message. 🔥
 
 -----
 
-## **🕤 9:30 PM — Tonight / tomorrow build teaser**
-
-  
-
-<https://drive.google.com/file/d/1yMm-fgDb3FOGiiBl8a-nwxmKJ-4ViBto/view?usp=sharing> 
-
-🛑 TOMORROW in the session, a timer starts at 00:00.
-
-10 minutes later, there's a business on the internet. Websites live on a real URL. Product priced. UPI taking payments. Automations running.
-
-Built on a phone. From zero. In front of everyone watching.
-
-And what do you need to bring? Nothing. No laptop, no idea, no design skill, no coding, no money.
-
-🔥 The business we build hasn't been chosen yet. It gets picked from replies to these messages — not prepared, not ours.
-
-🕐 **{{DATE}}, 11 AM. Join by 10:45 AM**
-
-**Joining link:** {{LINK}}
-
-⚠️ No replay. No recording. It doesn't run again.
-
-👇 React any emoji if you are ready. Yours could be the one on screen.
-
------
-
 # **DAY 2 — WEBINAR DAY**
 
------
-
------
+  
 
 **8 AM**
 
@@ -4417,45 +4696,25 @@ React 👍 if you’ve watched the video and your 2026 goal is to launch a compl
 
   
 
-[**https://drive.google.com/file/d/1J1v8ic6DZBbV4u4Q4qZTiqGgkQL5XYKP/view?usp=sharing**](https://drive.google.com/file/d/1J1v8ic6DZBbV4u4Q4qZTiqGgkQL5XYKP/view?usp=sharing) 
+**Graphic - Only Text**
 
   
 
-🚀 Your FREE AI Business-Building Tool access is LIVE\!
+📢 **Registered for BUILD YOUR BUSINESS in 10 Minutes?**
 
   
 
-This is the exact tool you’ll be using to build alongside us and launch a business in 10 minutes.
+Get your seat confirmation + session reminders on WhatsApp, plus your personal invite link (1 friend = $497 Marketing Automation Bundle FREE) 👇
 
   
 
-Before we go LIVE in 2 hours, make sure you:
+👉 <https://wa.me/919156444522?text=Get%20my%20workshop%20reminders>
 
   
 
-✅ Claim your access
+Tap the link → hit Send → done in 5 seconds ✅
 
-✅ Sign up and login
-
-✅ Keep the tool open and ready
-
-  
-
-👉 Claim your FREE access here:
-
-https://sb.flexifunnels.com/funnel-agent-access
-
-  
-
-As we teach you how to build your offer, website, funnel, product, checkout and more, you’ll be building your own version alongside us.
-
-  
-
-So don’t wait for the session to start.
-
-  
-
-Claim your access now and be ready to BUILD with us at 11 AM IST. 🚀
+⚠️ The session is LIVE only, no replay. Don't miss the reminders.
 
   
 
@@ -4487,8 +4746,6 @@ Market Price: $497 – FREE for first 100 live attendees
 
 (Bonuses disappear once the room fills)
 
-👉 If you have missed your free access to  AI Business Launcher Tool using which we build business live with you click here to get it now: <https://sb.flexifunnels.com/funnel-agent-access>
-
 Drop a 👍 in the chat if you’re joining – would love to see who’s coming live\!
 
 -----
@@ -4509,19 +4766,13 @@ Drop a 👍 in the chat if you’re joining – would love to see who’s coming
 
 Get set now 👇
 
-1️⃣ AI tool open in one tab
+1️⃣ Zoom ready in another
 
-2️⃣ Zoom ready in another
-
-3️⃣ Notebook, pen, and your one idea
+2️⃣ Notebook, pen, and your one idea
 
   
 
 🔗 Join here: https://sb.flexifunnels.com/genie-demo
-
-  
-
-If you haven’t got access to your AI tool yet here is the link: https://sb.flexifunnels.com/funnel-agent-access
 
   
 
@@ -4536,16 +4787,6 @@ Come in by 10:45. At 11:00 sharp, your idea starts becoming a real business ⚡
   
 
 🛑 15 Minutes Left, before the implementation starts and you will be left behind if you will not have access
-
-  
-
-Just click on the link, fill up the form, get the credentials on your email. Sit with your tool open live.
-
-  
-
-Here is the access link if you missed it: https://sb.flexifunnels.com/funnel-agent-access
-
-  
 
 -----
 
@@ -4646,7 +4887,7 @@ POLL
 
   
 
-Quick Question: Have you joined the session?
+\*Quick Question: Have you joined the session?\*
 
 Yes\! I'm inside the webinar
 
@@ -4777,7 +5018,7 @@ POLL
 
   
 
-Hey\! 👋 How's the training going?
+\*Hey\! 👋 How's the training going?\*
 
 👉 Amazing\! I'm seeing a business built in 10 minutes.
 
@@ -4791,11 +5032,37 @@ Hey\! 👋 How's the training going?
 
   
   
-**  
-**
+  
 
-# 11 AM Automated calls**  
-**
+**Webinar DAY - 5 PM**  
+  
+🎉 **Hey Amazing Doers\!**
+
+We loved having you in the webinar\! 🙌 As promised,1 here are your \***exclusive bonuses\***:
+
+**\*Claim & Watch These to Start Generating Online Results in 2026\*:**
+
+  
+
+  - \*Social Media Planner Custom GPT\* - https://cme.sh/FREE-GPT **  
+    ****  
+      
+    **
+  - \*10-Minute AI Business Launcher tool (1 Day of Access Left)\* - <https://sb.flexifunnels.com/funnel-agent-access> 
+  - **\*16-Hour AI Marketing Course\*** – <https://sb.flexifunnels.com/im-workshopreplay>
+  - **\*150+ Ideas to Get High-Ticket Clients\*** – <https://youtu.be/At6LS1XYREM?si=FW8MPl27zQGJj6_J>
+  - **\*1 Crore in 150 Days – Digital Product Selling\*** –[ https://youtu.be/T1F8GCKjCkM?si=CmaQhl4QwhzyssY6](https://youtu.be/T1F8GCKjCkM?si=CmaQhl4QwhzyssY6)
+  - **\*150+ Growth Hacks to Increase Sales\*** – <https://youtu.be/S8Y6Ds2K2uY?si=TEwgLKdxZ4LNcD-r>
+  - **\*Zero To One Crore Series\*** – <https://youtu.be/oj5xRFCwA4c?si=F-7wMevPrdCrSsgx>
+
+**\*Community Challenge\*:** Watch \***one video today** and **share one insight or tip\*** in the comments. Let’s help each other grow faster\! 🚀
+
+Missed the session or want to revisit the webinar? \***Register here\*:** <https://sb.flexifunnels.com/funnel-agent>
+
+  
+  
+
+# 11 AM Automated calls  
 
 **SUNDAY - 11 AM Webinar** **  
   
@@ -4939,10 +5206,6 @@ Come ready. Tonight is going to be BIG\! 🔥
 
   
 
-P.S.: We will be dropping access to the 10-Minute AI Business Launcher tool at 5:30 PM. Kindly set your alarms and be available so that you don't miss out on access and can build your business live during the event.
-
-  
-
 -----
 
   
@@ -4951,50 +5214,25 @@ P.S.: We will be dropping access to the 10-Minute AI Business Launcher tool at 5
 
   
 
-  
-  
-
-Drivelink- <https://drive.google.com/file/d/13v63qCOhhkoGaujL_KSy9tIwmJrXQxxm/view?usp=sharing>
-
-🚀 Your FREE AI Business-Building Tool access is LIVE\!
+**Graphic - Only Text**
 
   
 
-This is the exact tool you’ll be using to build alongside us during the AI Income Blueprint Event.
+📢 Registered for BUILD YOUR BUSINESS in 10 Minutes?
 
   
 
-Before we go LIVE in 2 hours, make sure you:
+Get your seat confirmation + session reminders on WhatsApp, plus your personal invite link (1 friend = $497 Marketing Automation Bundle FREE) 👇
 
   
 
-✅ Claim your access
-
-✅ Sign up and log in
-
-✅ Keep the tool open and ready
+👉 <https://wa.me/919156444522?text=Get%20my%20workshop%20reminders>
 
   
 
-👉 Claim your FREE access here:
+Tap the link → hit Send → done in 5 seconds ✅
 
-https://sb.flexifunnels.com/funnel-agent-access
-
-  
-
-As we teach you how to build your offer, website, funnel, product, checkout, and more, you’ll be building your own version alongside us.
-
-  
-
-So don’t wait for the session to start.
-
-  
-
-Save your joining link: https://sb.flexifunnels.com/genie-demo
-
-  
-
-Claim your access now and be ready to BUILD with us at 7:30 PM IST. 🚀
+⚠️ The session is LIVE only, no replay. Don't miss the reminders.
 
   
 
@@ -5005,50 +5243,22 @@ Claim your access now and be ready to BUILD with us at 7:30 PM IST. 🚀
 **6:30 PM**
 
   
-  
+
+<https://drive.google.com/file/d/14v2rmIu_mmcpGRVFgUWGeqRk7dxl6Gk9/view?usp=sharing>
 
   
 
-🔥 \[LIVE in 60 min\] EXCLUSIVE LIVE BONUS (Only for the first 100 Attendees)
+🔥 \[LIVE Today at 7:30 PM IST\] EXCLUSIVE LIVE BONUS
 
-  
+Who here wants to grow as a content creator and never run out of post ideas? 👇
 
-Quick question…
+🎁 Every live attendee gets our Social Media Planner GPT FREE. Plan 30 days of content in minutes and grow your audience, with earning potential of up to ₹1 Lakh/month 💰
 
-  
+👉 Join at 7:30 PM : https://sb.flexifunnels.com/genie-demo
 
-Who here wants to start getting high-paying clients in minutes? 👇
+(Free only for live attendees)
 
-  
-
-We know a lot of people here are trying to figure this out – so we’re doing something special today.
-
-  
-
-Get Premium Training on “150+ Proven Ideas to Get Your First & Next Client.”
-
-  
-
-Market Price: $497 – FREE for the first 100 live attendees
-
-  
-
-If you haven’t got access to your AI tool yet, here is the link: https://sb.flexifunnels.com/funnel-agent-access
-
-  
-
-👉 Join here at 7:30 PM: https://sb.flexifunnels.com/genie-demo 
-
-(Bonuses disappear once the room fills)
-
-👉 Webinar ID: 811 4794 0387
-
-  
-
-Drop a 👍 in the chat if you’re joining – would love to see who’s coming live\!
-
-  
-  
+Drop a 👍 if you’re joining\!
 
 -----
 
@@ -5058,33 +5268,28 @@ Drop a 👍 in the chat if you’re joining – would love to see who’s coming
 **7:00 PM**
 
   
-  
+
+<https://drive.google.com/file/d/1d476C4zLY-WBoAPvMm_bH3ca1WZIEvsK/view?usp=drive_link> 
 
   
 
-⏰ 10-minute Business Launch Live Implementation starts in 30 minutes\!
+⏰ \*10 Minutes Business Launch Live Implementation starts in 30 minutes\!\*
 
   
 
 Get set now 👇
 
-1️⃣ AI tool open in one tab
+1️⃣ Zoom ready in another
 
-2️⃣ Zoom ready in another
-
-3️⃣ Notebook, pen, and your one idea
+2️⃣ Notebook, pen, and your one idea
 
   
 
-🔗 Join here: https://sb.flexifunnels.com/genie-demo
+🔗 \***Join here\***: <https://sb.flexifunnels.com/genie-demo> 
 
   
 
-If you haven’t got access to your AI tool yet here is the link: <https://sb.flexifunnels.com/funnel-agent-access> 
-
-  
-
-Come in by 7:15. At 7:30 sharp, your idea starts becoming a real business ⚡
+Come in by 7:15 PM. At 7:30 PM sharp, your idea starts becoming a real business ⚡
 
   
 
@@ -5096,17 +5301,7 @@ Come in by 7:15. At 7:30 sharp, your idea starts becoming a real business ⚡
 
   
 
-🛑 15 Minutes Left before the implementation starts, and you will be left behind if you do not have access
-
-  
-
-Just click on the link, fill out the form, and get the credentials in your email. Sit with your tool open live.
-
-  
-
-Here is the access link if you missed it: <https://sb.flexifunnels.com/funnel-agent-access> 
-
-  
+🛑 **15 Minutes Left before the implementation starts, and you will be left behind if you do not have access**
 
 -----
 
@@ -6770,4 +6965,4 @@ Topic:
 
   
 
-\*{**The Launch-In-A-Day Starter Kit is being unlocked inside — t
+\*{**The Launch-In-A-Day Starter Kit is being unlocked inside — the exact prompt

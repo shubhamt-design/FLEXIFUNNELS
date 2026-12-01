@@ -106,6 +106,8 @@ main { min-width: 0; display: grid; gap: 14px; align-content: start; }
 .params li { border: 1px solid var(--line); display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 7px 8px; border-radius: 8px; background: var(--bg); }
 .params .pn { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); padding-top: 2px; }
 .params .pv { min-width: 0; overflow-wrap: anywhere; font-size: .92rem; }
+.params .tplname { font-family: var(--font-mono); font-size: .86rem; }
+.params.tpllist li { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem) auto; align-items: center; }
 
 .bubble { border: 1px solid var(--line); color: var(--fg); background: var(--bubble); border-radius: 4px 12px 12px 12px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .93rem; max-width: 62ch; }
 .bubble .p { background: var(--param); color: var(--param-fg); border-radius: 3px; padding: 0 2px; }

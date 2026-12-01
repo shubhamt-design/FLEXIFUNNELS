@@ -370,6 +370,7 @@
   }
 
   function sectionKind(title) {
+    if (/all template/i.test(title)) return 'templates';
     if (/assets|meeting|guidelines|automated calls|^sms/i.test(title)) return 'info';
     return 'community';
   }
@@ -464,8 +465,29 @@
     sections.forEach(function (s) {
       if (s.blocks.some(function (b) { return b.type === 'broadcast'; })) s.kind = 'broadcast';
       if (/guidelines/i.test(s.title)) splitCommunitySetup(s);
+      if (s.kind === 'templates') buildTemplateList(s);
     });
     return sections;
+  }
+
+  // The template list section is "- name - Media (where)" lines; give each
+  // template name its own copy button.
+  function buildTemplateList(section) {
+    var items = [];
+    section.blocks.forEach(function (b) {
+      (b.text || '').split('\n').forEach(function (line) {
+        var l = line.replace(/^\s*-\s*/, '').replace(/\*/g, '').trim();
+        if (!l) return;
+        l.split(/,\s*/).forEach(function (part) {
+          var m = part.match(/^([A-Za-z0-9_]{4,})\s*(?:[-–]\s*(.*))?$/);
+          // WhatsApp template names are always lowercase; skip repeats.
+          if (m && !items.some(function (i) { return i.name === m[1].toLowerCase(); })) items.push({ name: m[1].toLowerCase(), note: (m[2] || '').trim() });
+          else if (m) return;
+          else if (items.length) items[items.length - 1].note += (items[items.length - 1].note ? ', ' : '') + part.trim();
+        });
+      });
+    });
+    section.blocks = [{ type: 'templatelist', title: 'All AiSensy templates', items: items, text: items.map(function (i) { return i.name + ' ' + i.note; }).join('\n'), templates: items.map(function (i) { return i.name; }), media: [], mediaNotes: [] }];
   }
 
   // The community guidelines section holds the community title and

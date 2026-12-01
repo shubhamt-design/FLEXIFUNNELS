@@ -34,21 +34,6 @@
     "type": "image",
     "file": "1znvxM7HyEgpJ3uaqBlkID0FS6_mNLeqE.jpg"
   },
-  "1oWIIcyOpXB_2sm3z_cX85MulqvsmpEYJ": {
-    "title": "6 PM demo teaser",
-    "type": "image",
-    "file": "1oWIIcyOpXB_2sm3z_cX85MulqvsmpEYJ.jpg"
-  },
-  "1yMm-fgDb3FOGiiBl8a-nwxmKJ-4ViBto": {
-    "title": "9:30 PM",
-    "type": "image",
-    "file": "1yMm-fgDb3FOGiiBl8a-nwxmKJ-4ViBto.png"
-  },
-  "1J1v8ic6DZBbV4u4Q4qZTiqGgkQL5XYKP": {
-    "title": "9 AM",
-    "type": "image",
-    "file": "1J1v8ic6DZBbV4u4Q4qZTiqGgkQL5XYKP.png"
-  },
   "1KdPwTky_gjskS3SYTZ_H0ruXmP0aIvBB": {
     "title": "10 AM",
     "type": "image",
@@ -73,11 +58,6 @@
     "title": "11:15 AM",
     "type": "image",
     "file": "1Dsg7Jy8ktr_xKkXPBfD_Aao_gxs7eXIW.png"
-  },
-  "13v63qCOhhkoGaujL_KSy9tIwmJrXQxxm": {
-    "title": "5:30 PM",
-    "type": "image",
-    "file": "13v63qCOhhkoGaujL_KSy9tIwmJrXQxxm.png"
   },
   "1Jq2HqskOyAafipJqlAnArgLC3iAI8UGD": {
     "title": "11:10 AM",
@@ -169,11 +149,6 @@
     "type": "image",
     "file": "1-6_gdXDyr5wB7OEoy7tpGRVxxBRr2klQ.png"
   },
-  "11ZDEvi74pNEvUq4j6ora6bsmYB8PvaEb": {
-    "title": "Webinar day - 5:30 PM",
-    "type": "image",
-    "file": "11ZDEvi74pNEvUq4j6ora6bsmYB8PvaEb.png"
-  },
   "13zmabUXAkTDrsOnTDSv1rFX-QLlcnLfZ": {
     "title": "Webinar day - 7 PM",
     "type": "image",
@@ -238,5 +213,49 @@
     "title": "7:30 PM Encore - 2:30 PM",
     "type": "image",
     "file": "1gPbzF_CZ6T0S02T59mzuN8q40X6cWQE2.png"
+  },
+  "1inkTRXTjbIEOVzHryPQ5rLiFPqDJ70DI": {
+    "title": "One Man Army - 15 Nov 11 AM",
+    "type": "image",
+    "file": "1inkTRXTjbIEOVzHryPQ5rLiFPqDJ70DI.png"
+  },
+  "1FgtuwX_Yn4xsyKE9oN7WKGuauKuIZvQM": {
+    "title": "7:45 PM show-up (live screenshot)",
+    "type": "image",
+    "file": "1FgtuwX_Yn4xsyKE9oN7WKGuauKuIZvQM.png"
+  },
+  "1d476C4zLY-WBoAPvMm_bH3ca1WZIEvsK": {
+    "title": "7 PM - live in 30 minutes",
+    "type": "image",
+    "file": "1d476C4zLY-WBoAPvMm_bH3ca1WZIEvsK.jpg"
+  },
+  "14v2rmIu_mmcpGRVFgUWGeqRk7dxl6Gk9": {
+    "title": "Free Social Media Planner GPT",
+    "type": "image",
+    "file": "14v2rmIu_mmcpGRVFgUWGeqRk7dxl6Gk9.jpg"
+  },
+  "1mAWXeAK-HTn4-dHNmmAdCxGVXTE79MIt": {
+    "title": "We're live - join now",
+    "type": "image",
+    "file": "1mAWXeAK-HTn4-dHNmmAdCxGVXTE79MIt.jpg"
+  },
+  "1ETgNrk8FkCBzqSaRHYVOYUcpQ695PYj6": {
+    "title": "Funnel maths (ads video)",
+    "type": "video",
+    "size": "121.4 MB"
+  },
+  "1PLmwkYZCq-9Rvw7RrJFay2KLdfElQI1R": {
+    "title": "7:45 PM video",
+    "type": "video",
+    "size": "11.2 MB"
+  },
+  "1eov9rAXJVPoB_KBbZJw88OewW2uUSuP7": {
+    "title": "Nested Sequence 56",
+    "type": "video",
+    "size": "8.7 MB"
+  },
+  "1xjnMLzBlFFwuojlO-epBvyVa5U8esaDO": {
+    "title": "Not found on Drive",
+    "type": "missing"
   }
 }

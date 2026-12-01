@@ -38,7 +38,7 @@
 
   // ---------- schedule groups ----------
   var GROUPS = [
-    { name: 'Reference', test: function (t) { return /meeting|assets|guidelines/i.test(t); } },
+    { name: 'Reference', test: function (t) { return /meeting|assets|guidelines|all template/i.test(t); } },
     { name: 'Sunday · 11 AM webinar', day: 0, test: function (t) { return /11 AM|encore/i.test(t); } },
     { name: 'Tuesday · 7:30 PM webinar', day: 2, test: function (t) { return /tuesday|automated calls 7:30|sms 7:30/i.test(t); } },
     { name: 'Wednesday · 7:30 PM webinar', day: 3, test: function (t) { return /wednesday/i.test(t); } },
@@ -206,6 +206,14 @@
 
   function card(b, si, bi, showWhere) {
     if (b.type === 'divider') return '<div class="divider">' + esc(b.title) + '</div>';
+    if (b.type === 'templatelist') {
+      return '<article class="card"><div class="card-head"><span class="time">' + esc(b.title) + '</span>' +
+        (showWhere ? '<span class="where">' + esc(state.sections[si].title) + '</span>' : '') + '</div>' +
+        '<ol class="params tpllist">' + b.items.map(function (it) {
+          return '<li><span class="pv tplname">' + esc(it.name) + '</span><span class="where">' + esc(it.note || '') + '</span>' +
+            '<button class="btn small" data-copy="' + esc(it.name) + '" data-what="Template name">Copy</button></li>';
+        }).join('') + '</ol></article>';
+    }
     var sent = isSent(si, bi);
     var head = '<div class="card-head">' +
       (b.title ? '<span class="time">' + esc(b.title) + '</span>' : '') +
@@ -253,7 +261,7 @@
     return '<article class="card ' + b.type + (sent ? ' sent' : '') + '">' + head + body + '</article>';
   }
 
-  var KIND_LABEL = { broadcast: 'AiSensy broadcast', community: 'WhatsApp community', info: 'Reference' };
+  var KIND_LABEL = { broadcast: 'AiSensy broadcast', community: 'WhatsApp community', info: 'Reference', templates: 'Template list' };
 
   function renderRail() {
     var day = new Date().getDay();
