@@ -61,11 +61,13 @@ It signs in at `app.aisensy.com`, finds the templates page, and keeps the JSON
 the dashboard itself loads — it does not scrape the rendered table, so a
 redesign of the page doesn't break it.
 
-- It doesn't need to be told where the templates live. With no `--url` it tries
-  `/templates`, `/manage-templates`, `/template-messages`, `/wa-templates`,
-  `/whatsapp-templates`, `/project/templates` and `/dashboard/templates` in
-  turn, and stops at the first one that yields templates — then prints which
-  one worked, so you can pin it with `--url` afterwards.
+- It doesn't need to be told where the templates live. The page is
+  `/projects/<projectId>/manage/template-message`, and the project id is read
+  out of the dashboard URL after login rather than guessed. A few generic
+  paths are tried after that in case an account is laid out differently. It
+  stops at the first address that yields templates and prints which one
+  worked. AiSensy serves its 404 page with a 200 status, so the script judges
+  a page by whether templates came back, not by the status code.
 - `--state .aisensy-session.json` saves the signed-in session and reuses it on
   the next run, so an OTP is a once-per-expiry chore rather than every run.
   **That file is a credential** — it's git-ignored; keep it that way.

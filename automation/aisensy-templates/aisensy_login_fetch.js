@@ -33,16 +33,20 @@ const OUT = flag('out', 'templates_raw.json');
 const TEMPLATES_URL = flag('url', '');
 const STATE_FILE = flag('state', '');
 
-// AiSensy has moved this page before. Rather than hard-code one guess, try each
-// and keep the one that actually produces templates.
-const CANDIDATE_PATHS = [
+// The templates page lives under the signed-in project:
+//   /projects/<projectId>/manage/template-message
+// The project id is read from the dashboard after login, never guessed. These
+// generic paths are only a fallback for an account laid out differently.
+const projectPaths = (id) => [
+  `/projects/${id}/manage/template-message`,
+  `/projects/${id}/manage/templates`,
+  `/projects/${id}/templates`,
+];
+const FALLBACK_PATHS = [
   '/templates',
   '/manage-templates',
   '/template-messages',
-  '/wa-templates',
   '/whatsapp-templates',
-  '/project/templates',
-  '/dashboard/templates',
 ];
 const EXTRA_WAIT = parseInt(flag('wait', '8000'), 10);
 const OTP_WAIT = parseInt(flag('otp-wait', '300'), 10) * 1000;
@@ -177,9 +181,23 @@ function harvest(node, found, depth = 0) {
   }
 
   const origin = new URL(page.url()).origin;
+
+  // Find the project id. It is in the dashboard URL; if we landed somewhere
+  // without one, open the home page and look again.
+  const idFrom = (u) => (u.match(/\/projects\/([a-f0-9]{8,})/i) || [])[1];
+  let projectId = idFrom(page.url());
+  if (!projectId && !TEMPLATES_URL) {
+    await page.goto(origin + '/', { waitUntil: 'domcontentloaded' }).catch(() => {});
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(5000);
+    projectId = idFrom(page.url());
+  }
+  if (projectId) console.log(`project id: ${projectId}`);
+  else if (!TEMPLATES_URL) console.log('no project id in the URL; falling back to generic paths');
+
   const targets = TEMPLATES_URL
     ? [TEMPLATES_URL]
-    : CANDIDATE_PATHS.map((p) => origin + p);
+    : [...(projectId ? projectPaths(projectId) : []), ...FALLBACK_PATHS].map((p) => origin + p);
 
   for (const target of targets) {
     const before = collected.length;
@@ -192,6 +210,8 @@ function harvest(node, found, depth = 0) {
       console.log(`  HTTP ${resp.status()}, skipping`);
       continue;
     }
+    // AiSensy serves its "YOU SEEM LOST!" page with a 200, so status alone
+    // proves nothing — the record count below is what decides.
     await page.waitForLoadState('networkidle').catch(() => {});
     await page.waitForTimeout(EXTRA_WAIT);
     const gained = collected.length - before;
