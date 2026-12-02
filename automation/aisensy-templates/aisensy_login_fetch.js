@@ -335,6 +335,20 @@ function describe(node, path = '$', out = [], depth = 0) {
     }
   }
 
+  // Always show which template endpoints answered, query string included:
+  // that is how we tell the account's own templates from AiSensy's catalogue.
+  const tplCalls = payloads.filter(({ url }) => TEMPLATE_URL.test(url));
+  if (tplCalls.length) {
+    console.log('\ntemplate endpoints called:');
+    const counts = new Map();
+    for (const { url, payload } of tplCalls) {
+      const found = [];
+      harvest(payload, found, 0, mightBeTemplate);
+      counts.set(url, (counts.get(url) || 0) + found.length);
+    }
+    for (const [url, n] of counts) console.log(`  ${n.toString().padStart(4)}  ${url}`);
+  }
+
   fs.writeFileSync(OUT, JSON.stringify({ data: unique }, null, 2));
   console.log(`\ncaptured ${unique.length} templates -> ${OUT}`);
   if (unique.length) {

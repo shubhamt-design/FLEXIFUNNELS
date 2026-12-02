@@ -77,8 +77,79 @@ def _from_meta_components(components: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def _aisensy_buttons(rec: dict[str, Any]) -> list[dict[str, Any]]:
+    """AiSensy keeps link/call buttons in callToAction and reply buttons in
+    quickReplies, each with its own spelling of text and target."""
+    buttons: list[dict[str, Any]] = []
+
+    cta = rec.get("callToAction") or []
+    if isinstance(cta, dict):
+        cta = [cta]
+    for btn in cta:
+        if not isinstance(btn, dict):
+            continue
+        phone = btn.get("phoneNumber") or btn.get("phone_number") or btn.get("phone") or ""
+        url = btn.get("url") or btn.get("link") or btn.get("websiteUrl") or ""
+        buttons.append(
+            {
+                "type": str(btn.get("type") or btn.get("actionType") or ("PHONE_NUMBER" if phone else "URL")).upper(),
+                "text": btn.get("text") or btn.get("buttonText") or btn.get("title") or btn.get("label") or "",
+                "url": url,
+                "phone_number": phone,
+            }
+        )
+
+    replies = rec.get("quickReplies") or []
+    if isinstance(replies, dict):
+        replies = [replies]
+    for btn in replies:
+        if isinstance(btn, str):
+            buttons.append({"type": "QUICK_REPLY", "text": btn, "url": "", "phone_number": ""})
+        elif isinstance(btn, dict):
+            buttons.append(
+                {
+                    "type": "QUICK_REPLY",
+                    "text": btn.get("text") or btn.get("buttonText") or btn.get("title") or btn.get("label") or "",
+                    "url": "",
+                    "phone_number": "",
+                }
+            )
+    return buttons
+
+
+def _is_aisensy_shape(rec: dict[str, Any]) -> bool:
+    return any(k in rec for k in ("sampleMessage", "templateLanguage", "callToAction", "quickReplies"))
+
+
+def _from_aisensy(rec: dict[str, Any]) -> dict[str, Any]:
+    """AiSensy's own dashboard shape, as served by get-templates-by-status."""
+    # No status field on these records: the endpoint filters by status instead,
+    # so treat one as approved unless it says otherwise.
+    status = str(rec.get("status") or rec.get("templateStatus") or "APPROVED").upper()
+    header = ""
+    fmt = str(rec.get("format") or "").upper()
+    if fmt and fmt not in ("TEXT", "NONE"):
+        header = fmt  # IMAGE / VIDEO / DOCUMENT header, no text of its own
+    header = rec.get("headerText") or rec.get("bannerText") or header
+
+    return {
+        "name": rec.get("name") or rec.get("previewName") or rec.get("label") or "",
+        "language": rec.get("templateLanguage") or rec.get("language") or "",
+        "category": str(rec.get("category") or "").upper(),
+        "status": status,
+        "header": header,
+        "body": rec.get("sampleMessage") or rec.get("body") or "",
+        "footer": rec.get("footerText") or rec.get("footer") or "",
+        "buttons": _aisensy_buttons(rec),
+        "raw": rec,
+    }
+
+
 def normalise(rec: dict[str, Any]) -> dict[str, Any]:
     """Accept a Meta template, an AiSensy template, or an already-normal one."""
+    if _is_aisensy_shape(rec):
+        return _from_aisensy(rec)
+
     if "header" in rec and "body" in rec and "buttons" in rec and "components" not in rec:
         norm = {k: rec.get(k, "") for k in ("name", "language", "category", "status", "header", "body", "footer")}
         norm["buttons"] = rec.get("buttons") or []
