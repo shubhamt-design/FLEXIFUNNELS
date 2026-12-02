@@ -52,6 +52,12 @@ const FALLBACK_PATHS = [
 const EXTRA_WAIT = parseInt(flag('wait', '12000'), 10);
 const OTP_WAIT = parseInt(flag('otp-wait', '300'), 10) * 1000;
 const DEBUG = argv.includes('--debug');
+
+// Templates come from .../api/get-templates-by-status. Only harvest from
+// endpoints that are about templates: a user record also has a name and a
+// status, and the looser pass would otherwise sweep your whole team in.
+const TEMPLATE_URL = /template/i;
+const NEVER_TEMPLATES = /\/(users|contacts|agents|billing|wallet|subscription|notifications|tags|attributes)\b/i;
 const EMAIL = process.env.AISENSY_EMAIL;
 const PASSWORD = process.env.AISENSY_PASSWORD;
 
@@ -147,6 +153,7 @@ function describe(node, path = '$', out = [], depth = 0) {
       return;
     }
     if (payloads.length < 300) payloads.push({ url, payload });
+    if (!TEMPLATE_URL.test(url)) return;
     const before = collected.length;
     harvest(payload, collected);
     if (collected.length > before) seenUrls.push(`${url} (+${collected.length - before})`);
@@ -279,15 +286,24 @@ function describe(node, path = '$', out = [], depth = 0) {
     if (collected.length === before) break;
   }
 
-  // Nothing matched the strict shape: try the loose one over everything seen.
+  // Nothing matched the strict shape: try the loose one, first over the
+  // template endpoints only, and only then over everything that is plainly
+  // not a template endpoint.
   if (!collected.length) {
-    console.log('\nno exact matches; retrying with a looser shape over every response');
-    for (const { url, payload } of payloads) {
-      const before = collected.length;
-      harvest(payload, collected, 0, mightBeTemplate);
-      if (collected.length > before) {
-        console.log(`  ${url} (+${collected.length - before})`);
+    console.log('\nno exact matches; retrying with a looser shape');
+    for (const pass of [
+      { label: 'template endpoints', keep: (u) => TEMPLATE_URL.test(u) },
+      { label: 'other endpoints', keep: (u) => !TEMPLATE_URL.test(u) && !NEVER_TEMPLATES.test(u) },
+    ]) {
+      for (const { url, payload } of payloads) {
+        if (!pass.keep(url)) continue;
+        const before = collected.length;
+        harvest(payload, collected, 0, mightBeTemplate);
+        if (collected.length > before) {
+          console.log(`  [${pass.label}] ${url} (+${collected.length - before})`);
+        }
       }
+      if (collected.length) break;
     }
   }
 
@@ -321,6 +337,9 @@ function describe(node, path = '$', out = [], depth = 0) {
 
   fs.writeFileSync(OUT, JSON.stringify({ data: unique }, null, 2));
   console.log(`\ncaptured ${unique.length} templates -> ${OUT}`);
+  if (unique.length) {
+    console.log(`fields on the first record: ${Object.keys(unique[0]).join(', ')}`);
+  }
   seenUrls.slice(0, 15).forEach((u) => console.log(`  from ${u}`));
   if (!unique.length) {
     await page.screenshot({ path: 'no-templates.png', fullPage: true }).catch(() => {});
