@@ -4,3 +4,4 @@ out/
 *.png
 __pycache__/
 .aisensy-session.json
+.sheet-sync.json

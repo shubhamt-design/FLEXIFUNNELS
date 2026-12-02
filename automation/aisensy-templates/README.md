@@ -33,6 +33,41 @@ templates, which use neutral wording ("This is a confirmation that your entry
 for [x] has been successfully recorded", "Your scheduled session for today has
 begun"). On that set: 0 uncategorized, 12 generic, 74 close calls.
 
+## Keeping a Google Sheet up to date
+
+One Google Sheet, same link every time: [AiSensy UTILITY templates](https://docs.google.com/spreadsheets/d/1PkNRwfV8d-eKfiH7cNTiDUOdjcMXsduyXpn2jl_1Vgs/edit).
+Each run rewrites its Summary, category and All templates tabs. Tabs you add
+yourself are left alone, and the **Notes** column on every tab is carried over
+to the same template on the next update.
+
+**One-time setup**
+
+1. In the sheet: **Extensions → Apps Script**. Replace everything in the
+   editor with [`apps-script/TemplateSync.gs`](apps-script/TemplateSync.gs)
+   and save.
+2. **Deploy → New deployment**, type **Web app**, *Execute as* **Me**,
+   *Who has access* **Anyone**. Authorise it, then copy the web app URL
+   (ends in `/exec`).
+3. On your laptop, in this folder:
+   ```bash
+   python sheet_sync.py setup "PASTE_THE_WEB_APP_URL"
+   ```
+   This makes up a secret, saves it with the URL in `.sheet-sync.json`
+   (git-ignored; treat it as a password) and checks the sheet answers. The
+   sheet accepts only the first secret it receives. To replace it, run
+   `resetSecret` in the Apps Script editor and run setup again.
+
+**Every time after that**
+
+```bash
+./refresh.sh
+```
+
+That collects from AiSensy, sorts, writes `out/`, and updates the sheet. Add
+`--headed` when the saved AiSensy session has expired and the login needs an
+OTP. `python run.py ... --no-sync` skips the sheet; `python sheet_sync.py push`
+re-sends the last run without collecting again.
+
 ## How a template gets its category
 
 Each category carries weighted phrases for four fields. A hit scores
@@ -157,7 +192,10 @@ taxonomy edit before you run against the real account.
 | `run.py` | CLI: fetch → filter → classify → write the three outputs |
 | `fetch_templates.py` | The three sources, and normalising Meta/AiSensy shapes into one record |
 | `classify.py` | Scoring and the review flags |
-| `workbook.py` | The spreadsheet: Summary, a tab per category, All templates |
+| `workbook.py` | The tab layout, shared by the .xlsx file and the Google Sheet |
+| `sheet_sync.py` | Sends each run to the Google Sheet |
+| `apps-script/TemplateSync.gs` | Runs inside the Google Sheet and rewrites its tabs |
+| `refresh.sh` | Collect, sort and update the sheet in one command |
 | `review.py` | Prints the close calls and unsorted ones, for tuning |
 | `inspect_raw.js` | Summarises a capture by name, category and status |
 | `taxonomy.json` | The categories and their phrases — **edit this one** |

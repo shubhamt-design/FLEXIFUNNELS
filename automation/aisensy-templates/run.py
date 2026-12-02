@@ -32,6 +32,8 @@ def main() -> int:
                     help="template category to keep: UTILITY (default), MARKETING, AUTHENTICATION or ALL")
     ap.add_argument("--status", default="APPROVED", help="template status to keep, or ALL")
     ap.add_argument("--out", default="out", help="output directory")
+    ap.add_argument("--no-sync", action="store_true",
+                    help="don't update the Google Sheet even if sheet_sync.py is set up")
     args = ap.parse_args()
 
     taxonomy = classify.load_taxonomy()
@@ -138,6 +140,13 @@ def main() -> int:
     except ImportError:
         wrote_xlsx = False
 
+    synced = None
+    if not args.no_sync:
+        import sheet_sync
+
+        if sheet_sync.load_config():
+            synced = sheet_sync.push(rows, taxonomy, f"From AiSensy, {wanted_cat}/{wanted_status}.")
+
     print(f"fetched {total}, kept {len(rows)} ({wanted_cat}/{wanted_status})")
     for cid in order:
         if grouped.get(cid):
@@ -148,6 +157,8 @@ def main() -> int:
         print(f"wrote {xlsx_path}: one tab per category; drop it into Google Drive to open as a Google Sheet")
     else:
         print("skipped templates.xlsx: run 'pip install openpyxl' to get the spreadsheet")
+    if synced:
+        print(f"Google Sheet updated: {synced.get('rows')} templates\n  {synced.get('sheet')}")
     return 0
 
 

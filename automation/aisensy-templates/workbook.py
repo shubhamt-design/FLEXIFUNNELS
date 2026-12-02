@@ -49,6 +49,54 @@ def _message_key(body: str) -> str:
     return re.sub(r"\{\{\s*\w+\s*\}\}|\[[^\]]{0,40}\]", "[]", " ".join(str(body).lower().split()))
 
 
+def _buttons(r: dict[str, Any]) -> str:
+    texts = (r.get("cta_text") or "").split(" | ")
+    targets = (r.get("cta_target") or "").split(" | ") + [""] * len(texts)
+    return " | ".join(f"{t} ({u})" if u else t for t, u in zip(texts, targets) if t)
+
+
+def layout(rows: list[dict[str, Any]], taxonomy: dict[str, Any]) -> dict[str, Any]:
+    """The tabs, in order, as plain rows. Shared by the .xlsx file and the
+    Google Sheet sync so the two always match."""
+    labels = {c["id"]: c["label"] for c in taxonomy["categories"]}
+    labels["uncategorized"] = "Uncategorized"
+    descriptions = {c["id"]: c["description"] for c in taxonomy["categories"]}
+    descriptions["uncategorized"] = "No rule matched. Sort these by hand, or add their wording to taxonomy.json."
+
+    def row(r: dict[str, Any], with_category: bool) -> list[str]:
+        review = bool(r.get("needs_review"))
+        return ([labels.get(r["bucket"], r["bucket"])] if with_category else []) + [
+            _text(r["name"]),
+            _text(r["body"]).strip(),
+            _buttons(r),
+            _text(r.get("language")),
+            "Yes" if review else "",
+            labels.get(r.get("runner_up"), "") if review else "",
+        ]
+
+    order = lambda r: (_message_key(r["body"]), r["name"])  # noqa: E731  same text side by side
+    by_bucket: dict[str, list[dict[str, Any]]] = {}
+    for r in rows:
+        by_bucket.setdefault(r["bucket"], []).append(r)
+
+    tabs = []
+    for bucket, title in TAB_ORDER:
+        items = by_bucket.get(bucket)
+        if not items:
+            continue
+        tabs.append({
+            "title": title, "bucket": bucket, "label": labels.get(bucket, bucket),
+            "description": descriptions.get(bucket, ""), "headers": HEADERS, "widths": WIDTHS,
+            "rows": [row(r, False) for r in sorted(items, key=order)],
+        })
+    tabs.append({
+        "title": "All templates", "bucket": "", "label": "All templates", "description": "",
+        "headers": ["Category"] + HEADERS, "widths": [22] + WIDTHS,
+        "rows": [row(r, True) for r in sorted(rows, key=lambda r: (r["bucket"],) + order(r))],
+    })
+    return {"tabs": tabs, "allTitle": "All templates"}
+
+
 def write(rows: list[dict[str, Any]], taxonomy: dict[str, Any], path: str, source_note: str) -> dict[str, int]:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
