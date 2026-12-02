@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webinar Performance Dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f1f2f4;
+  --ink: #191919;
+  --ink-2: #5c5c5c;
+  --ink-3: #707070;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --hover: rgba(37, 125, 224, 0.08);
+  --s1: #257de0;
+  --s2: #f47230;
+  --ref: #7a7a7a;
+  --accent: #257de0;
+  --accent-ink: #1b64be;
+  --good-ink: #006c10;
+  --warn-ink: #8a5a00;
+  --bad-ink: #b42318;
+  --good-bg: #e7f6ea;
+  --warn-bg: #fff3d6;
+  --bad-bg: #fdeaea;
+  --info-bg: #eaf2fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #232323;
+    --ink: #efefef;
+    --ink-2: #a8a8a8;
+    --ink-3: #8f8f8f;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --hover: rgba(51, 140, 237, 0.14);
+    --s1: #338ced;
+    --s2: #e76624;
+    --ref: #8f8f8f;
+    --accent: #338ced;
+    --accent-ink: #84b9f3;
+    --good-ink: #53c556;
+    --warn-ink: #f5c04a;
+    --bad-ink: #ff8a80;
+    --good-bg: rgba(10, 172, 35, 0.16);
+    --warn-bg: rgba(251, 179, 21, 0.16);
+    --bad-bg: rgba(220, 60, 61, 0.20);
+    --info-bg: rgba(51, 140, 237, 0.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --surface-2: #232323;
+  --ink: #efefef;
+  --ink-2: #a8a8a8;
+  --ink-3: #8f8f8f;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255, 255, 255, 0.10);
+  --hover: rgba(51, 140, 237, 0.14);
+  --s1: #338ced;
+  --s2: #e76624;
+  --ref: #8f8f8f;
+  --accent: #338ced;
+  --accent-ink: #84b9f3;
+  --good-ink: #53c556;
+  --warn-ink: #f5c04a;
+  --bad-ink: #ff8a80;
+  --good-bg: rgba(10, 172, 35, 0.16);
+  --warn-bg: rgba(251, 179, 21, 0.16);
+  --bad-bg: rgba(220, 60, 61, 0.20);
+  --info-bg: rgba(51, 140, 237, 0.14);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+html { background: var(--page); }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 22px; line-height: 1.25; margin: 0; font-weight: 650; }
+h2 { font-size: 16px; margin: 0; font-weight: 650; }
+h3 { font-size: 14px; margin: 0; font-weight: 650; }
+p { margin: 0; }
+a { color: var(--accent-ink); }
+button, input, select { font: inherit; color: inherit; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+.sub { color: var(--ink-2); margin-top: 2px; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; color: var(--ink-2); font-size: 13px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+.badge.live { background: var(--good-bg); color: var(--good-ink); }
+.badge.demo { background: var(--warn-bg); color: var(--warn-ink); }
+.badge.err { background: var(--bad-bg); color: var(--bad-ink); }
+.badge .pip { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.05); background: var(--accent); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.check { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+.banner { border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+.banner.demo, .banner.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.banner.error { background: var(--bad-bg); color: var(--bad-ink); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > span { font-size: 12px; color: var(--ink-2); }
+.field select, .field input { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 8px; min-height: 34px; max-width: 100%; }
+.field.grow { flex: 1 1 180px; }
+.context { color: var(--ink-2); font-size: 13px; margin: 10px 2px 14px; }
+
+main { transition: opacity .15s; }
+body.loading main { opacity: .5; }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+.card + .card, .grid + .card, .card + .grid, .kpis + .card { margin-top: 16px; }
+.card-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+.hint { color: var(--ink-2); font-size: 13px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); margin-top: 16px; }
+.grid > .card { margin-top: 0; }
+
+/* KPI tiles */
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kpi .label { color: var(--ink-2); font-size: 13px; }
+.kpi .value { font-size: 28px; font-weight: 650; line-height: 1.15; letter-spacing: -0.01em; }
+.kpi .note { color: var(--ink-2); font-size: 12.5px; }
+.kpi .delta { font-size: 12.5px; color: var(--ink-3); }
+.delta.up-good, .delta.down-good { color: var(--good-ink); }
+.delta.up-bad, .delta.down-bad { color: var(--bad-ink); }
+.chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 600; width: fit-content; }
+.chip.good, .chip.base { background: var(--good-bg); color: var(--good-ink); }
+.chip.close { background: var(--warn-bg); color: var(--warn-ink); }
+.chip.below { background: var(--bad-bg); color: var(--bad-ink); }
+.chip.none { background: var(--surface-2); color: var(--ink-2); font-weight: 500; }
+
+/* Attention list */
+.attention { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.attention li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: start; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.attention .what { font-weight: 600; }
+.attention .money { font-weight: 600; white-space: nowrap; color: var(--bad-ink); }
+.attention .icon { line-height: 1.45; }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent-ink); cursor: pointer; text-decoration: underline; }
+
+/* Charts */
+.chart { position: relative; margin-top: 10px; min-height: 120px; }
+.chart-svg { display: block; overflow: visible; outline: none; }
+.chart-svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.chart .grid-line { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+.chart .axis-line { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+.chart .tick { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .bar.s1, .chart .dot.s1 { fill: var(--s1); }
+.chart .bar.s2, .chart .dot.s2 { fill: var(--s2); }
+.chart .dot { stroke: var(--surface); stroke-width: 2; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line.s1 { stroke: var(--s1); }
+.chart .line.s2 { stroke: var(--s2); }
+.chart .ref { stroke: var(--ref); stroke-width: 1; stroke-dasharray: 4 3; shape-rendering: crispEdges; }
+.chart .ref-label, .chart .end-label { fill: var(--ink-2); font-size: 11px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.chart .end-label { fill: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart .hoverband { fill: var(--hover); }
+.chart .crosshair { stroke: var(--axis); stroke-width: 1; }
+.chart .hit { fill: transparent; cursor: default; }
+.chart .empty { color: var(--ink-2); padding: 32px 0; text-align: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; color: var(--ink-2); font-size: 12.5px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.sw.line { width: 14px; height: 2px; border-radius: 1px; }
+.sw.s1 { background: var(--s1); }
+.sw.s2 { background: var(--s2); }
+.sw.ref { width: 14px; height: 0; border-top: 1px dashed var(--ref); border-radius: 0; }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.14); padding: 8px 10px; font-size: 12.5px; min-width: 150px; max-width: 260px; }
+.tip .t { color: var(--ink-2); margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; }
+.tip .r b { font-variant-numeric: tabular-nums; }
+.tip .r .n { color: var(--ink-2); }
+.tip .x { color: var(--ink-2); margin-top: 2px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 7px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+th { position: sticky; top: 0; background: var(--surface-2); font-weight: 600; color: var(--ink-2); font-size: 12.5px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover td { background: var(--hover); }
+tbody tr:last-child td { border-bottom: 0; }
+.sticky-col { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+th.sticky-col { background: var(--surface-2); z-index: 2; }
+.sort { background: none; border: 0; padding: 0; color: inherit; font-weight: inherit; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+.sort .arrow { color: var(--ink-3); font-size: 11px; }
+.muted { color: var(--ink-3); }
+.st { font-size: 12px; margin-right: 4px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.planner { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-end; margin-top: 10px; }
+.planner input { width: 140px; }
+.key { color: var(--ink-2); font-size: 12.5px; margin-top: 8px; }
+
+/* Data checks */
+details.card > summary { cursor: pointer; font-weight: 650; font-size: 16px; list-style-position: outside; }
+details.card[open] > summary { margin-bottom: 8px; }
+.issues { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.issues li { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); }
+.issues .where { color: var(--ink-2); font-size: 12.5px; grid-column: 2; }
+.sources { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+.about dl { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 6px 16px; margin: 10px 0 0; }
+.about dt { font-weight: 600; }
+.about dd { margin: 0; color: var(--ink-2); }
+
+@media (max-width: 960px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 16px 16px 40px; }
+  h1 { font-size: 19px; }
+  .kpi .value { font-size: 23px; }
+  .filters .field { flex: 1 1 calc(50% - 6px); }
+  .filters .field.grow { flex-basis: 100%; }
+  .about dl { grid-template-columns: 1fr; }
+  .attention li { grid-template-columns: auto 1fr; }
+  .attention .money { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Webinar Performance Dashboard</h1>
+      <p class="sub">10-Minute Business Build · FA webinars</p>
+    </div>
+    <div class="status">
+      <span id="modeBadge" class="badge demo"><span class="pip"></span>Loading…</span>
+      <span id="updated"></span>
+      <label class="check"><input type="checkbox" id="auto" checked> Auto-refresh</label>
+      <button class="btn primary" id="refresh" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="filters" aria-label="Filters">
+    <label class="field"><span>Period</span>
+      <select id="fPeriod">
+        <option value="last7">Last 7 days</option>
+        <option value="last30" selected>Last 30 days</option>
+        <option value="last90">Last 90 days</option>
+        <option value="month">This month</option>
+        <option value="lastmonth">Last month</option>
+        <option value="all">All time</option>
+        <option value="custom">Custom range</option>
+      </select>
+    </label>
+    <label class="field" id="fFromWrap" hidden><span>From</span><input type="date" id="fFrom"></label>
+    <label class="field" id="fToWrap" hidden><span>To</span><input type="date" id="fTo"></label>
+    <label class="field"><span>Webinar slot</span><select id="fSlot"><option value="all">All slots</option></select></label>
+    <label class="field"><span>Handler</span><select id="fHandler"><option value="all">All handlers</option></select></label>
+    <label class="field"><span>Type</span>
+      <select id="fType">
+        <option value="fa" selected>FA webinars (in tracker)</option>
+        <option value="noevents">All except events</option>
+        <option value="events">Events only</option>
+        <option value="all">Everything</option>
+      </select>
+    </label>
+    <label class="field grow"><span>Search</span><input type="search" id="fSearch" placeholder="Date, handler, recording…"></label>
+  </section>
+  <p class="context" id="context"></p>
+
+  <main id="main">
+    <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+    <section class="card" aria-labelledby="attTitle">
+      <div class="card-head">
+        <h2 id="attTitle">Needs attention</h2>
+        <span class="hint">Biggest money first, then reminder problems. Money = expected sales lost (live leads × close rate × sale value).</span>
+      </div>
+      <ol class="attention" id="attention"></ol>
+      <div id="attentionMore"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Registrations vs attendees</h2>
+        <p class="hint">Per webinar, oldest to newest.</p>
+        <div class="chart" id="chRegAtt"></div>
+      </section>
+      <section class="card">
+        <h2>Show-up by webinar</h2>
+        <p class="hint">All registrants vs registrants from ads.</p>
+        <div class="chart" id="chShowUp"></div>
+      </section>
+      <section class="card">
+        <h2>Live lead % by webinar</h2>
+        <p class="hint">Live leads ÷ attendees, against your floor, base and good targets.</p>
+        <div class="chart" id="chLiveLead"></div>
+      </section>
+      <section class="card">
+        <h2>Reminders by webinar</h2>
+        <p class="hint">Read a reminder before the start, and got into Zoom after clicking the join link.</p>
+        <div class="chart" id="chReminders"></div>
+      </section>
+      <section class="card">
+        <h2>Week by week: registrations and attendees</h2>
+        <p class="hint">Complete weeks (Monday to Sunday) inside the period. Is volume going up or down?</p>
+        <div class="chart" id="chWeekVol"></div>
+      </section>
+      <section class="card">
+        <h2>Week by week: live leads</h2>
+        <p class="hint">Total live leads per complete week.</p>
+        <div class="chart" id="chWeekLeads"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="slotTitle">
+      <div class="card-head">
+        <h2 id="slotTitle">Slots and incentive planner</h2>
+        <span class="hint">How each slot performs in this view, and how many registrants you need to hit an attendee target.</span>
+      </div>
+      <div class="planner">
+        <label class="field"><span>Attendee target per webinar</span><input type="number" id="target" min="1" step="1" placeholder="e.g. 250"></label>
+        <p class="hint" id="targetHint">Type the target from the incentive rules. It is saved in this browser only.</p>
+      </div>
+      <div class="table-wrap"><table id="slotTable"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="handlerTitle">
+      <div class="card-head">
+        <h2 id="handlerTitle">Live lead % by handler and slot</h2>
+        <span class="hint">Compare within a column. Slots convert differently, so a handler's overall % mostly reflects which slots they ran.</span>
+      </div>
+      <div class="table-wrap"><table id="handlerTable"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="tableTitle">
+      <div class="card-head">
+        <h2 id="tableTitle">Webinar breakdown</h2>
+        <div class="toolbar">
+          <button class="btn" id="exportCsv" type="button">Export CSV</button>
+          <button class="btn" id="copyCsv" type="button">Copy as CSV</button>
+        </div>
+      </div>
+      <p class="hint">Click a column name to sort. ✅ at or above target · ⚠️ between floor and target · ❌ below floor.</p>
+      <div class="table-wrap"><table id="mainTable"></table></div>
+    </section>
+
+    <details class="card" id="health">
+      <summary id="healthSummary">Data checks</summary>
+      <div id="healthBody"></div>
+    </details>
+
+    <section class="card about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">How the numbers work</h2>
+      <dl>
+        <dt>Show-up</dt><dd>Total attendees ÷ total registrants × 100 (team sheet).</dd>
+        <dt>Show-up from ads</dt><dd>Attendees from ads ÷ ads leads × 100, for webinars with ads leads.</dd>
+        <dt>Live lead %</dt><dd>Live leads (leads assigned) ÷ total attendees × 100.</dd>
+        <dt>Stayed till the offer</dt><dd>Attendees who watched 60+ minutes ÷ attendees matched to a registrant (FA Webinar Tracker).</dd>
+        <dt>Expected sales</dt><dd>Live leads × live-lead-to-sale ratio × value of one sale, both from the tracker's Benchmarks tab.</dd>
+        <dt>Short of base</dt><dd>For each webinar: base % × attendees − live leads, when above zero.</dd>
+        <dt>Combined rates</dt><dd>Added up from the totals of the selected webinars, never by averaging each webinar's %. Reminder read and got-in rates are the average of the webinars.</dd>
+        <dt>Official numbers</dt><dd>Registrants, attendees and live leads come from the team sheet. The tracker fills a gap only when the team row is missing.</dd>
+      </dl>
+      <p class="hint" id="aboutTargets" style="margin-top:10px"></p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- state ---------------- */
+  var state = {
+    data: null,
+    sessions: [],
+    targets: null,
+    filters: { period: 'last30', from: '', to: '', slot: 'all', handler: 'all', type: 'fa', q: '' },
+    hasTracker: false,
+    sort: { key: 'date', dir: -1 },
+    attentionAll: false,
+    attendeeTarget: null,
+    timer: null
+  };
+  var STORE_KEY = 'webinarDashboard.v1';
+  var SLOT_ORDER = ['Sun morning', 'Mon 7:30 PM', 'Tue 7:30 PM', 'Wed 7:30 PM', 'Thu 7:30 PM', 'Fri 7:30 PM', 'Sat morning', 'Sat 7:30 PM', 'Sun encore'];
+  var STATUS = {
+    good: { icon: '✅', label: 'Good' },
+    base: { icon: '✅', label: 'Above base' },
+    close: { icon: '⚠️', label: 'Below good' },
+    below: { icon: '❌', label: 'Below floor' }
+  };
+
+  /* ---------------- tiny helpers ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'text') n.textContent = v;
+      else if (k === 'className') n.className = v;
+      else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      n.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
+    });
+    return n;
+  }
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svg(tag, attrs, parent) {
+    var n = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function pct(a, b) { return isNum(a) && isNum(b) && b > 0 ? (a / b) * 100 : null; }
+  function mean(arr) { return arr.length ? arr.reduce(function (s, v) { return s + v; }, 0) / arr.length : null; }
+  function fmtInt(n) { return isNum(n) ? Math.round(n).toLocaleString('en-IN') : '–'; }
+  function fmtPct(n, d) { return isNum(n) ? n.toFixed(d === undefined ? 1 : d) + '%' : '–'; }
+  function fmtINR(n) {
+    if (!isNum(n)) return '–';
+    var a = Math.abs(n);
+    if (a >= 1e7) return '₹' + (n / 1e7).toFixed(1).replace(/\.0$/, '') + ' cr';
+    if (a >= 1e5) return '₹' + (n / 1e5).toFixed(1).replace(/\.0$/, '') + ' lakh';
+    if (a >= 1e3) return '₹' + Math.round(n / 1e3) + 'k';
+    return '₹' + Math.round(n);
+  }
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function isoToUTC(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function utcToIso(t) { var d = new Date(t); return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
+  function addDays(iso, n) { return utcToIso(isoToUTC(iso) + n * 86400000); }
+  function daysBetween(a, b) { return Math.round((isoToUTC(b) - isoToUTC(a)) / 86400000); }
+  function todayIso() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function shortDate(iso) { var p = iso.split('-'); return +p[2] + ' ' + MON[+p[1] - 1]; }
+  function longDate(iso) { return shortDate(iso) + ' ' + iso.slice(0, 4); }
+  function mondayOf(iso) { var dow = new Date(isoToUTC(iso)).getUTCDay(); return addDays(iso, -((dow + 6) % 7)); }
+  function titleCase(s) { return s.toLowerCase().replace(/(^|[\s&+\/-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  function store(obj) { try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {} }
+  function restore() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; } }
+
+  function statusOf(v, t) {
+    if (!isNum(v) || !t) return null;
+    if (isNum(t.good) && v >= t.good) return 'good';
+    if (isNum(t.base) && v >= t.base) return 'base';
+    if (v >= t.floor) return 'close';
+    return 'below';
+  }
+  function statusLabel(st, t) {
+    if (!st) return '';
+    if (st === 'close' && t && isNum(t.base)) return 'Below base';
+    return STATUS[st].label;
+  }
+  function chip(st, t) {
+    if (!st) return el('span', { className: 'chip none', text: 'No target set' });
+    return el('span', { className: 'chip ' + st, text: STATUS[st].icon + ' ' + statusLabel(st, t) });
+  }
+  function targetText(t) {
+    if (!t) return '';
+    var parts = ['floor ' + fmtPct(t.floor, 0)];
+    if (isNum(t.base)) parts.push('base ' + fmtPct(t.base, 0));
+    parts.push('good ' + fmtPct(t.good, 0));
+    return 'Target: ' + parts.join(' · ');
+  }
+
+  /* ---------------- loading ---------------- */
+  function hasServer() { return typeof google !== 'undefined' && google.script && google.script.run; }
+
+  function load(force) {
+    document.body.classList.add('loading');
+    $('refresh').disabled = true;
+    if (hasServer()) {
+      google.script.run
+        .withSuccessHandler(function (json) {
+          done();
+          try { onData(typeof json === 'string' ? JSON.parse(json) : json); }
+          catch (e) { showBanner('error', 'The data came back in an unexpected shape: ' + e.message); }
+        })
+        .withFailureHandler(function (err) {
+          done();
+          setBadge('err', 'Not connected');
+          showBanner('error', 'Could not read the sheets: ' + String(err && err.message ? err.message : err).replace(/\.$/, '') +
+            '. Check that the account that deployed this app can open all three sheets, then press Refresh.');
+        })
+        .getDashboardData(!!force);
+    } else {
+      setTimeout(function () { done(); onData(demoData()); }, 50);
+    }
+    function done() { document.body.classList.remove('loading'); $('refresh').disabled = false; }
+  }
+
+  function setBadge(kind, text) {
+    var b = $('modeBadge');
+    b.className = 'badge ' + kind;
+    b.textContent = '';
+    b.appendChild(el('span', { className: 'pip' }));
+    b.appendChild(document.createTextNode(text));
+  }
+  function showBanner(kind, text) {
+    var b = $('banner');
+    b.className = 'banner ' + kind;
+    b.textContent = text;
+    b.hidden = false;
+  }
+
+  function onData(data) {
+    state.data = data;
+    state.targets = data.targets;
+    var failed = (data.sources || []).filter(function (s) { return !s.ok; });
+    if (data.mode === 'Live') {
+      setBadge('live', 'Live data');
+      if (failed.length) {
+        showBanner('warn', 'Could not read ' + failed.map(function (s) { return s.name + ' (' + String(s.error).replace(/\.$/, '') + ')'; }).join('; ') +
+          '. Numbers from ' + (failed.length > 1 ? 'these sources are' : 'this source is') + ' missing. See Data checks at the bottom.');
+      } else {
+        $('banner').hidden = true;
+      }
+    } else {
+      setBadge('demo', 'DEMO: sample numbers');
+      showBanner('demo', 'Demo data for checking the design. These are made-up numbers, not company results. Open the deployed web app link to see live numbers from the sheets.');
+    }
+    $('updated').textContent = 'Updated ' + data.generatedAt;
+    if (state.attendeeTarget === null && isNum(data.attendeeTarget)) state.attendeeTarget = data.attendeeTarget;
+    state.sessions = data.sessions.map(enrich);
+    state.hasTracker = state.sessions.some(function (s) { return s.inTracker; });
+    fillOptions();
+    render();
+  }
+
+  function enrich(s) {
+    var t = state.targets;
+    var o = Object.assign({}, s);
+    o.handlerName = s.handler ? titleCase(s.handler.replace(/\s+/g, ' ').trim()) : '';
+    o.showUp = pct(s.attendees, s.registrants);
+    o.adsShowUp = isNum(s.adsLeads) && s.adsLeads > 0 && isNum(s.adsAttendees) ? pct(s.adsAttendees, s.adsLeads) : null;
+    o.llPct = isNum(s.attendees) && s.attendees > 0 && isNum(s.liveLeads) ? pct(s.liveLeads, s.attendees) : null;
+    o.teamShare = isNum(s.teamReg) && isNum(s.trackerRegistrants) && s.trackerRegistrants > 0 ? pct(s.teamReg, s.trackerRegistrants) : null;
+    o.week = mondayOf(s.date);
+    o.adsTarget = t.adsShowUp[s.targetGroup] || t.adsShowUp.weekday;
+    o.llShort = o.llPct !== null ? Math.max(0, (t.liveLead.base / 100) * s.attendees - s.liveLeads) : null;
+    o.search = [s.name, o.handlerName, s.variant, s.slotGroup, s.type, s.date, longDate(s.date)].join(' ').toLowerCase();
+    return o;
+  }
+
+  function fillOptions() {
+    var slots = {}, handlers = {};
+    state.sessions.forEach(function (s) { slots[s.slotGroup] = 1; if (s.handlerName) handlers[s.handlerName] = 1; });
+    var slotList = Object.keys(slots).sort(function (a, b) { return slotRank(a) - slotRank(b) || a.localeCompare(b); });
+    refill($('fSlot'), 'All slots', slotList, state.filters.slot);
+    refill($('fHandler'), 'All handlers', Object.keys(handlers).sort(), state.filters.handler);
+    if ($('fSlot').value !== state.filters.slot) state.filters.slot = 'all';
+    if ($('fHandler').value !== state.filters.handler) state.filters.handler = 'all';
+  }
+  function slotRank(s) { var i = SLOT_ORDER.indexOf(s); return i < 0 ? 99 : i; }
+  function refill(select, allLabel, values, current) {
+    select.textContent = '';
+    select.appendChild(el('option', { value: 'all', text: allLabel }));
+    values.forEach(function (v) { select.appendChild(el('option', { value: v, text: v })); });
+    select.value = values.indexOf(current) >= 0 ? current : 'all';
+  }
+
+  /* ---------------- filtering ---------------- */
+  function periodRange() {
+    var f = state.filters, today = todayIso(), from = null, to = null;
+    if (f.period === 'last7') { from = addDays(today, -6); to = today; }
+    else if (f.period === 'last30') { from = addDays(today, -29); to = today; }
+    else if (f.period === 'last90') { from = addDays(today, -89); to = today; }
+    else if (f.period === 'month') { from = today.slice(0, 8) + '01'; to = today; }
+    else if (f.period === 'lastmonth') { to = addDays(today.slice(0, 8) + '01', -1); from = to.slice(0, 8) + '01'; }
+    else if (f.period === 'custom') { from = f.from || null; to = f.to || null; }
+    var prev = null;
+    if (from && to && from <= to) {
+      var len = daysBetween(from, to) + 1;
+      prev = { from: addDays(from, -len), to: addDays(from, -1), days: len };
+    }
+    return { from: from, to: to, prev: prev };
+  }
+  function matches(s, range, ignoreDate) {
+    var f = state.filters;
+    if (!ignoreDate) {
+      if (range.from && s.date < range.from) return false;
+      if (range.to && s.date > range.to) return false;
+    }
+    if (f.slot !== 'all' && s.slotGroup !== f.slot) return false;
+    if (f.handler !== 'all' && s.handlerName !== f.handler) return false;
+    if (f.type === 'noevents' && s.type === 'Event') return false;
+    // Without the tracker there is no FA list, so "FA webinars" falls back to everything except events.
+    if (f.type === 'fa' && (state.hasTracker ? !(s.type === 'Evergreen' || s.type === 'Alternate') : s.type === 'Event')) return false;
+    if (f.type === 'events' && s.type !== 'Event') return false;
+    if (f.q && s.search.indexOf(f.q.toLowerCase()) < 0) return false;
+    return true;
+  }
+  function viewFor(range) {
+    return state.sessions.filter(function (s) { return matches(s, range); })
+      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ampm < b.ampm ? -1 : 1); });
+  }
+
+  /* ---------------- aggregation ---------------- */
+  function agg(list) {
+    var t = state.targets;
+    var a = { n: list.length, reg: 0, regN: 0, att: 0, attN: 0, rS: 0, aS: 0, adsL: 0, adsA: 0, adsF: 0, adsG: 0,
+      leads: 0, leadsR: 0, attL: 0, matched: 0, stayed: 0, read: [], gotIn: [], onTime: [], notSent: 0, short: 0 };
+    list.forEach(function (s) {
+      if (isNum(s.registrants)) { a.reg += s.registrants; a.regN++; }
+      if (isNum(s.attendees)) { a.att += s.attendees; a.attN++; }
+      if (isNum(s.registrants) && s.registrants > 0 && isNum(s.attendees)) { a.rS += s.registrants; a.aS += s.attendees; }
+      if (s.adsShowUp !== null) {
+        a.adsL += s.adsLeads; a.adsA += s.adsAttendees;
+        a.adsF += s.adsTarget.floor * s.adsLeads; a.adsG += s.adsTarget.good * s.adsLeads;
+      }
+      if (isNum(s.liveLeads)) a.leads += s.liveLeads;
+      if (s.llPct !== null) { a.leadsR += s.liveLeads; a.attL += s.attendees; a.short += s.llShort; }
+      if (isNum(s.stayedN) && isNum(s.matched) && s.matched > 0) { a.stayed += s.stayedN; a.matched += s.matched; }
+      if (isNum(s.read)) a.read.push(s.read);
+      if (isNum(s.gotIn)) a.gotIn.push(s.gotIn);
+      if (isNum(s.onTime)) a.onTime.push(s.onTime);
+      if (isNum(s.notSent)) a.notSent += s.notSent;
+    });
+    var leadValue = (t.closeRate / 100) * t.saleValue;
+    a.showUp = pct(a.aS, a.rS);
+    a.adsShowUp = pct(a.adsA, a.adsL);
+    a.adsTarget = a.adsL ? { floor: a.adsF / a.adsL, good: a.adsG / a.adsL } : null;
+    a.llPct = pct(a.leadsR, a.attL);
+    a.stayedPct = pct(a.stayed, a.matched);
+    a.readAvg = mean(a.read);
+    a.gotInAvg = mean(a.gotIn);
+    a.value = a.leads * leadValue;
+    a.shortValue = a.short * leadValue;
+    return a;
+  }
+
+  /* ---------------- render ---------------- */
+  function render() {
+    if (!state.data) return;
+    var range = periodRange();
+    var view = viewFor(range);
+    var prevView = range.prev ? viewFor({ from: range.prev.from, to: range.prev.to }) : null;
+    renderContext(view, range, prevView);
+    renderKpis(view, prevView, range);
+    renderAttention(view);
+    renderCharts(view, range);
+    renderSlots(view);
+    renderHandlers(view);
+    renderTable(view);
+    renderHealth();
+    renderAbout();
+  }
+
+  function renderContext(view, range, prevView) {
+    var parts = [view.length + (view.length === 1 ? ' webinar' : ' webinars')];
+    if (range.from || range.to) parts.push((range.from ? longDate(range.from) : 'start') + ' – ' + (range.to ? longDate(range.to) : 'today'));
+    else parts.push('all time');
+    if (range.prev) parts.push('compared with ' + longDate(range.prev.from) + ' – ' + longDate(range.prev.to) + (prevView && prevView.length ? '' : ' (no webinars then)'));
+    parts.push('targets from ' + state.targets.source);
+    $('context').textContent = 'Showing ' + parts.join(' · ');
+  }
+
+  function renderKpis(view, prevView, range) {
+    var a = agg(view), p = prevView && prevView.length ? agg(prevView) : null, t = state.targets;
+    var vs = range.prev ? ' vs previous ' + range.prev.days + ' days' : '';
+    function deltaCount(cur, old, upGood) {
+      if (!p || !isNum(old) || old === 0 || !isNum(cur)) return null;
+      var d = ((cur - old) / old) * 100;
+      return { text: (d >= 0 ? '▲ ' : '▼ ') + Math.abs(d).toFixed(0) + '%' + vs, cls: cls(d, upGood) };
+    }
+    function deltaPts(cur, old, upGood) {
+      if (!p || !isNum(old) || !isNum(cur)) return null;
+      var d = cur - old;
+      return { text: (d >= 0 ? '▲ ' : '▼ ') + Math.abs(d).toFixed(1) + ' pts' + vs, cls: cls(d, upGood) };
+    }
+    function cls(d, upGood) { if (Math.abs(d) < 0.05) return ''; return d > 0 ? (upGood ? 'up-good' : 'up-bad') : (upGood ? 'down-bad' : 'down-good'); }
+    var perReg = a.regN ? a.reg / a.regN : null, perAtt = a.attN ? a.att / a.attN : null;
+    var cards = [
+      { label: 'Registrants', value: fmtInt(a.reg), note: fmtInt(perReg) + ' per webinar · ' + a.n + ' webinars', delta: deltaCount(a.reg, p && p.reg, true) },
+      { label: 'Attendees', value: fmtInt(a.att), note: fmtInt(perAtt) + ' per webinar', delta: deltaCount(a.att, p && p.att, true) },
+      { label: 'Show-up', value: fmtPct(a.showUp), note: 'Attendees ÷ registrants', st: statusOf(a.showUp, t.showUpAll), t: t.showUpAll, delta: deltaPts(a.showUp, p && p.showUp, true) },
+      { label: 'Show-up from ads', value: fmtPct(a.adsShowUp), note: 'Ads attendees ÷ ads leads', st: statusOf(a.adsShowUp, a.adsTarget), t: a.adsTarget, delta: deltaPts(a.adsShowUp, p && p.adsShowUp, true) },
+      { label: 'Live leads', value: fmtInt(a.leads), note: '≈ ' + fmtINR(a.value) + ' expected sales', delta: deltaCount(a.leads, p && p.leads, true) },
+      { label: 'Live lead %', value: fmtPct(a.llPct), note: 'Live leads ÷ attendees', st: statusOf(a.llPct, t.liveLead), t: t.liveLead, delta: deltaPts(a.llPct, p && p.llPct, true) },
+      { label: 'Stayed till the offer', value: fmtPct(a.stayedPct), note: 'Watched 60+ min (tracker)', delta: deltaPts(a.stayedPct, p && p.stayedPct, true) },
+      { label: 'Live leads short of base', value: fmtInt(a.short), note: '≈ ' + fmtINR(a.shortValue) + ' at the ' + fmtPct(t.liveLead.base, 0) + ' base', delta: deltaCount(a.short, p && p.short, false) }
+    ];
+    var box = $('kpis');
+    box.textContent = '';
+    cards.forEach(function (c) {
+      var kids = [el('span', { className: 'label', text: c.label }), el('span', { className: 'value', text: c.value })];
+      if (c.t !== undefined) kids.push(chip(c.st, c.t));
+      kids.push(el('span', { className: 'note', text: c.note }));
+      if (c.t) kids.push(el('span', { className: 'note', text: targetText(c.t) }));
+      kids.push(el('span', { className: 'delta ' + (c.delta ? c.delta.cls : ''), text: c.delta ? c.delta.text : (p ? '' : 'No earlier webinars to compare') }));
+      box.appendChild(el('div', { className: 'kpi' }, kids));
+    });
+  }
+
+  function attentionItems(view) {
+    var t = state.targets, leadValue = (t.closeRate / 100) * t.saleValue, items = [];
+    view.forEach(function (s) {
+      if (s.llPct !== null && s.llPct < t.liveLead.floor) {
+        items.push({ s: s, money: s.llShort * leadValue, icon: '❌',
+          text: 'Live leads ' + fmtPct(s.llPct) + ' (' + s.liveLeads + ' of ' + fmtInt(s.attendees) + ' attendees), under the ' + fmtPct(t.liveLead.floor, 0) +
+            ' floor. About ' + Math.round(s.llShort) + ' leads short of the ' + fmtPct(t.liveLead.base, 0) + ' base.' });
+      }
+      if (s.adsShowUp !== null && s.adsShowUp < s.adsTarget.floor) {
+        var missing = ((s.adsTarget.good - s.adsShowUp) / 100) * s.adsLeads;
+        items.push({ s: s, money: missing * (t.liveLead.base / 100) * leadValue, icon: '❌',
+          text: 'Show-up from ads ' + fmtPct(s.adsShowUp) + ' (' + s.adsAttendees + ' of ' + s.adsLeads + '), under the ' + fmtPct(s.adsTarget.floor, 0) +
+            ' floor. Reaching ' + fmtPct(s.adsTarget.good, 0) + ' would add about ' + Math.round(missing) + ' attendees.' });
+      }
+      if (isNum(s.notSent) && s.notSent > 0) {
+        items.push({ s: s, money: 0, icon: '⚠️', text: s.notSent + ' scheduled reminder message' + (s.notSent > 1 ? 's were' : ' was') + ' not sent.' });
+      }
+      if (isNum(s.gotIn) && s.gotIn < t.gotIn.floor) {
+        items.push({ s: s, money: 0, icon: '⚠️', text: fmtPct(100 - s.gotIn) + ' of people who clicked the join link did not get into Zoom (target: at least ' + fmtPct(t.gotIn.floor, 0) + ' get in).' });
+      }
+      if (isNum(s.read) && s.read < t.read.floor) {
+        items.push({ s: s, money: 0, icon: '⚠️', text: 'Only ' + fmtPct(s.read) + ' read a reminder before the start (floor ' + fmtPct(t.read.floor, 0) + ').' });
+      }
+    });
+    return items.sort(function (a, b) { return b.money - a.money || (a.s.date < b.s.date ? 1 : a.s.date > b.s.date ? -1 : 0); });
+  }
+
+  function renderAttention(view) {
+    var items = attentionItems(view), list = $('attention'), more = $('attentionMore');
+    list.textContent = '';
+    more.textContent = '';
+    if (!items.length) {
+      list.appendChild(el('li', null, [el('span', { className: 'icon', text: '✅' }), el('span', { text: 'Nothing below the floors in this view.' })]));
+      return;
+    }
+    var shown = state.attentionAll ? items : items.slice(0, 6);
+    shown.forEach(function (it) {
+      list.appendChild(el('li', null, [
+        el('span', { className: 'icon', text: it.icon }),
+        el('div', null, [el('div', { className: 'what', text: it.s.name }), el('div', { text: it.text })]),
+        it.money > 0 ? el('span', { className: 'money', text: '≈ ' + fmtINR(it.money) }) : el('span')
+      ]));
+    });
+    if (items.length > 6) {
+      more.appendChild(el('p', { style: 'margin-top:8px' }, [el('button', {
+        className: 'linkish', type: 'button', text: state.attentionAll ? 'Show the top 6 only' : 'Show all ' + items.length,
+        onclick: function () { state.attentionAll = !state.attentionAll; renderAttention(view); }
+      })]));
+    }
+  }
+
+  /* ---------------- charts ---------------- */
+  function niceStep(range, count) {
+    var raw = range / count, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  }
+  function barPath(x, top, w, h, r) {
+    var b = top + h;
+    return 'M' + x + ',' + b + 'V' + (top + r) + 'Q' + x + ',' + top + ' ' + (x + r) + ',' + top +
+      'H' + (x + w - r) + 'Q' + (x + w) + ',' + top + ' ' + (x + w) + ',' + (top + r) + 'V' + b + 'Z';
+  }
+
+  function drawChart(box, o) {
+    box._opts = o;
+    box.textContent = '';
+    var n = o.labels.length;
+    var has = o.series.some(function (s) { return s.values.some(isNum); });
+    if (!n || !has) { box.appendChild(el('p', { className: 'empty', text: o.emptyText || 'No data in this view.' })); return; }
+    if (o.series.length > 1 || (o.refs && o.refs.length)) {
+      var lg = el('div', { className: 'legend' });
+      o.series.forEach(function (s) { lg.appendChild(el('span', null, [el('i', { className: 'sw ' + (o.type === 'lines' ? 'line ' : '') + s.cls }), s.name])); });
+      (o.refs || []).forEach(function (r) { if (r.legend) lg.appendChild(el('span', null, [el('i', { className: 'sw ref' }), r.legend])); });
+      if (o.series.length > 1 || lg.childNodes.length) box.appendChild(lg);
+    }
+    var W = Math.max(260, box.clientWidth), H = o.height || 240;
+    var vals = [];
+    o.series.forEach(function (s) { s.values.forEach(function (v) { if (isNum(v)) vals.push(v); }); });
+    (o.refs || []).forEach(function (r) { vals.push(r.value); });
+    var max = Math.max.apply(null, vals.concat([o.minMax || 1])) * 1.08;
+    var step = niceStep(max, 4);
+    max = Math.ceil(max / step) * step;
+    if (o.cap && max > o.cap && Math.max.apply(null, vals) <= o.cap) { max = o.cap; step = niceStep(o.cap, 4); }
+    var ticks = [];
+    for (var v = 0; v <= max + step / 1000; v += step) ticks.push(v);
+    var tickLabels = ticks.map(o.yFmt);
+    var longest = Math.max.apply(null, tickLabels.map(function (s) { return s.length; }));
+    var endLabels = o.type === 'lines' && o.endLabels;
+    var m = { t: 12, r: endLabels ? 52 : 10, b: 26, l: 10 + longest * 6.4 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    function y(val) { return m.t + ph - (val / max) * ph; }
+    var band = pw / n;
+    function cx(i) { return m.l + band * (i + 0.5); }
+
+    var root = svg('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.title, tabindex: '0', 'class': 'chart-svg' });
+    ticks.forEach(function (tv, i) {
+      svg('line', { x1: m.l, x2: m.l + pw, y1: y(tv), y2: y(tv), 'class': i === 0 ? 'axis-line' : 'grid-line' }, root);
+      svg('text', { x: m.l - 6, y: y(tv) + 4, 'text-anchor': 'end', 'class': 'tick' }, root).textContent = tickLabels[i];
+    });
+    var hl = o.type === 'lines'
+      ? svg('line', { x1: 0, x2: 0, y1: m.t, y2: m.t + ph, 'class': 'crosshair', visibility: 'hidden' }, root)
+      : svg('rect', { x: 0, y: m.t, width: Math.max(2, band), height: ph, 'class': 'hoverband', visibility: 'hidden' }, root);
+
+    var hoverDots = [];
+    if (o.type === 'lines') {
+      o.series.forEach(function (s) {
+        var d = '', pen = false;
+        s.values.forEach(function (val, i) {
+          if (!isNum(val)) { pen = false; return; }
+          d += (pen ? 'L' : 'M') + cx(i).toFixed(1) + ',' + y(val).toFixed(1);
+          pen = true;
+        });
+        svg('path', { d: d, 'class': 'line ' + s.cls }, root);
+        s.values.forEach(function (val, i) {
+          var lone = isNum(val) && !isNum(s.values[i - 1]) && !isNum(s.values[i + 1]);
+          if (lone) svg('circle', { cx: cx(i), cy: y(val), r: 4, 'class': 'dot ' + s.cls }, root);
+        });
+        var last = lastIdx(s.values);
+        if (last >= 0) svg('circle', { cx: cx(last), cy: y(s.values[last]), r: 4, 'class': 'dot ' + s.cls }, root);
+        hoverDots.push(svg('circle', { r: 4.5, 'class': 'dot ' + s.cls, visibility: 'hidden' }, root));
+      });
+      if (endLabels) {
+        var ends = o.series.map(function (s) { var i = lastIdx(s.values); return i < 0 ? null : { i: i, v: s.values[i], y: y(s.values[i]) }; });
+        var clash = ends.some(function (a, i) { return a && ends.some(function (b, j) { return j > i && b && Math.abs(a.y - b.y) < 13; }); });
+        if (!clash) ends.forEach(function (e) {
+          if (e) svg('text', { x: cx(e.i) + 8, y: e.y + 4, 'class': 'end-label' }, root).textContent = o.yFmt(e.v);
+        });
+      }
+    } else {
+      var k = o.series.length, gap = 2;
+      var bw = Math.max(1.5, Math.min(24, (band * 0.72 - gap * (k - 1)) / k));
+      var gw = bw * k + gap * (k - 1);
+      o.series.forEach(function (s, si) {
+        s.values.forEach(function (val, i) {
+          if (!isNum(val) || val <= 0) return;
+          var x = cx(i) - gw / 2 + si * (bw + gap), h = y(0) - y(val);
+          svg('path', { d: barPath(x, y(val), bw, h, Math.min(4, bw / 2, h)), 'class': 'bar ' + s.cls }, root);
+        });
+      });
+    }
+
+    (o.refs || []).forEach(function (r) {
+      var yy = Math.round(y(r.value)) + 0.5;
+      svg('line', { x1: m.l, x2: m.l + pw, y1: yy, y2: yy, 'class': 'ref' }, root);
+      svg('text', { x: m.l + pw - 2, y: yy - 4, 'text-anchor': 'end', 'class': 'ref-label' }, root).textContent = r.label;
+    });
+
+    var every = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(pw / 52))));
+    o.xLabels.forEach(function (lab, i) {
+      if ((n - 1 - i) % every !== 0) return;
+      svg('text', { x: cx(i), y: H - 8, 'text-anchor': 'middle', 'class': 'tick' }, root).textContent = lab;
+    });
+
+    var tip = el('div', { className: 'tip', hidden: true });
+    var active = -1;
+    function show(i) {
+      if (i < 0 || i >= n) return;
+      active = i;
+      if (o.type === 'lines') {
+        hl.setAttribute('x1', cx(i)); hl.setAttribute('x2', cx(i));
+        o.series.forEach(function (s, si) {
+          var val = s.values[i];
+          if (isNum(val)) { hoverDots[si].setAttribute('cx', cx(i)); hoverDots[si].setAttribute('cy', y(val)); hoverDots[si].setAttribute('visibility', 'visible'); }
+          else hoverDots[si].setAttribute('visibility', 'hidden');
+        });
+      } else {
+        hl.setAttribute('x', m.l + band * i);
+      }
+      hl.setAttribute('visibility', 'visible');
+      tip.textContent = '';
+      tip.appendChild(el('div', { className: 't', text: o.tipTitle(i) }));
+      o.series.forEach(function (s) {
+        tip.appendChild(el('div', { className: 'r' }, [el('i', { className: 'sw line ' + s.cls }), el('b', { text: s.fmt ? s.fmt(s.values[i]) : o.yFmt(s.values[i]) }), el('span', { className: 'n', text: s.name })]));
+      });
+      (o.tipExtra ? o.tipExtra(i) : []).forEach(function (line) { tip.appendChild(el('div', { className: 'x', text: line })); });
+      tip.hidden = false;
+      var tw = tip.offsetWidth, left = cx(i) + 14;
+      if (left + tw > W) left = Math.max(0, cx(i) - tw - 14);
+      tip.style.left = left + 'px';
+      tip.style.top = (box.querySelector('.legend') ? box.querySelector('.legend').offsetHeight + 12 : 4) + 'px';
+    }
+    function hide() { active = -1; tip.hidden = true; hl.setAttribute('visibility', 'hidden'); hoverDots.forEach(function (d) { d.setAttribute('visibility', 'hidden'); }); }
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var hit = svg('rect', { x: m.l + band * i, y: m.t, width: Math.max(1, band), height: ph + m.b, 'class': 'hit' }, root);
+        hit.addEventListener('pointerenter', function () { show(i); });
+        hit.addEventListener('pointermove', function () { if (active !== i) show(i); });
+      })(i);
+    }
+    root.addEventListener('pointerleave', hide);
+    root.addEventListener('focus', function () { show(n - 1); });
+    root.addEventListener('blur', hide);
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { show(Math.min(n - 1, active + 1)); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { show(Math.max(0, active - 1)); e.preventDefault(); }
+      else if (e.key === 'Escape') hide();
+    });
+    box.appendChild(root);
+    box.appendChild(tip);
+  }
+  function lastIdx(arr) { for (var i = arr.length - 1; i >= 0; i--) if (isNum(arr[i])) return i; return -1; }
+  function pctTick(v) { return Math.round(v) + '%'; }
+  function intTick(v) { return v >= 10000 ? Math.round(v / 1000) + 'K' : Math.round(v).toLocaleString('en-IN'); }
+
+  function renderCharts(view, range) {
+    var t = state.targets;
+    var counts = {};
+    view.forEach(function (s) { counts[s.date] = (counts[s.date] || 0) + 1; });
+    var xl = view.map(function (s) { return shortDate(s.date) + (counts[s.date] > 1 ? (s.ampm === 'AM' ? ' am' : ' pm') : ''); });
+    var title = function (i) { return view[i].name + (view[i].handlerName ? ' · ' + view[i].handlerName : ''); };
+
+    drawChart($('chRegAtt'), {
+      title: 'Registrations vs attendees by webinar', type: 'columns', labels: view, xLabels: xl, yFmt: intTick,
+      series: [
+        { name: 'Registrants', cls: 's1', values: view.map(function (s) { return s.registrants; }), fmt: fmtInt },
+        { name: 'Attendees', cls: 's2', values: view.map(function (s) { return s.attendees; }), fmt: fmtInt }
+      ],
+      tipTitle: title,
+      tipExtra: function (i) { return ['Show-up ' + fmtPct(view[i].showUp)]; }
+    });
+
+    drawChart($('chShowUp'), {
+      title: 'Show-up by webinar', type: 'columns', labels: view, xLabels: xl, yFmt: pctTick, minMax: 50, cap: 100,
+      series: [
+        { name: 'All registrants', cls: 's1', values: view.map(function (s) { return s.showUp; }), fmt: function (v) { return fmtPct(v); } },
+        { name: 'From ads', cls: 's2', values: view.map(function (s) { return s.adsShowUp; }), fmt: function (v) { return fmtPct(v); } }
+      ],
+      tipTitle: title,
+      tipExtra: function (i) {
+        var s = view[i], st = statusOf(s.adsShowUp, s.adsTarget);
+        return [st ? 'Ads: ' + STATUS[st].icon + ' ' + statusLabel(st, s.adsTarget) + ' (floor ' + fmtPct(s.adsTarget.floor, 0) + ', good ' + fmtPct(s.adsTarget.good, 0) + ')' : 'No ads numbers'];
+      }
+    });
+
+    drawChart($('chLiveLead'), {
+      title: 'Live lead percentage by webinar', type: 'columns', labels: view, xLabels: xl, yFmt: pctTick,
+      series: [{ name: 'Live lead %', cls: 's1', values: view.map(function (s) { return s.llPct; }), fmt: function (v) { return fmtPct(v); } }],
+      refs: [
+        { value: t.liveLead.floor, label: 'Floor ' + fmtPct(t.liveLead.floor, 0) },
+        { value: t.liveLead.base, label: 'Base ' + fmtPct(t.liveLead.base, 0) },
+        { value: t.liveLead.good, label: 'Good ' + fmtPct(t.liveLead.good, 0), legend: 'Targets' }
+      ],
+      tipTitle: title,
+      tipExtra: function (i) {
+        var s = view[i], out = [fmtInt(s.liveLeads) + ' live leads of ' + fmtInt(s.attendees) + ' attendees'];
+        if (isNum(s.stayedPct)) out.push('Stayed till the offer ' + fmtPct(s.stayedPct));
+        if (s.variant) out.push('Recording: ' + s.variant);
+        return out;
+      }
+    });
+
+    drawChart($('chReminders'), {
+      title: 'Reminder read rate and join success by webinar', type: 'lines', labels: view, xLabels: xl, yFmt: pctTick, minMax: 100, cap: 100,
+      emptyText: 'No reminder data from the FA Webinar Tracker for these webinars.',
+      series: [
+        { name: 'Read a reminder before start', cls: 's1', values: view.map(function (s) { return s.read; }), fmt: function (v) { return fmtPct(v); } },
+        { name: 'Got in after clicking join', cls: 's2', values: view.map(function (s) { return s.gotIn; }), fmt: function (v) { return fmtPct(v); } }
+      ],
+      refs: [
+        { value: t.read.floor, label: 'Read floor ' + fmtPct(t.read.floor, 0), legend: 'Floors' },
+        { value: t.gotIn.floor, label: 'Got-in floor ' + fmtPct(t.gotIn.floor, 0) }
+      ],
+      tipTitle: title,
+      tipExtra: function (i) {
+        var s = view[i], out = [];
+        if (isNum(s.notSent)) out.push(s.notSent + ' reminder' + (s.notSent === 1 ? '' : 's') + ' not sent');
+        if (isNum(s.clicked)) out.push(fmtPct(s.clicked) + ' clicked the join link');
+        return out;
+      }
+    });
+
+    var weeks = {}, order = [];
+    view.forEach(function (s) {
+      if (!weeks[s.week]) { weeks[s.week] = []; order.push(s.week); }
+      weeks[s.week].push(s);
+    });
+    // Only complete weeks inside the period, so a week in progress never looks like a collapse.
+    var lastDay = range.to && range.to < todayIso() ? range.to : addDays(todayIso(), -1);
+    order = order.filter(function (w) { return (!range.from || w >= range.from) && addDays(w, 6) <= lastDay; }).sort();
+    var wa = order.map(function (w) { return agg(weeks[w]); });
+    var wl = order.map(function (w) { return shortDate(w); });
+    var wTitle = function (i) { return 'Week of ' + longDate(order[i]) + ' · ' + wa[i].n + ' webinar' + (wa[i].n === 1 ? '' : 's'); };
+    var noWeeks = 'No complete week inside this period. Pick a longer period.';
+
+    drawChart($('chWeekVol'), {
+      title: 'Weekly registrations and attendees', type: 'lines', labels: order, xLabels: wl, yFmt: intTick, endLabels: true, emptyText: noWeeks,
+      series: [
+        { name: 'Registrants', cls: 's1', values: wa.map(function (a) { return a.reg; }), fmt: fmtInt },
+        { name: 'Attendees', cls: 's2', values: wa.map(function (a) { return a.attN ? a.att : null; }), fmt: fmtInt }
+      ],
+      tipTitle: wTitle,
+      tipExtra: function (i) { return ['Show-up ' + fmtPct(wa[i].showUp)]; }
+    });
+
+    drawChart($('chWeekLeads'), {
+      title: 'Weekly live leads', type: 'columns', labels: order, xLabels: wl, yFmt: intTick, emptyText: noWeeks,
+      series: [{ name: 'Live leads', cls: 's1', values: wa.map(function (a) { return a.leads || null; }), fmt: fmtInt }],
+      tipTitle: wTitle,
+      tipExtra: function (i) { return ['Live lead % ' + fmtPct(wa[i].llPct), '≈ ' + fmtINR(wa[i].value) + ' expected sales']; }
+    });
+  }
+
+  /* ---------------- slot planner ---------------- */
+  function renderSlots(view) {
+    var t = state.targets, target = state.attendeeTarget;
+    $('target').value = isNum(target) ? target : '';
+    var groups = {};
+    view.forEach(function (s) { (groups[s.slotGroup] = groups[s.slotGroup] || []).push(s); });
+    var keys = Object.keys(groups).sort(function (a, b) { return slotRank(a) - slotRank(b) || a.localeCompare(b); });
+    var table = $('slotTable');
+    table.textContent = '';
+    var head = ['Slot', 'Webinars', 'Avg registrants', 'Show-up', 'Show-up from ads', 'Live lead %', 'Stayed till offer',
+      isNum(target) ? 'Registrants needed for ' + fmtInt(target) : 'Registrants needed',
+      isNum(target) ? 'Expected live leads' : 'Expected live leads'];
+    table.appendChild(el('thead', null, [el('tr', null, head.map(function (h, i) { return el('th', { className: i ? 'num' : 'sticky-col', text: h }); }))]));
+    var body = el('tbody');
+    if (!keys.length) body.appendChild(el('tr', null, [el('td', { colspan: head.length, className: 'muted', text: 'No webinars in this view.' })]));
+    keys.forEach(function (k) {
+      var a = agg(groups[k]);
+      var ll = statusOf(a.llPct, t.liveLead), ads = statusOf(a.adsShowUp, a.adsTarget), su = statusOf(a.showUp, t.showUpAll);
+      var need = isNum(target) && a.showUp ? Math.ceil(target / (a.showUp / 100)) : null;
+      var exp = isNum(target) && isNum(a.llPct) ? target * a.llPct / 100 : null;
+      body.appendChild(el('tr', null, [
+        el('td', { className: 'sticky-col', text: k }),
+        el('td', { className: 'num', text: a.n }),
+        el('td', { className: 'num', text: fmtInt(a.regN ? a.reg / a.regN : null) }),
+        statusCell(a.showUp, su, t.showUpAll),
+        statusCell(a.adsShowUp, ads, a.adsTarget),
+        statusCell(a.llPct, ll, t.liveLead),
+        el('td', { className: 'num', text: fmtPct(a.stayedPct) }),
+        el('td', { className: 'num', text: need ? fmtInt(need) : (isNum(target) ? '–' : 'Type a target') }),
+        el('td', { className: 'num', text: exp !== null ? exp.toFixed(0) : '–' })
+      ]));
+    });
+    table.appendChild(body);
+  }
+  function statusCell(v, st, t) {
+    var td = el('td', { className: 'num' });
+    if (st) td.appendChild(el('span', { className: 'st', text: STATUS[st].icon, title: statusLabel(st, t) }));
+    td.appendChild(document.createTextNode(fmtPct(v)));
+    return td;
+  }
+
+  /* ---------------- handler table ---------------- */
+  function renderHandlers(view) {
+    var t = state.targets, handlers = {}, slots = {};
+    view.forEach(function (s) {
+      if (!s.handlerName || s.llPct === null) return;
+      (handlers[s.handlerName] = handlers[s.handlerName] || []).push(s);
+      slots[s.slotGroup] = 1;
+    });
+    var slotList = Object.keys(slots).sort(function (a, b) { return slotRank(a) - slotRank(b) || a.localeCompare(b); });
+    var names = Object.keys(handlers).sort();
+    var table = $('handlerTable');
+    table.textContent = '';
+    var head = ['Handler'].concat(slotList, ['All slots']);
+    table.appendChild(el('thead', null, [el('tr', null, head.map(function (h, i) { return el('th', { className: i ? 'num' : 'sticky-col', text: h }); }))]));
+    var body = el('tbody');
+    if (!names.length) body.appendChild(el('tr', null, [el('td', { colspan: head.length, className: 'muted', text: 'No handler names with live leads in this view.' })]));
+    names.forEach(function (h) {
+      var row = [el('td', { className: 'sticky-col', text: h })];
+      slotList.concat(['__all']).forEach(function (slot) {
+        var list = handlers[h].filter(function (s) { return slot === '__all' || s.slotGroup === slot; });
+        if (!list.length) { row.push(el('td', { className: 'num muted', text: '–' })); return; }
+        var a = agg(list), st = statusOf(a.llPct, t.liveLead);
+        var td = statusCell(a.llPct, st, t.liveLead);
+        td.appendChild(el('span', { className: 'muted', text: ' (' + a.n + ')' }));
+        row.push(td);
+      });
+      body.appendChild(el('tr', null, row));
+    });
+    table.appendChild(body);
+  }
+
+  /* ---------------- main table ---------------- */
+  var COLS = [
+    { key: 'date', label: 'Webinar', get: function (s) { return s.date + s.ampm; }, show: function (s) { return s.name; }, sticky: true },
+    { key: 'type', label: 'Type', get: function (s) { return s.type; } },
+    { key: 'handler', label: 'Handler', get: function (s) { return s.handlerName; } },
+    { key: 'variant', label: 'Recording', get: function (s) { return s.variant; } },
+    { key: 'registrants', label: 'Registrants', num: true, get: function (s) { return s.registrants; }, fmt: fmtInt },
+    { key: 'adsLeads', label: 'Ads leads', num: true, get: function (s) { return s.adsLeads; }, fmt: fmtInt },
+    { key: 'adsAttendees', label: 'Ads attendees', num: true, get: function (s) { return s.adsAttendees; }, fmt: fmtInt },
+    { key: 'adsShowUp', label: 'Show-up from ads', num: true, get: function (s) { return s.adsShowUp; }, fmt: fmtPct, status: function (s) { return [statusOf(s.adsShowUp, s.adsTarget), s.adsTarget]; } },
+    { key: 'attendees', label: 'Attendees', num: true, get: function (s) { return s.attendees; }, fmt: fmtInt },
+    { key: 'showUp', label: 'Show-up', num: true, get: function (s) { return s.showUp; }, fmt: fmtPct, status: function (s) { return [statusOf(s.showUp, state.targets.showUpAll), state.targets.showUpAll]; } },
+    { key: 'liveLeads', label: 'Live leads', num: true, get: function (s) { return s.liveLeads; }, fmt: fmtInt },
+    { key: 'llPct', label: 'Live lead %', num: true, get: function (s) { return s.llPct; }, fmt: fmtPct, status: function (s) { return [statusOf(s.llPct, state.targets.liveLead), state.targets.liveLead]; } },
+    { key: 'stayedPct', label: 'Stayed till offer', num: true, get: function (s) { return s.stayedPct; }, fmt: fmtPct },
+    { key: 'avgMin', label: 'Avg min watched', num: true, get: function (s) { return s.avgMin; }, fmt: fmtInt },
+    { key: 'read', label: 'Read reminder', num: true, get: function (s) { return s.read; }, fmt: fmtPct, status: function (s) { return [statusOf(s.read, state.targets.read), state.targets.read]; } },
+    { key: 'gotIn', label: 'Got in after click', num: true, get: function (s) { return s.gotIn; }, fmt: fmtPct, status: function (s) { return [statusOf(s.gotIn, state.targets.gotIn), state.targets.gotIn]; } },
+    { key: 'notSent', label: 'Reminders not sent', num: true, get: function (s) { return s.notSent; }, fmt: fmtInt },
+    { key: 'teamShare', label: 'Reg-team share', num: true, get: function (s) { return s.teamShare; }, fmt: function (v) { return fmtPct(v, 0); } }
+  ];
+
+  function sortedView(view) {
+    var col = COLS.filter(function (c) { return c.key === state.sort.key; })[0] || COLS[0], dir = state.sort.dir;
+    return view.slice().sort(function (a, b) {
+      var x = col.get(a), y = col.get(b);
+      var xe = x === null || x === undefined || x === '', ye = y === null || y === undefined || y === '';
+      if (xe && ye) return 0;
+      if (xe) return 1;
+      if (ye) return -1;
+      if (typeof x === 'number') return (x - y) * dir;
+      return String(x).localeCompare(String(y)) * dir;
+    });
+  }
+
+  function renderTable(view) {
+    var table = $('mainTable');
+    table.textContent = '';
+    var tr = el('tr');
+    COLS.forEach(function (c) {
+      var activeSort = state.sort.key === c.key;
+      var th = el('th', { className: (c.num ? 'num' : '') + (c.sticky ? ' sticky-col' : ''), 'aria-sort': activeSort ? (state.sort.dir > 0 ? 'ascending' : 'descending') : null });
+      th.appendChild(el('button', {
+        className: 'sort', type: 'button',
+        onclick: function () {
+          if (state.sort.key === c.key) state.sort.dir = -state.sort.dir;
+          else state.sort = { key: c.key, dir: c.num || c.key === 'date' ? -1 : 1 };
+          renderTable(view);
+        }
+      }, [c.label, el('span', { className: 'arrow', text: activeSort ? (state.sort.dir > 0 ? '▲' : '▼') : '' })]));
+      tr.appendChild(th);
+    });
+    table.appendChild(el('thead', null, [tr]));
+    var body = el('tbody');
+    var rows = sortedView(view);
+    if (!rows.length) body.appendChild(el('tr', null, [el('td', { colspan: COLS.length, className: 'muted', text: 'No webinars match these filters.' })]));
+    rows.forEach(function (s) {
+      var row = el('tr');
+      COLS.forEach(function (c) {
+        var v = c.get(s);
+        var td = el('td', { className: (c.num ? 'num' : '') + (c.sticky ? ' sticky-col' : '') });
+        if (c.status) {
+          var st = c.status(s);
+          if (st[0]) td.appendChild(el('span', { className: 'st', text: STATUS[st[0]].icon, title: statusLabel(st[0], st[1]) }));
+        }
+        var text = c.show ? c.show(s) : c.fmt ? c.fmt(v) : (v || '–');
+        td.appendChild(document.createTextNode(text));
+        row.appendChild(td);
+      });
+      body.appendChild(row);
+    });
+    table.appendChild(body);
+  }
+
+  /* ---------------- CSV ---------------- */
+  var CSV_FIELDS = [
+    ['Date', 'date'], ['Webinar', 'name'], ['Slot', 'slotGroup'], ['Type', 'type'], ['Handler', 'handlerName'], ['Recording', 'variant'],
+    ['Registrants', 'registrants'], ['Ads leads', 'adsLeads'], ['Ads attendees', 'adsAttendees'], ['Show-up from ads %', 'adsShowUp'],
+    ['Attendees', 'attendees'], ['Show-up %', 'showUp'], ['Live leads', 'liveLeads'], ['Live lead %', 'llPct'],
+    ['Peak', 'peak'], ['Attendees till pitch', 'tillPitch'], ['Community members', 'community'],
+    ['Ads registrants (tracker)', 'adsReg'], ['Organic registrants', 'orgReg'], ['Reg-team registrants', 'teamReg'], ['Reg-team share %', 'teamShare'],
+    ['Registered < 24 h before', 'lt24'], ['Stayed till offer %', 'stayedPct'], ['Avg minutes watched', 'avgMin'],
+    ['Reminders on time %', 'onTime'], ['Reminders not sent', 'notSent'], ['Read reminder %', 'read'], ['Clicked join link %', 'clicked'], ['Got in after click %', 'gotIn'],
+    ['History sheet attendees', 'histAttendees'], ['History sheet live leads', 'histLeads']
+  ];
+  function csvText() {
+    var view = sortedView(viewFor(periodRange()));
+    var esc = function (v) {
+      if (v === null || v === undefined) return '';
+      if (typeof v === 'number') return String(Math.round(v * 10) / 10);
+      var s = String(v);
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    var lines = [CSV_FIELDS.map(function (f) { return esc(f[0]); }).join(',')];
+    view.forEach(function (s) { lines.push(CSV_FIELDS.map(function (f) { return esc(s[f[1]]); }).join(',')); });
+    return lines.join('\n');
+  }
+  function exportCsv() {
+    var range = periodRange();
+    var name = 'webinar-performance-' + (range.from || 'start') + '-to-' + (range.to || todayIso()) + '.csv';
+    try {
+      var blob = new Blob(['﻿' + csvText()], { type: 'text/csv;charset=utf-8' });
+      var a = el('a', { href: URL.createObjectURL(blob), download: name });
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    } catch (e) {
+      copyCsv();
+    }
+  }
+  function copyCsv() {
+    var text = csvText(), btn = $('copyCsv');
+    function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy as CSV'; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = el('textarea', { style: 'position:fixed;left:-9999px' });
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { btn.textContent = 'Copy failed'; }
+      ta.remove();
+    }
+  }
+
+  /* ---------------- data checks ---------------- */
+  function renderHealth() {
+    var d = state.data, issues = d.issues.slice();
+    var rank = { error: 0, warning: 1, info: 2 };
+    issues.sort(function (a, b) { return rank[a.severity] - rank[b.severity] || String(b.date || '').localeCompare(String(a.date || '')); });
+    var c = { error: 0, warning: 0, info: 0 };
+    issues.forEach(function (i) { c[i.severity]++; });
+    var failed = d.sources.filter(function (s) { return !s.ok; }).length;
+    $('healthSummary').textContent = 'Data checks · ' + (failed ? failed + ' source' + (failed > 1 ? 's' : '') + ' not readable · ' : '') +
+      c.error + ' problem' + (c.error === 1 ? '' : 's') + ' · ' + c.warning + ' warning' + (c.warning === 1 ? '' : 's') + ' · ' + c.info + ' note' + (c.info === 1 ? '' : 's');
+    var body = $('healthBody');
+    body.textContent = '';
+    body.appendChild(el('h3', { text: 'Sources' }));
+    var src = el('ul', { className: 'sources' });
+    d.sources.forEach(function (s) {
+      var li = el('li', null, [s.ok ? '✅ ' : '❌ ']);
+      if (s.url) li.appendChild(el('a', { href: s.url, target: '_blank', rel: 'noopener', text: s.name }));
+      else li.appendChild(document.createTextNode(s.name));
+      li.appendChild(document.createTextNode(' · ' + s.tab + ' · ' + (s.ok ? s.rows + ' rows read' : s.error)));
+      src.appendChild(li);
+    });
+    body.appendChild(src);
+    var icons = { error: '❌', warning: '⚠️', info: 'ℹ️' };
+    [['error', 'Problems: numbers are wrong or left out'], ['warning', 'Warnings: worth checking'], ['info', 'Notes']].forEach(function (g) {
+      var list = issues.filter(function (i) { return i.severity === g[0]; });
+      if (!list.length) return;
+      body.appendChild(el('h3', { text: g[1] + ' (' + list.length + ')', style: 'margin-top:14px' }));
+      var ul = el('ul', { className: 'issues' });
+      list.forEach(function (i) {
+        ul.appendChild(el('li', null, [el('span', { text: icons[i.severity] }), el('span', { text: i.text }), el('span', { className: 'where', text: i.where })]));
+      });
+      body.appendChild(ul);
+    });
+  }
+
+  function renderAbout() {
+    var t = state.targets;
+    $('aboutTargets').textContent = 'Targets in use (from ' + t.source + '): show-up ' + targetText(t.showUpAll).replace('Target: ', '') +
+      '; live lead % ' + targetText(t.liveLead).replace('Target: ', '') + '; one live lead ≈ ' + fmtINR((t.closeRate / 100) * t.saleValue) +
+      ' (' + fmtPct(t.closeRate) + ' close rate × ' + fmtINR(t.saleValue) + ').';
+  }
+
+  /* ---------------- demo data (local preview only) ---------------- */
+  function demoData() {
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var slots = [
+      { dow: 0, ampm: 'AM', group: 'Sun morning', time: '11 AM', tg: 'morning', reg: 1100 },
+      { dow: 2, ampm: 'PM', group: 'Tue 7:30 PM', time: '7:30 PM', tg: 'weekday', reg: 700 },
+      { dow: 3, ampm: 'PM', group: 'Wed 7:30 PM', time: '7:30 PM', tg: 'weekday', reg: 480 },
+      { dow: 4, ampm: 'PM', group: 'Thu 7:30 PM', time: '7:30 PM', tg: 'weekday', reg: 360 },
+      { dow: 0, ampm: 'PM', group: 'Sun encore', time: 'Encore 7:30 PM', tg: 'encore', reg: 230 }
+    ];
+    var handlers = ['Demo host A', 'Demo host B', 'Demo host C'];
+    var sessions = [], today = todayIso();
+    for (var d = 60; d >= 0; d--) {
+      var iso = addDays(today, -d), dow = new Date(isoToUTC(iso)).getUTCDay();
+      slots.forEach(function (sl, si) {
+        if (sl.dow !== dow) return;
+        var reg = Math.round(sl.reg * (0.75 + rnd() * 0.5));
+        var ads = Math.round(reg * (0.55 + rnd() * 0.3));
+        var adsAtt = Math.round(ads * (0.32 + rnd() * 0.14));
+        var att = Math.round(reg * (0.38 + rnd() * 0.14));
+        var leads = Math.round(att * (0.04 + rnd() * 0.08));
+        var matched = Math.round(att * 0.66);
+        sessions.push({
+          id: iso + '|' + sl.ampm, date: iso, ampm: sl.ampm, dow: DOW[dow], name: DOW[dow] + ' ' + shortDate(iso) + ' · ' + sl.time,
+          slotGroup: sl.group, targetGroup: sl.tg, type: 'Evergreen', handler: handlers[(d + si) % 3], variant: 'Demo recording ' + (1 + (d % 2)),
+          registrants: reg, adsLeads: ads, adsAttendees: adsAtt, attendees: att, liveLeads: leads, peak: Math.round(att * 0.7),
+          tillPitch: Math.round(att * 0.45), community: Math.round(reg * 0.5), reminderCalls: null, guidedCalls: null,
+          orgReg: Math.round(reg * 0.08), teamReg: Math.round(reg * 0.25), lt24: Math.round(reg * 0.5), matched: matched,
+          orgSu: null, teamSu: null, stayedN: Math.round(matched * (0.4 + rnd() * 0.2)), stayedPct: null, avgMin: Math.round(55 + rnd() * 25),
+          onTime: 80 + Math.round(rnd() * 20), notSent: rnd() < 0.2 ? 1 : 0, inList: 96, delivered: 92, read: 40 + rnd() * 25,
+          clicked: 9 + rnd() * 12, gotIn: 60 + rnd() * 35, trackerRegistrants: reg, histAttendees: null, histLeads: null,
+          inTeam: true, inTracker: true, inHistory: false
+        });
+      });
+    }
+    sessions.forEach(function (s) { s.stayedPct = pct(s.stayedN, s.matched); });
+    return {
+      mode: 'Demo',
+      generatedAt: 'demo data',
+      sources: [{ name: 'Demo data (made up)', tab: 'built into Index.html', url: null, ok: true, rows: sessions.length }],
+      targets: {
+        source: 'demo defaults',
+        showUpAll: { floor: 40, good: 45 },
+        adsShowUp: { morning: { floor: 38, good: 43 }, weekday: { floor: 38, good: 43 }, encore: { floor: 40, good: 46 } },
+        liveLead: { floor: 8, base: 10, good: 12 },
+        onTime: { floor: 85, good: 90 }, read: { floor: 50, good: 75 }, gotIn: { floor: 85, good: 90 },
+        saleValue: 36999, closeRate: 24.11
+      },
+      attendeeTarget: null,
+      sessions: sessions,
+      issues: [{ severity: 'info', date: null, where: 'Demo', text: 'These are made-up numbers for checking the design. Deploy the web app to see live data.' }]
+    };
+  }
+
+  /* ---------------- wiring ---------------- */
+  function syncPeriodInputs() {
+    var custom = state.filters.period === 'custom';
+    $('fFromWrap').hidden = !custom;
+    $('fToWrap').hidden = !custom;
+  }
+  function saveFilters() { store({ filters: state.filters, attendeeTarget: state.attendeeTarget, auto: $('auto').checked }); }
+
+  function wire() {
+    var saved = restore();
+    if (saved && saved.filters) Object.keys(state.filters).forEach(function (k) { if (saved.filters[k] !== undefined) state.filters[k] = saved.filters[k]; });
+    if (saved && isNum(saved.attendeeTarget)) state.attendeeTarget = saved.attendeeTarget;
+    if (saved && saved.auto === false) $('auto').checked = false;
+    $('fPeriod').value = state.filters.period;
+    $('fFrom').value = state.filters.from;
+    $('fTo').value = state.filters.to;
+    $('fType').value = state.filters.type;
+    $('fSearch').value = state.filters.q;
+    syncPeriodInputs();
+
+    function bind(id, key, evt) {
+      $(id).addEventListener(evt || 'change', function () {
+        state.filters[key] = $(id).value;
+        if (key === 'period') syncPeriodInputs();
+        saveFilters();
+        render();
+      });
+    }
+    bind('fPeriod', 'period'); bind('fFrom', 'from'); bind('fTo', 'to');
+    bind('fSlot', 'slot'); bind('fHandler', 'handler'); bind('fType', 'type'); bind('fSearch', 'q', 'input');
+    $('target').addEventListener('input', function () {
+      var v = Number($('target').value);
+      state.attendeeTarget = $('target').value && v > 0 ? v : null;
+      saveFilters();
+      var range = periodRange();
+      renderSlots(viewFor(range));
+    });
+    $('refresh').addEventListener('click', function () { load(true); });
+    $('auto').addEventListener('change', function () { saveFilters(); schedule(); });
+    $('exportCsv').addEventListener('click', exportCsv);
+    $('copyCsv').addEventListener('click', copyCsv);
+
+    var resizeTimer = null, lastW = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        ['chRegAtt', 'chShowUp', 'chLiveLead', 'chReminders', 'chWeekVol', 'chWeekLeads'].forEach(function (id) { if ($(id)._opts) drawChart($(id), $(id)._opts); });
+      }, 150);
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && $('auto').checked && state.data && state.data.mode === 'Live') load(false); });
+  }
+  function schedule() {
+    clearInterval(state.timer);
+    if ($('auto').checked && hasServer()) state.timer = setInterval(function () { if (!document.hidden) load(false); }, 10 * 60 * 1000);
+  }
+
+  wire();
+  load(false);
+  schedule();
+})();
+</script>
+</body>
+</html>
