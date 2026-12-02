@@ -335,6 +335,23 @@ function describe(node, path = '$', out = [], depth = 0) {
     }
   }
 
+  // Inventory of everything the page loaded. The account's own templates do
+  // not always come from a URL with "template" in it, so list the lot: path,
+  // how big its arrays are, and what the first item's fields are called.
+  console.log(`\nall ${payloads.length} JSON responses seen:`);
+  const inventory = new Map();
+  for (const { url, payload } of payloads) {
+    const path = url.replace(/\?.*$/, '');
+    const lines = describe(payload).filter((l) => /\[\d+\]/.test(l));
+    if (!lines.length) continue;
+    const prev = inventory.get(path);
+    if (!prev || lines[0].length > prev.length) inventory.set(path, lines[0]);
+  }
+  for (const [path, line] of inventory) {
+    console.log(`  ${path}`);
+    console.log(`      ${line}`);
+  }
+
   // Always show which template endpoints answered, query string included:
   // that is how we tell the account's own templates from AiSensy's catalogue.
   const tplCalls = payloads.filter(({ url }) => TEMPLATE_URL.test(url));
