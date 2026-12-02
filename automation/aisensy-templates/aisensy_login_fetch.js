@@ -19,6 +19,8 @@
  *                     (default 300)
  *   --wait <ms>       extra idle time to let lazy pages finish (default 12000)
  *   --debug           dump every JSON response to debug-responses.json
+ *   --page-size <n>   rows per request when paging the "All" list (default 100)
+ *   --max-pages <n>   safety cap on requests (default 400)
  */
 
 const fs = require('fs');
@@ -52,6 +54,8 @@ const FALLBACK_PATHS = [
 const EXTRA_WAIT = parseInt(flag('wait', '12000'), 10);
 const OTP_WAIT = parseInt(flag('otp-wait', '300'), 10) * 1000;
 const DEBUG = argv.includes('--debug');
+const MAX_PAGES = parseInt(flag('max-pages', '400'), 10);
+const PAGE_SIZE = parseInt(flag('page-size', '100'), 10);
 
 // Templates come from .../api/get-templates-by-status. Only harvest from
 // endpoints that are about templates: a user record also has a name and a
@@ -152,7 +156,17 @@ function describe(node, path = '$', out = [], depth = 0) {
     } catch {
       return;
     }
-    if (payloads.length < 300) payloads.push({ url, payload });
+    if (payloads.length < 300) {
+      const req = resp.request();
+      payloads.push({
+        url,
+        payload,
+        at: Date.now(),
+        method: req.method(),
+        postData: req.postData() || null,
+        headers: req.headers(),
+      });
+    }
     if (!TEMPLATE_URL.test(url)) return;
     const before = collected.length;
     harvest(payload, collected);
@@ -270,37 +284,130 @@ function describe(node, path = '$', out = [], depth = 0) {
     }
   }
 
-  // The page opens on AiSensy's own catalogue; the account's templates sit
-  // behind a tab. Click each tab once and let its data load.
-  const tabs = page.locator('[role="tab"], .MuiTab-root');
-  const tabCount = Math.min(await tabs.count().catch(() => 0), 10);
-  if (tabCount) {
-    console.log(`\n${tabCount} tabs on this page, clicking each:`);
-    for (let i = 0; i < tabCount; i += 1) {
-      const tab = tabs.nth(i);
-      const label = (await tab.innerText().catch(() => '')).trim().replace(/\s+/g, ' ') || `tab ${i + 1}`;
-      const before = collected.length;
-      await tab.click({ timeout: 10000 }).catch(() => {});
-      await page.waitForLoadState('networkidle').catch(() => {});
-      await page.waitForTimeout(6000);
-      console.log(`  "${label}"  +${collected.length - before}`);
+  // The page opens on "Explore", AiSensy's stock catalogue. The account's own
+  // templates are under "All" (User Generated). Click it the way a person
+  // would, by its label, so a headed run shows the click happen.
+  const listRecords = [];
+  let listCall = null;
+  const clickedAt = Date.now();
+  let clicked = false;
+  for (const loc of [
+    page.getByRole('tab', { name: 'All', exact: true }),
+    page.locator('button', { hasText: /^\s*All\s*$/ }),
+    page.getByText('All', { exact: true }),
+  ]) {
+    if (await loc.count().catch(() => 0)) {
+      await loc.first().scrollIntoViewIfNeeded().catch(() => {});
+      await loc.first().click({ timeout: 10000 }).then(() => { clicked = true; }).catch(() => {});
+      if (clicked) break;
+    }
+  }
+  console.log(clicked ? '\nclicked the "All" tab' : '\ncould not find an "All" tab on this page');
+  if (clicked) {
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(8000);
+
+    // The call that filled the table: the response after the click with the
+    // most template-looking records in it.
+    let best = null;
+    for (const entry of payloads) {
+      if (entry.at < clickedAt || NEVER_TEMPLATES.test(entry.url)) continue;
+      const found = [];
+      harvest(entry.payload, found, 0, mightBeTemplate);
+      if (found.length && (!best || found.length > best.n)) best = { ...entry, n: found.length };
+    }
+    if (best) {
+      listCall = best;
+      console.log(`the table loads from: ${best.method} ${best.url}`);
+      if (best.postData) console.log(`  with body: ${best.postData.slice(0, 300)}`);
+      console.log(`  first page held ${best.n} records`);
+    } else {
+      console.log('clicked "All" but saw no call carrying templates');
     }
   }
 
-  // Page through the list if the dashboard paginates. Stop when nothing new
-  // arrives or the next control disappears.
-  for (let i = 0; i < 40; i += 1) {
-    const before = collected.length;
-    await page.mouse.wheel(0, 20000).catch(() => {});
-    await page.waitForTimeout(1500);
-    const next = page.locator(
-      'button[aria-label*="next" i], [aria-label*="Next page" i], button:has-text("Next"), li.next:not(.disabled) a'
-    ).first();
-    if (await next.count() && await next.isEnabled().catch(() => false)) {
-      await next.click().catch(() => {});
-      await page.waitForTimeout(2500);
+  // Page through that same call from inside the signed-in page, the way the
+  // dashboard itself does, instead of clicking "next" thousands of times.
+  if (listCall) {
+    const PAGE_KEYS = ['page', 'pageNo', 'pageNumber', 'page_no', 'currentPage', 'pageIndex'];
+    const SKIP_KEYS = ['skip', 'offset', 'start', 'from'];
+    const LIMIT_KEYS = ['limit', 'pageSize', 'perPage', 'size', 'per_page', 'page_size'];
+
+    const u = new URL(listCall.url);
+    let body = null;
+    try { body = listCall.postData ? JSON.parse(listCall.postData) : null; } catch { body = null; }
+    const where = (keys) => {
+      for (const k of keys) {
+        if (u.searchParams.has(k)) return { in: 'query', key: k, value: Number(u.searchParams.get(k)) };
+        if (body && body[k] !== undefined) return { in: 'body', key: k, value: Number(body[k]) };
+      }
+      return null;
+    };
+    const pageKey = where(PAGE_KEYS);
+    const skipKey = where(SKIP_KEYS);
+    const limitKey = where(LIMIT_KEYS);
+    console.log(`paging by: ${pageKey ? `${pageKey.key} (${pageKey.in})` : skipKey ? `${skipKey.key} (${skipKey.in})` : 'nothing found'}` +
+      `${limitKey ? `, size ${limitKey.key}=${PAGE_SIZE}` : ''}`);
+
+    // Headers the browser will not let a page set, or that it sets itself.
+    const headers = {};
+    for (const [k, v] of Object.entries(listCall.headers || {})) {
+      if (/^(cookie|host|origin|referer|content-length|user-agent|connection|accept-encoding)$/i.test(k)) continue;
+      if (/^(sec-|:)/i.test(k)) continue;
+      headers[k] = v;
     }
-    if (collected.length === before) break;
+
+    const setParam = (spec, value) => {
+      if (!spec) return;
+      if (spec.in === 'query') u.searchParams.set(spec.key, String(value));
+      else body[spec.key] = value;
+    };
+
+    const seenIds = new Set();
+    const keyOf = (t) => t._id || t.id || `${t.name}|${t.templateLanguage || t.language || ''}`;
+    let skip = skipKey ? skipKey.value || 0 : 0;
+    const firstPage = pageKey ? (Number.isFinite(pageKey.value) ? pageKey.value : 1) : 0;
+
+    if (!pageKey && !skipKey) {
+      // No paging parameter: the first response is all there is.
+      harvest(listCall.payload, listRecords, 0, mightBeTemplate);
+    } else {
+      for (let i = 0; i < MAX_PAGES; i += 1) {
+        if (limitKey) setParam(limitKey, PAGE_SIZE);
+        if (pageKey) setParam(pageKey, firstPage + i);
+        if (skipKey) setParam(skipKey, skip);
+        const res = await page.evaluate(async ({ method, url, data, hdrs }) => {
+          try {
+            const r = await fetch(url, {
+              method,
+              headers: hdrs,
+              body: method === 'GET' || method === 'HEAD' ? undefined : data,
+              credentials: 'include',
+            });
+            const text = await r.text();
+            try { return { status: r.status, json: JSON.parse(text) }; } catch { return { status: r.status, json: null }; }
+          } catch (e) {
+            return { status: 0, json: null, error: String(e) };
+          }
+        }, { method: listCall.method, url: u.toString(), data: body ? JSON.stringify(body) : null, hdrs: headers });
+
+        if (res.status !== 200 || !res.json) {
+          console.log(`  page ${i + 1}: HTTP ${res.status}${res.error ? ` ${res.error}` : ''}, stopping`);
+          break;
+        }
+        const batch = [];
+        harvest(res.json, batch, 0, mightBeTemplate);
+        let fresh = 0;
+        for (const t of batch) {
+          const k = keyOf(t);
+          if (!seenIds.has(k)) { seenIds.add(k); listRecords.push(t); fresh += 1; }
+        }
+        if (i % 10 === 0 || !fresh) console.log(`  page ${i + 1}: ${batch.length} rows, ${fresh} new, ${listRecords.length} total`);
+        if (!batch.length || !fresh) break;
+        skip += batch.length; // advance by what came back, in case the server capped the size
+      }
+    }
+    console.log(`collected ${listRecords.length} templates from the "All" list`);
   }
 
   // Nothing matched the strict shape: try the loose one, first over the
@@ -341,11 +448,17 @@ function describe(node, path = '$', out = [], depth = 0) {
     }
   }
 
-  // De-duplicate on name + language.
+  // The account's own list, when found, replaces the Explore catalogue.
+  const source = listRecords.length ? listRecords : collected;
+  if (listRecords.length && collected.length) {
+    console.log(`(ignoring ${collected.length} records from the Explore catalogue)`);
+  }
+
+  // De-duplicate on id, else name + language.
   const unique = [];
   const seen = new Set();
-  for (const t of collected) {
-    const key = `${t.name || t.templateName || t.elementName || t.template_name}|${t.language || t.languageCode || t.language_code || ''}`;
+  for (const t of source) {
+    const key = t._id || t.id || `${t.name || t.templateName || t.elementName || t.template_name}|${t.templateLanguage || t.language || t.languageCode || t.language_code || ''}`;
     if (!seen.has(key)) {
       seen.add(key);
       unique.push(t);

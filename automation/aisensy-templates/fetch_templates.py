@@ -123,9 +123,10 @@ def _is_aisensy_shape(rec: dict[str, Any]) -> bool:
 
 def _from_aisensy(rec: dict[str, Any]) -> dict[str, Any]:
     """AiSensy's own dashboard shape, as served by get-templates-by-status."""
-    # No status field on these records: the endpoint filters by status instead,
-    # so treat one as approved unless it says otherwise.
-    status = str(rec.get("status") or rec.get("templateStatus") or "APPROVED").upper()
+    # The account's list carries a status; AiSensy's Explore catalogue does
+    # not. Never assume approval: a record without one is UNKNOWN, and the
+    # default APPROVED filter in run.py leaves it out.
+    status = str(rec.get("status") or rec.get("templateStatus") or "UNKNOWN").upper()
     header = ""
     fmt = str(rec.get("format") or "").upper()
     if fmt and fmt not in ("TEXT", "NONE"):
