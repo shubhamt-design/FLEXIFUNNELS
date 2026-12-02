@@ -35,8 +35,9 @@ begun"). On that set: 0 uncategorized, 12 generic, 74 close calls.
 
 ## Keeping a Google Sheet up to date
 
-One Google Sheet, same link every time: [AiSensy UTILITY templates](https://docs.google.com/spreadsheets/d/1PkNRwfV8d-eKfiH7cNTiDUOdjcMXsduyXpn2jl_1Vgs/edit).
-Each run rewrites its Summary, category and All templates tabs. Tabs you add
+One Google Sheet, same link every time: whichever sheet `TemplateSync.gs` is
+installed in. `python sheet_sync.py setup` prints its name and link, and so
+does every update. Each run rewrites its Summary, category and All templates tabs. Tabs you add
 yourself are left alone, and the **Notes** column on every tab is carried over
 to the same template on the next update.
 
@@ -46,8 +47,11 @@ to the same template on the next update.
    editor with [`apps-script/TemplateSync.gs`](apps-script/TemplateSync.gs)
    and save.
 2. **Deploy → New deployment**, type **Web app**, *Execute as* **Me**,
-   *Who has access* **Anyone**. Authorise it, then copy the web app URL
-   (ends in `/exec`).
+   *Who has access* **Anyone** (not "Anyone within flexifunnels.com", which
+   makes the laptop sign in and fail with HTTP 401). Authorise it, then copy
+   the web app URL. It should look like
+   `https://script.google.com/macros/s/…/exec`; a URL with
+   `/a/macros/flexifunnels.com/` in it is the company-only kind.
 3. On your laptop, in this folder:
    ```bash
    python sheet_sync.py setup "PASTE_THE_WEB_APP_URL"
