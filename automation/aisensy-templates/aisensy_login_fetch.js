@@ -270,6 +270,23 @@ function describe(node, path = '$', out = [], depth = 0) {
     }
   }
 
+  // The page opens on AiSensy's own catalogue; the account's templates sit
+  // behind a tab. Click each tab once and let its data load.
+  const tabs = page.locator('[role="tab"], .MuiTab-root');
+  const tabCount = Math.min(await tabs.count().catch(() => 0), 10);
+  if (tabCount) {
+    console.log(`\n${tabCount} tabs on this page, clicking each:`);
+    for (let i = 0; i < tabCount; i += 1) {
+      const tab = tabs.nth(i);
+      const label = (await tab.innerText().catch(() => '')).trim().replace(/\s+/g, ' ') || `tab ${i + 1}`;
+      const before = collected.length;
+      await tab.click({ timeout: 10000 }).catch(() => {});
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(6000);
+      console.log(`  "${label}"  +${collected.length - before}`);
+    }
+  }
+
   // Page through the list if the dashboard paginates. Stop when nothing new
   // arrives or the next control disappears.
   for (let i = 0; i < 40; i += 1) {
