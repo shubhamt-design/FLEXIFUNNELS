@@ -1,0 +1,5 @@
+# Working files from a real run. May contain account data or credentials.
+templates_raw.json
+out/
+*.png
+__pycache__/

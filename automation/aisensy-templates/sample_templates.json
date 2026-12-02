@@ -1,0 +1,42 @@
+{"data":[
+ {"name":"workshop_reg_confirm_v3","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"Hi {{1}}, your registration is confirmed for the Flexi Genie workshop on {{2}} at 7 PM IST. Save this message, we will send the joining link here."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Add to Calendar","url":"https://calendar.google.com/x"}]}]},
+ {"name":"workshop_reminder_1hr","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"Gentle reminder {{1}} - the workshop starts in 1 hour. Please be on time, we begin sharp at 7 PM."}]},
+ {"name":"workshop_reminder_tomorrow","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"{{1}}, your workshop starts tomorrow at 7 PM IST. Don't forget to keep a notebook ready."}]},
+ {"name":"we_are_live_join_now","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"{{1}}, we are live now! Click to join the session before the entry closing in 10 minutes."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Join Now","url":"https://flexifunnels.com/zoom-join"}]}]},
+ {"name":"offer_closing_midnight","language":"en","category":"MARKETING","status":"APPROVED","components":[
+   {"type":"BODY","text":"Last chance {{1}} - the offer closes tonight at midnight and the price goes up tomorrow."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Enrol Now","url":"https://flexifunnels.com/checkout"}]}]},
+ {"name":"connect_mentor_call","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"Hi {{1}}, our mentor can help you pick the right plan. Book a call at a time that suits you and clear your doubts."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Book a Call","url":"https://calendly.com/flexifunnels/mentor"},{"type":"PHONE_NUMBER","text":"Talk to Expert","phone_number":"+919999999999"}]}]},
+ {"name":"replay_24hr","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"{{1}}, you missed the session. Here is the recording, available for 24 hours only."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Watch Recording","url":"https://flexifunnels.com/replay"}]}]},
+ {"name":"payment_pending_retry","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"{{1}}, your payment is pending. Complete your payment to confirm your seat."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Pay Now","url":"https://flexifunnels.com/checkout/resume"}]}]},
+ {"name":"course_access_login","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"Thank you for your purchase {{1}}. Here is your access - login credentials are below."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Login Now","url":"https://app.flexifunnels.com/login"}]}]},
+ {"name":"feedback_nps","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"{{1}}, how was your experience? Share your feedback in 2 minutes."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Give Feedback","url":"https://forms.gle/x"}]}]},
+ {"name":"plan_expiry_7day","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"{{1}}, your plan expires in 7 days. Renew your plan to keep your funnels live."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"Renew Now","url":"https://app.flexifunnels.com/billing"}]}]},
+ {"name":"invoice_delivery","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"Hi {{1}}, your invoice for order {{2}} is ready. Download your receipt below."},
+   {"type":"BUTTONS","buttons":[{"type":"URL","text":"View Invoice","url":"https://app.flexifunnels.com/invoice/{{1}}"}]}]},
+ {"name":"session_rescheduled","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"{{1}}, the session has been rescheduled. The new date and time is {{2}}. We are sorry for the inconvenience."}]},
+ {"name":"random_ping","language":"en","category":"UTILITY","status":"APPROVED","components":[
+   {"type":"BODY","text":"Hello {{1}}, hope you are doing well."}]},
+ {"name":"old_rejected_one","language":"en","category":"UTILITY","status":"REJECTED","components":[
+   {"type":"BODY","text":"Buy now cheap offer click here"}]}
+]}

@@ -1,0 +1,128 @@
+# AiSensy template librarian
+
+Collects the **approved** WhatsApp templates from AiSensy and files each one
+into a funnel stage — registration, reminder, live joining, closing, connect
+with mentor, and so on — judged from the body copy **and** the CTA button.
+
+Output, in `out/`:
+
+| File | What it is |
+|---|---|
+| `library.md` | The library, grouped by category, with each template's CTA, body and the phrases that decided it |
+| `templates.csv` | One row per template, for a spreadsheet |
+| `templates.json` | The same with full scores and evidence, for anything downstream |
+
+## Categories
+
+Defined in [`taxonomy.json`](taxonomy.json) — twelve buckets, editable without
+touching code:
+
+`registration` · `reminder` · `live_joining` · `closing` ·
+`connect_with_mentor` · `replay` · `payment_followup` · `onboarding_access` ·
+`feedback` · `renewal_expiry` · `document_delivery` · `support_service`
+
+Anything that matches nothing lands in `uncategorized`, and anything where two
+buckets came within a hair of each other is flagged `needs_review`. The
+classifier never guesses silently.
+
+## How a template gets its category
+
+Each category carries weighted phrases for four fields. A hit scores
+`phrase weight × field weight`, and the highest total wins:
+
+| Field | Weight | Why |
+|---|---|---|
+| Button text (CTA) | ×2.0 | "Join Now" vs "Book a Call" is the clearest signal of intent |
+| Template name | ×1.6 | Your naming already encodes the stage (`workshop_reminder_1hr`) |
+| Button URL | ×1.4 | `zoom.us` means live, `calendly.com` means mentor call, `/checkout` means closing |
+| Header | ×1.3 | |
+| Body | ×1.0 | |
+| Footer | ×0.6 | |
+
+Phrases cover English and the Hinglish that shows up in Indian webinar funnels
+("aaj raat", "band ho jayega", "shuru ho gaya"). To tune a bucket, add a phrase
+to `taxonomy.json` and rerun — no code change, and the same input always gives
+the same output, so a disagreement is a conversation about a phrase list.
+
+## Getting the templates out of AiSensy
+
+Three routes. Use whichever you have credentials for.
+
+### 1. Browser login (what AiSensy gives every account)
+
+```bash
+cd automation/aisensy-templates
+AISENSY_EMAIL='you@flexifunnels.com' AISENSY_PASSWORD='…' node aisensy_login_fetch.js
+python3 run.py --source file --path templates_raw.json
+```
+
+It signs in at `app.aisensy.com`, opens the templates page, and keeps the JSON
+the dashboard itself loads — it does not scrape the rendered table, so a
+redesign of the page doesn't break it. Add `--headed` to watch it, which you
+need if the login asks for an OTP.
+
+**The first run needs a human.** Nobody has run this against a live AiSensy
+account yet: the login form (`input[name=email]`, `input[name=password]`,
+a "Continue" button) is confirmed, the templates page URL and its JSON shape
+are not. If it captures nothing it writes `no-templates.png` — check the page
+URL and pass the right one with `--url`.
+
+### 2. Meta Cloud API (the system of record, if you have the token)
+
+```bash
+WABA_ID=… META_ACCESS_TOKEN=… python3 run.py --source meta
+```
+
+The most reliable route: `category` (UTILITY / MARKETING / AUTHENTICATION) and
+`status` come from WhatsApp itself rather than from a dashboard rendering.
+Needs a WhatsApp Business Account ID and a token with
+`whatsapp_business_management`.
+
+### 3. AiSensy API
+
+```bash
+AISENSY_TEMPLATES_URL='https://…' python3 run.py --source aisensy
+```
+
+AiSensy publishes no template-listing endpoint — its
+[API reference](https://wiki.aisensy.com/en/articles/11501889-api-reference-docs)
+documents only campaign sending. Every `backend.aisensy.com/direct-apis/t1/*`
+path answers `Invalid Token!` with the credential this workspace holds, so this
+route is wired up but unproven. If AiSensy support gives you the path, set
+`AISENSY_TEMPLATES_URL` and it works with no other change.
+
+## Try it without any credentials
+
+```bash
+python3 run.py --source file --path sample_templates.json --category ALL
+```
+
+Fifteen realistic templates covering every bucket. Useful for checking a
+taxonomy edit before you run against the real account.
+
+## Options
+
+```
+--source   meta | aisensy | file
+--path     JSON file, with --source file
+--category UTILITY (default) | MARKETING | AUTHENTICATION | ALL
+--status   APPROVED (default) | ALL
+--out      output directory (default out/)
+```
+
+## Files
+
+| File | Role |
+|---|---|
+| `run.py` | CLI: fetch → filter → classify → write the three outputs |
+| `fetch_templates.py` | The three sources, and normalising Meta/AiSensy shapes into one record |
+| `classify.py` | Scoring and the review flags |
+| `taxonomy.json` | The categories and their phrases — **edit this one** |
+| `aisensy_login_fetch.js` | Browser login + network capture |
+| `sample_templates.json` | Fixture for testing |
+| `example-output/` | What the three outputs look like, built from the fixture |
+| `PLAYBOOK.md` | Steps for running this as a scheduled Claude routine |
+
+`out/` is generated and git-ignored; don't hand-edit it. `example-output/`
+holds the same three files built from `sample_templates.json`, so you can see
+the shape before you run anything.
