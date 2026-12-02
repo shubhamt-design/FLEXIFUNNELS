@@ -70,8 +70,10 @@ redesign of the page doesn't break it.
   the next run, so an OTP is a once-per-expiry chore rather than every run.
   **That file is a credential** — it's git-ignored; keep it that way.
 - `--headed` shows the browser. Use it on the first run: if the login asks for
-  an OTP, the script waits two minutes for you to finish it by hand. Headless,
-  it fails fast and tells you to rerun headed.
+  an OTP, the script says so and waits five minutes for you to type the code
+  in that window, ticking every 30s so you know it's still alive. Give it
+  longer with `--otp-wait 600`. Headless, it fails fast and tells you to rerun
+  headed. The login field is labelled "Username / Email" — a username is fine.
 
 **The first run needs a human.** Nobody has run this against a live AiSensy
 account yet. Confirmed against the real page: the login form
@@ -132,6 +134,7 @@ taxonomy edit before you run against the real account.
 ```
 --headed       show the browser (needed if login asks for an OTP)
 --state <file> save and reuse the signed-in session
+--otp-wait <s> seconds to wait for a hand-typed OTP (default 300)
 --url <url>    skip discovery, use this templates page
 --out <file>   output path (default templates_raw.json)
 --wait <ms>    idle time per page, for lazy loading (default 8000)

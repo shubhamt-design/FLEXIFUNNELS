@@ -15,6 +15,8 @@
  *                     paths in turn and keeps whichever one yields templates.
  *   --state <file>    save/reuse the signed-in session, so an OTP is a
  *                     once-per-expiry chore instead of every run
+ *   --otp-wait <s>    seconds to wait for a hand-typed OTP in --headed mode
+ *                     (default 300)
  *   --wait <ms>       extra idle time to let lazy pages finish (default 8000)
  */
 
@@ -43,6 +45,7 @@ const CANDIDATE_PATHS = [
   '/dashboard/templates',
 ];
 const EXTRA_WAIT = parseInt(flag('wait', '8000'), 10);
+const OTP_WAIT = parseInt(flag('otp-wait', '300'), 10) * 1000;
 const EMAIL = process.env.AISENSY_EMAIL;
 const PASSWORD = process.env.AISENSY_PASSWORD;
 
@@ -137,15 +140,31 @@ function harvest(node, found, depth = 0) {
     submit.click(),
   ]);
 
-  // An OTP step needs a person. In --headed mode give them two minutes to
-  // finish it by hand; headless, fail fast and say why.
-  const deadline = Date.now() + (HEADED ? 120000 : 8000);
-  while (Date.now() < deadline && /login|signin|otp|verify/i.test(page.url())) {
+  // An OTP step needs a person. In --headed mode wait for them to finish it;
+  // headless, fail fast and say why.
+  await page.waitForTimeout(3000);
+  const stillOut = () => /login|signin|otp|verify/i.test(page.url());
+  if (stillOut() && HEADED) {
+    const mins = Math.round(OTP_WAIT / 60000);
+    console.log(`\n>>> Still on the login screen. If an OTP box is showing, type the code in the browser window now. Waiting up to ${mins} min...\n`);
+  }
+  const deadline = Date.now() + (HEADED ? OTP_WAIT : 8000);
+  let lastLog = 0;
+  while (Date.now() < deadline && stillOut()) {
     await page.waitForTimeout(2000);
+    const waited = Math.round((Date.now() - (deadline - (HEADED ? OTP_WAIT : 8000))) / 1000);
+    if (HEADED && waited - lastLog >= 30) {
+      lastLog = waited;
+      console.log(`    still waiting (${waited}s)...`);
+    }
   }
   if (/login|signin|otp|verify/i.test(page.url())) {
     await page.screenshot({ path: 'login-failed.png' }).catch(() => {});
-    console.error(`still on ${page.url()} after submitting. If an OTP or captcha is in the way, rerun with --headed and finish it by hand. Screenshot: login-failed.png`);
+    console.error(
+      HEADED
+        ? `still on ${page.url()} after ${Math.round(OTP_WAIT / 1000)}s. The OTP was not completed, or the login was rejected. Screenshot: login-failed.png. Rerun with --otp-wait 600 for longer.`
+        : `still on ${page.url()} after submitting. If an OTP or captcha is in the way, rerun with --headed and finish it by hand. Screenshot: login-failed.png`
+    );
     await browser.close();
     process.exit(1);
   }
