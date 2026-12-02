@@ -21,6 +21,9 @@
  *   --debug           dump every JSON response to debug-responses.json
  *   --page-size <n>   rows per request when paging the "All" list (default 100)
  *   --max-pages <n>   safety cap on requests (default 400)
+ *   --delay <ms>      pause between page requests (default 1500). AiSensy
+ *                     answers 429 if asked too fast; the script then waits and
+ *                     retries the same page, backing off each time.
  */
 
 const fs = require('fs');
@@ -56,6 +59,7 @@ const OTP_WAIT = parseInt(flag('otp-wait', '300'), 10) * 1000;
 const DEBUG = argv.includes('--debug');
 const MAX_PAGES = parseInt(flag('max-pages', '400'), 10);
 const PAGE_SIZE = parseInt(flag('page-size', '100'), 10);
+const DELAY = parseInt(flag('delay', '1500'), 10); // ms between page requests
 
 // Templates come from .../api/get-templates-by-status. Only harvest from
 // endpoints that are about templates: a user record also has a name and a
@@ -331,7 +335,7 @@ function describe(node, path = '$', out = [], depth = 0) {
   if (listCall) {
     const PAGE_KEYS = ['page', 'pageNo', 'pageNumber', 'page_no', 'currentPage', 'pageIndex'];
     const SKIP_KEYS = ['skip', 'offset', 'start', 'from'];
-    const LIMIT_KEYS = ['limit', 'pageSize', 'perPage', 'size', 'per_page', 'page_size'];
+    const LIMIT_KEYS = ['rowsPerPage', 'limit', 'pageSize', 'perPage', 'size', 'per_page', 'page_size'];
 
     const u = new URL(listCall.url);
     let body = null;
@@ -376,7 +380,10 @@ function describe(node, path = '$', out = [], depth = 0) {
         if (limitKey) setParam(limitKey, PAGE_SIZE);
         if (pageKey) setParam(pageKey, firstPage + i);
         if (skipKey) setParam(skipKey, skip);
-        const res = await page.evaluate(async ({ method, url, data, hdrs }) => {
+        if (i > 0) await page.waitForTimeout(DELAY);
+        let res;
+        for (let attempt = 0; attempt < 6; attempt += 1) {
+          res = await page.evaluate(async ({ method, url, data, hdrs }) => {
           try {
             const r = await fetch(url, {
               method,
@@ -385,11 +392,18 @@ function describe(node, path = '$', out = [], depth = 0) {
               credentials: 'include',
             });
             const text = await r.text();
-            try { return { status: r.status, json: JSON.parse(text) }; } catch { return { status: r.status, json: null }; }
+            const retryAfter = Number(r.headers.get('retry-after')) || 0;
+            try { return { status: r.status, retryAfter, json: JSON.parse(text) }; } catch { return { status: r.status, retryAfter, json: null }; }
           } catch (e) {
             return { status: 0, json: null, error: String(e) };
           }
-        }, { method: listCall.method, url: u.toString(), data: body ? JSON.stringify(body) : null, hdrs: headers });
+          }, { method: listCall.method, url: u.toString(), data: body ? JSON.stringify(body) : null, hdrs: headers });
+          if (res.status !== 429) break;
+          // Rate limited: wait (Retry-After if given, else 15s, 30s, 60s...) and retry this page.
+          const wait = res.retryAfter ? res.retryAfter * 1000 : 15000 * 2 ** attempt;
+          console.log(`  page ${i + 1}: rate limited, waiting ${Math.round(wait / 1000)}s then retrying`);
+          await page.waitForTimeout(wait);
+        }
 
         if (res.status !== 200 || !res.json) {
           console.log(`  page ${i + 1}: HTTP ${res.status}${res.error ? ` ${res.error}` : ''}, stopping`);
@@ -413,7 +427,7 @@ function describe(node, path = '$', out = [], depth = 0) {
   // Nothing matched the strict shape: try the loose one, first over the
   // template endpoints only, and only then over everything that is plainly
   // not a template endpoint.
-  if (!collected.length) {
+  if (!collected.length && !listRecords.length) {
     console.log('\nno exact matches; retrying with a looser shape');
     for (const pass of [
       { label: 'template endpoints', keep: (u) => TEMPLATE_URL.test(u) },
@@ -432,7 +446,7 @@ function describe(node, path = '$', out = [], depth = 0) {
   }
 
   // Still nothing: show what the page did load, so the shape can be read off.
-  if (!collected.length) {
+  if (!collected.length && !listRecords.length) {
     console.log(`\n--- ${payloads.length} JSON responses seen; here is what they held ---`);
     for (const { url, payload } of payloads) {
       const lines = describe(payload);
@@ -450,9 +464,7 @@ function describe(node, path = '$', out = [], depth = 0) {
 
   // The account's own list, when found, replaces the Explore catalogue.
   const source = listRecords.length ? listRecords : collected;
-  if (listRecords.length && collected.length) {
-    console.log(`(ignoring ${collected.length} records from the Explore catalogue)`);
-  }
+
 
   // De-duplicate on id, else name + language.
   const unique = [];
@@ -468,7 +480,8 @@ function describe(node, path = '$', out = [], depth = 0) {
   // Inventory of everything the page loaded. The account's own templates do
   // not always come from a URL with "template" in it, so list the lot: path,
   // how big its arrays are, and what the first item's fields are called.
-  console.log(`\nall ${payloads.length} JSON responses seen:`);
+  const showInventory = DEBUG || !source.length;
+  if (showInventory) console.log(`\nall ${payloads.length} JSON responses seen:`);
   const inventory = new Map();
   for (const { url, payload } of payloads) {
     const path = url.replace(/\?.*$/, '');
@@ -477,15 +490,17 @@ function describe(node, path = '$', out = [], depth = 0) {
     const prev = inventory.get(path);
     if (!prev || lines[0].length > prev.length) inventory.set(path, lines[0]);
   }
-  for (const [path, line] of inventory) {
-    console.log(`  ${path}`);
-    console.log(`      ${line}`);
+  if (showInventory) {
+    for (const [path, line] of inventory) {
+      console.log(`  ${path}`);
+      console.log(`      ${line}`);
+    }
   }
 
   // Always show which template endpoints answered, query string included:
   // that is how we tell the account's own templates from AiSensy's catalogue.
   const tplCalls = payloads.filter(({ url }) => TEMPLATE_URL.test(url));
-  if (tplCalls.length) {
+  if (tplCalls.length && showInventory) {
     console.log('\ntemplate endpoints called:');
     const counts = new Map();
     for (const { url, payload } of tplCalls) {

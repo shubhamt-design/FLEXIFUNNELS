@@ -8,109 +8,1716 @@
       "id": "registration",
       "label": "Registration / Confirmation",
       "description": "Confirms a seat after signup. Sent immediately on registration.",
-      "name": [["regist", 3], ["confirm", 2], ["signup", 2], ["sign_up", 2], ["welcome_reg", 3], ["thank_you_reg", 3]],
-      "body": [["you are registered", 5], ["you're registered", 5], ["successfully registered", 5], ["registration is confirmed", 5], ["registration confirmed", 5], ["your seat is booked", 5], ["seat is confirmed", 4], ["seat has been reserved", 4], ["booking is confirmed", 4], ["thanks for registering", 4], ["thank you for registering", 4], ["welcome aboard", 2], ["aapka registration", 4], ["registration ho gaya", 4], ["aapki seat", 3], ["save this message", 2]],
-      "cta": [["add to calendar", 3], ["save the date", 3], ["confirm", 2], ["join whatsapp group", 2], ["join community", 2]],
-      "url": [["calendar.google", 3], ["chat.whatsapp.com", 2], ["/ty", 1], ["/thank", 1]]
+      "name": [
+        [
+          "regist",
+          3
+        ],
+        [
+          "confirm",
+          2
+        ],
+        [
+          "signup",
+          2
+        ],
+        [
+          "sign_up",
+          2
+        ],
+        [
+          "welcome_reg",
+          3
+        ],
+        [
+          "thank_you_reg",
+          3
+        ],
+        [
+          "egistr",
+          3
+        ]
+      ],
+      "body": [
+        [
+          "you are registered",
+          5
+        ],
+        [
+          "you're registered",
+          5
+        ],
+        [
+          "successfully registered",
+          5
+        ],
+        [
+          "registration is confirmed",
+          5
+        ],
+        [
+          "registration confirmed",
+          5
+        ],
+        [
+          "your seat is booked",
+          5
+        ],
+        [
+          "seat is confirmed",
+          4
+        ],
+        [
+          "seat has been reserved",
+          4
+        ],
+        [
+          "booking is confirmed",
+          4
+        ],
+        [
+          "thanks for registering",
+          4
+        ],
+        [
+          "thank you for registering",
+          4
+        ],
+        [
+          "welcome aboard",
+          2
+        ],
+        [
+          "aapka registration",
+          4
+        ],
+        [
+          "registration ho gaya",
+          4
+        ],
+        [
+          "aapki seat",
+          3
+        ],
+        [
+          "save this message",
+          2
+        ]
+      ],
+      "cta": [
+        [
+          "add to calendar",
+          3
+        ],
+        [
+          "save the date",
+          3
+        ],
+        [
+          "confirm",
+          2
+        ],
+        [
+          "join whatsapp group",
+          2
+        ],
+        [
+          "join community",
+          2
+        ]
+      ],
+      "url": [
+        [
+          "calendar.google",
+          3
+        ],
+        [
+          "chat.whatsapp.com",
+          2
+        ],
+        [
+          "/ty",
+          1
+        ],
+        [
+          "/thank",
+          1
+        ]
+      ]
     },
     {
       "id": "reminder",
       "label": "Reminder (before the session)",
       "description": "Nudges a registrant ahead of a session that has not started yet. Day-before, same-day, T-minus-hours.",
-      "name": [["remind", 3], ["rmndr", 3], ["24hr", 3], ["24_hr", 3], ["1hr", 3], ["1_hr", 3], ["30min", 3], ["10min", 3], ["tomorrow", 3], ["today", 2], ["t_minus", 3], ["pre_session", 2], ["pre_webinar", 2]],
-      "body": [["starts tomorrow", 5], ["is tomorrow", 4], ["starting in", 5], ["begins in", 4], ["starts in just", 5], ["only a few hours", 4], ["few hours left", 4], ["in 1 hour", 5], ["in 30 minutes", 5], ["in 10 minutes", 5], ["today at", 4], ["don't forget", 4], ["dont forget", 4], ["gentle reminder", 5], ["quick reminder", 5], ["reminder", 3], ["see you at", 3], ["mark your calendar", 3], ["kal hai", 4], ["aaj hai", 4], ["shuru hone", 4], ["bhool", 3], ["set an alarm", 4], ["be on time", 3]],
-      "cta": [["add to calendar", 2], ["set reminder", 3], ["view details", 1]],
+      "name": [
+        [
+          "remind",
+          3
+        ],
+        [
+          "rmndr",
+          3
+        ],
+        [
+          "24hr",
+          3
+        ],
+        [
+          "24_hr",
+          3
+        ],
+        [
+          "1hr",
+          3
+        ],
+        [
+          "1_hr",
+          3
+        ],
+        [
+          "30min",
+          3
+        ],
+        [
+          "10min",
+          3
+        ],
+        [
+          "tomorrow",
+          3
+        ],
+        [
+          "today",
+          2
+        ],
+        [
+          "t_minus",
+          3
+        ],
+        [
+          "pre_session",
+          2
+        ],
+        [
+          "pre_webinar",
+          2
+        ]
+      ],
+      "body": [
+        [
+          "starts tomorrow",
+          5
+        ],
+        [
+          "is tomorrow",
+          4
+        ],
+        [
+          "starting in",
+          5
+        ],
+        [
+          "begins in",
+          4
+        ],
+        [
+          "starts in just",
+          5
+        ],
+        [
+          "only a few hours",
+          4
+        ],
+        [
+          "few hours left",
+          4
+        ],
+        [
+          "in 1 hour",
+          5
+        ],
+        [
+          "in 30 minutes",
+          5
+        ],
+        [
+          "in 10 minutes",
+          5
+        ],
+        [
+          "today at",
+          4
+        ],
+        [
+          "don't forget",
+          4
+        ],
+        [
+          "dont forget",
+          4
+        ],
+        [
+          "gentle reminder",
+          5
+        ],
+        [
+          "quick reminder",
+          5
+        ],
+        [
+          "reminder",
+          3
+        ],
+        [
+          "see you at",
+          3
+        ],
+        [
+          "mark your calendar",
+          3
+        ],
+        [
+          "kal hai",
+          4
+        ],
+        [
+          "aaj hai",
+          4
+        ],
+        [
+          "shuru hone",
+          4
+        ],
+        [
+          "bhool",
+          3
+        ],
+        [
+          "set an alarm",
+          4
+        ],
+        [
+          "be on time",
+          3
+        ]
+      ],
+      "cta": [
+        [
+          "add to calendar",
+          2
+        ],
+        [
+          "set reminder",
+          3
+        ],
+        [
+          "view details",
+          1
+        ]
+      ],
       "url": []
     },
     {
       "id": "live_joining",
       "label": "Live now / Joining link",
       "description": "The session has started or is about to. Carries the actual join link.",
-      "name": [["live", 3], ["join", 3], ["joining", 3], ["zoom", 2], ["session_link", 3], ["start", 2], ["we_are_live", 4]],
-      "body": [["we are live", 6], ["we're live", 6], ["is live now", 6], ["has started", 5], ["session has begun", 5], ["click to join", 5], ["join now", 5], ["join the session", 5], ["join the workshop", 5], ["entry closing", 4], ["gate closing", 4], ["last few seats in the room", 3], ["live aa gaye", 5], ["shuru ho gaya", 5], ["abhi join", 5]],
-      "cta": [["join now", 5], ["join session", 5], ["join workshop", 5], ["join live", 5], ["enter now", 4], ["click here to join", 5], ["watch live", 4]],
-      "url": [["zoom.us", 4], ["/zoom", 4], ["/join", 3], ["meet.google", 3], ["youtube.com/live", 3]]
+      "name": [
+        [
+          "live",
+          3
+        ],
+        [
+          "join",
+          3
+        ],
+        [
+          "joining",
+          3
+        ],
+        [
+          "zoom",
+          2
+        ],
+        [
+          "session_link",
+          3
+        ],
+        [
+          "start",
+          2
+        ],
+        [
+          "we_are_live",
+          4
+        ]
+      ],
+      "body": [
+        [
+          "we are live",
+          6
+        ],
+        [
+          "we're live",
+          6
+        ],
+        [
+          "is live now",
+          6
+        ],
+        [
+          "has started",
+          5
+        ],
+        [
+          "session has begun",
+          5
+        ],
+        [
+          "click to join",
+          5
+        ],
+        [
+          "join now",
+          5
+        ],
+        [
+          "join the session",
+          5
+        ],
+        [
+          "join the workshop",
+          5
+        ],
+        [
+          "entry closing",
+          4
+        ],
+        [
+          "gate closing",
+          4
+        ],
+        [
+          "last few seats in the room",
+          3
+        ],
+        [
+          "live aa gaye",
+          5
+        ],
+        [
+          "shuru ho gaya",
+          5
+        ],
+        [
+          "abhi join",
+          5
+        ]
+      ],
+      "cta": [
+        [
+          "join now",
+          5
+        ],
+        [
+          "join session",
+          5
+        ],
+        [
+          "join workshop",
+          5
+        ],
+        [
+          "join live",
+          5
+        ],
+        [
+          "enter now",
+          4
+        ],
+        [
+          "click here to join",
+          5
+        ],
+        [
+          "watch live",
+          4
+        ]
+      ],
+      "url": [
+        [
+          "zoom.us",
+          4
+        ],
+        [
+          "/zoom",
+          4
+        ],
+        [
+          "/join",
+          3
+        ],
+        [
+          "meet.google",
+          3
+        ],
+        [
+          "youtube.com/live",
+          3
+        ]
+      ]
     },
     {
       "id": "closing",
       "label": "Closing / Offer deadline",
       "description": "Scarcity and deadline pressure on an offer: price rising, bonus expiring, last chance to enrol.",
-      "name": [["clos", 3], ["last_chance", 4], ["lastchance", 4], ["deadline", 4], ["expir", 3], ["final", 3], ["fomo", 3], ["price", 2], ["offer", 2], ["cart", 3], ["midnight", 3]],
-      "body": [["offer closes", 6], ["offer closing", 6], ["closing tonight", 6], ["closes tonight", 6], ["closes at midnight", 6], ["last chance", 5], ["final call", 5], ["final reminder to enrol", 5], ["final hours", 5], ["last few hours", 5], ["ends today", 5], ["ends tonight", 5], ["expires today", 5], ["price goes up", 6], ["price will increase", 6], ["discount ends", 5], ["bonus expires", 5], ["only a few seats left", 4], ["seats are almost full", 4], ["doors close", 5], ["don't miss out", 3], ["aaj raat", 4], ["band ho jayega", 5], ["aakhri mauka", 5], ["badhne wali hai", 5]],
-      "cta": [["enrol now", 5], ["enroll now", 5], ["buy now", 5], ["claim offer", 5], ["grab the offer", 5], ["get access now", 4], ["upgrade now", 4], ["book my seat", 4], ["pay now", 4]],
-      "url": [["/checkout", 4], ["/order", 3], ["/offer", 3], ["/pricing", 3], ["/enrol", 3], ["/enroll", 3], ["/buy", 3]]
+      "name": [
+        [
+          "clos",
+          3
+        ],
+        [
+          "last_chance",
+          4
+        ],
+        [
+          "lastchance",
+          4
+        ],
+        [
+          "deadline",
+          4
+        ],
+        [
+          "expir",
+          3
+        ],
+        [
+          "final",
+          3
+        ],
+        [
+          "fomo",
+          3
+        ],
+        [
+          "price",
+          2
+        ],
+        [
+          "offer",
+          2
+        ],
+        [
+          "cart",
+          3
+        ],
+        [
+          "midnight",
+          3
+        ],
+        [
+          "cloin",
+          3
+        ]
+      ],
+      "body": [
+        [
+          "offer closes",
+          6
+        ],
+        [
+          "offer closing",
+          6
+        ],
+        [
+          "closing tonight",
+          6
+        ],
+        [
+          "closes tonight",
+          6
+        ],
+        [
+          "closes at midnight",
+          6
+        ],
+        [
+          "last chance",
+          5
+        ],
+        [
+          "final call",
+          5
+        ],
+        [
+          "final reminder to enrol",
+          5
+        ],
+        [
+          "final hours",
+          5
+        ],
+        [
+          "last few hours",
+          5
+        ],
+        [
+          "ends today",
+          5
+        ],
+        [
+          "ends tonight",
+          5
+        ],
+        [
+          "expires today",
+          5
+        ],
+        [
+          "price goes up",
+          6
+        ],
+        [
+          "price will increase",
+          6
+        ],
+        [
+          "discount ends",
+          5
+        ],
+        [
+          "bonus expires",
+          5
+        ],
+        [
+          "only a few seats left",
+          4
+        ],
+        [
+          "seats are almost full",
+          4
+        ],
+        [
+          "doors close",
+          5
+        ],
+        [
+          "don't miss out",
+          3
+        ],
+        [
+          "aaj raat",
+          4
+        ],
+        [
+          "band ho jayega",
+          5
+        ],
+        [
+          "aakhri mauka",
+          5
+        ],
+        [
+          "badhne wali hai",
+          5
+        ]
+      ],
+      "cta": [
+        [
+          "enrol now",
+          5
+        ],
+        [
+          "enroll now",
+          5
+        ],
+        [
+          "buy now",
+          5
+        ],
+        [
+          "claim offer",
+          5
+        ],
+        [
+          "grab the offer",
+          5
+        ],
+        [
+          "get access now",
+          4
+        ],
+        [
+          "upgrade now",
+          4
+        ],
+        [
+          "book my seat",
+          4
+        ],
+        [
+          "pay now",
+          4
+        ]
+      ],
+      "url": [
+        [
+          "/checkout",
+          4
+        ],
+        [
+          "/order",
+          3
+        ],
+        [
+          "/offer",
+          3
+        ],
+        [
+          "/pricing",
+          3
+        ],
+        [
+          "/enrol",
+          3
+        ],
+        [
+          "/enroll",
+          3
+        ],
+        [
+          "/buy",
+          3
+        ]
+      ]
     },
     {
       "id": "connect_with_mentor",
       "label": "Connect with mentor / expert call",
       "description": "Invites a 1:1 conversation with a human: mentor, coach, expert, counsellor, sales or support call.",
-      "name": [["mentor", 4], ["expert", 4], ["call", 3], ["consult", 4], ["counsel", 4], ["coach", 3], ["1_1", 4], ["one_on_one", 4], ["book_call", 4], ["demo", 3], ["support", 2]],
-      "body": [["talk to our expert", 6], ["talk to an expert", 6], ["speak to our team", 5], ["speak with a mentor", 6], ["connect with your mentor", 6], ["connect with our mentor", 6], ["connect with a mentor", 6], ["book a call", 6], ["book a free call", 6], ["schedule a call", 6], ["one-on-one", 5], ["1:1 call", 5], ["free consultation", 6], ["our counsellor", 5], ["personal guidance", 4], ["clear your doubts", 4], ["have questions", 3], ["our team will call you", 5], ["baat kariye", 5], ["call book", 4]],
-      "cta": [["talk to expert", 6], ["talk to us", 5], ["book a call", 6], ["book call", 6], ["schedule call", 6], ["call now", 5], ["chat with us", 4], ["whatsapp us", 4], ["yes, call me", 6], ["request callback", 6]],
-      "url": [["calendly.com", 5], ["wa.me", 3], ["/book-a-call", 5], ["/call", 3], ["tel:", 4], ["cal.com", 5]]
+      "name": [
+        [
+          "mentor",
+          4
+        ],
+        [
+          "expert",
+          4
+        ],
+        [
+          "call",
+          3
+        ],
+        [
+          "consult",
+          4
+        ],
+        [
+          "counsel",
+          4
+        ],
+        [
+          "coach",
+          3
+        ],
+        [
+          "1_1",
+          4
+        ],
+        [
+          "one_on_one",
+          4
+        ],
+        [
+          "book_call",
+          4
+        ],
+        [
+          "demo",
+          3
+        ],
+        [
+          "support",
+          2
+        ]
+      ],
+      "body": [
+        [
+          "talk to our expert",
+          6
+        ],
+        [
+          "talk to an expert",
+          6
+        ],
+        [
+          "speak to our team",
+          5
+        ],
+        [
+          "speak with a mentor",
+          6
+        ],
+        [
+          "connect with your mentor",
+          6
+        ],
+        [
+          "connect with our mentor",
+          6
+        ],
+        [
+          "connect with a mentor",
+          6
+        ],
+        [
+          "book a call",
+          6
+        ],
+        [
+          "book a free call",
+          6
+        ],
+        [
+          "schedule a call",
+          6
+        ],
+        [
+          "one-on-one",
+          5
+        ],
+        [
+          "1:1 call",
+          5
+        ],
+        [
+          "free consultation",
+          6
+        ],
+        [
+          "our counsellor",
+          5
+        ],
+        [
+          "personal guidance",
+          4
+        ],
+        [
+          "clear your doubts",
+          4
+        ],
+        [
+          "have questions",
+          3
+        ],
+        [
+          "our team will call you",
+          5
+        ],
+        [
+          "baat kariye",
+          5
+        ],
+        [
+          "call book",
+          4
+        ]
+      ],
+      "cta": [
+        [
+          "talk to expert",
+          6
+        ],
+        [
+          "talk to us",
+          5
+        ],
+        [
+          "book a call",
+          6
+        ],
+        [
+          "book call",
+          6
+        ],
+        [
+          "schedule call",
+          6
+        ],
+        [
+          "call now",
+          5
+        ],
+        [
+          "chat with us",
+          4
+        ],
+        [
+          "whatsapp us",
+          4
+        ],
+        [
+          "yes, call me",
+          6
+        ],
+        [
+          "request callback",
+          6
+        ]
+      ],
+      "url": [
+        [
+          "calendly.com",
+          5
+        ],
+        [
+          "wa.me",
+          3
+        ],
+        [
+          "/book-a-call",
+          5
+        ],
+        [
+          "/call",
+          3
+        ],
+        [
+          "tel:",
+          4
+        ],
+        [
+          "cal.com",
+          5
+        ]
+      ]
     },
     {
       "id": "replay",
       "label": "Replay / Recording",
       "description": "Shares a recording or replay after the session, usually with an expiry.",
-      "name": [["replay", 5], ["record", 4], ["recording", 5], ["missed", 3], ["rewatch", 4], ["vod", 3]],
-      "body": [["here is the recording", 6], ["the recording is", 5], ["replay is available", 6], ["watch the replay", 6], ["you missed", 4], ["couldn't attend", 5], ["could not attend", 5], ["watch it again", 5], ["available for 24 hours", 4], ["replay expires", 5], ["recording link", 5], ["dobara dekh", 4]],
-      "cta": [["watch recording", 6], ["watch replay", 6], ["watch now", 4], ["view recording", 6]],
-      "url": [["/replay", 5], ["/recording", 5], ["youtu", 2], ["vimeo", 2]]
+      "name": [
+        [
+          "replay",
+          5
+        ],
+        [
+          "record",
+          4
+        ],
+        [
+          "recording",
+          5
+        ],
+        [
+          "missed",
+          3
+        ],
+        [
+          "rewatch",
+          4
+        ],
+        [
+          "vod",
+          3
+        ]
+      ],
+      "body": [
+        [
+          "here is the recording",
+          6
+        ],
+        [
+          "the recording is",
+          5
+        ],
+        [
+          "replay is available",
+          6
+        ],
+        [
+          "watch the replay",
+          6
+        ],
+        [
+          "you missed",
+          4
+        ],
+        [
+          "couldn't attend",
+          5
+        ],
+        [
+          "could not attend",
+          5
+        ],
+        [
+          "watch it again",
+          5
+        ],
+        [
+          "available for 24 hours",
+          4
+        ],
+        [
+          "replay expires",
+          5
+        ],
+        [
+          "recording link",
+          5
+        ],
+        [
+          "dobara dekh",
+          4
+        ]
+      ],
+      "cta": [
+        [
+          "watch recording",
+          6
+        ],
+        [
+          "watch replay",
+          6
+        ],
+        [
+          "watch now",
+          4
+        ],
+        [
+          "view recording",
+          6
+        ]
+      ],
+      "url": [
+        [
+          "/replay",
+          5
+        ],
+        [
+          "/recording",
+          5
+        ],
+        [
+          "youtu",
+          2
+        ],
+        [
+          "vimeo",
+          2
+        ]
+      ]
     },
     {
       "id": "payment_followup",
       "label": "Payment / Checkout follow-up",
       "description": "Payment pending, failed, abandoned checkout, EMI or instalment chase.",
-      "name": [["payment", 4], ["pay", 3], ["abandon", 5], ["checkout", 4], ["cart", 3], ["failed", 4], ["pending", 4], ["emi", 4], ["installment", 4], ["instalment", 4], ["due", 3]],
-      "body": [["payment is pending", 6], ["payment failed", 6], ["payment could not", 6], ["transaction failed", 6], ["complete your payment", 6], ["complete your purchase", 6], ["left something in your cart", 6], ["your order is incomplete", 6], ["amount is due", 5], ["installment is due", 6], ["emi due", 5], ["retry the payment", 6], ["payment nahi hua", 5]],
-      "cta": [["complete payment", 6], ["pay now", 6], ["retry payment", 6], ["resume checkout", 6]],
-      "url": [["/checkout", 3], ["/pay", 4], ["razorpay", 4], ["/invoice", 2]]
+      "name": [
+        [
+          "payment",
+          4
+        ],
+        [
+          "pay",
+          3
+        ],
+        [
+          "abandon",
+          5
+        ],
+        [
+          "checkout",
+          4
+        ],
+        [
+          "cart",
+          3
+        ],
+        [
+          "failed",
+          4
+        ],
+        [
+          "pending",
+          4
+        ],
+        [
+          "emi",
+          4
+        ],
+        [
+          "installment",
+          4
+        ],
+        [
+          "instalment",
+          4
+        ],
+        [
+          "due",
+          3
+        ]
+      ],
+      "body": [
+        [
+          "payment is pending",
+          6
+        ],
+        [
+          "payment failed",
+          6
+        ],
+        [
+          "payment could not",
+          6
+        ],
+        [
+          "transaction failed",
+          6
+        ],
+        [
+          "complete your payment",
+          6
+        ],
+        [
+          "complete your purchase",
+          6
+        ],
+        [
+          "left something in your cart",
+          6
+        ],
+        [
+          "your order is incomplete",
+          6
+        ],
+        [
+          "amount is due",
+          5
+        ],
+        [
+          "installment is due",
+          6
+        ],
+        [
+          "emi due",
+          5
+        ],
+        [
+          "retry the payment",
+          6
+        ],
+        [
+          "payment nahi hua",
+          5
+        ]
+      ],
+      "cta": [
+        [
+          "complete payment",
+          6
+        ],
+        [
+          "pay now",
+          6
+        ],
+        [
+          "retry payment",
+          6
+        ],
+        [
+          "resume checkout",
+          6
+        ]
+      ],
+      "url": [
+        [
+          "/checkout",
+          3
+        ],
+        [
+          "/pay",
+          4
+        ],
+        [
+          "razorpay",
+          4
+        ],
+        [
+          "/invoice",
+          2
+        ]
+      ]
     },
     {
       "id": "onboarding_access",
       "label": "Onboarding / Access delivery",
       "description": "Post-purchase welcome: login details, dashboard access, course or community access.",
-      "name": [["onboard", 4], ["access", 4], ["login", 4], ["credential", 4], ["welcome", 3], ["purchase", 3], ["order_confirm", 4], ["kyc", 3]],
-      "body": [["your login details", 6], ["login credentials", 6], ["here is your access", 6], ["access is activated", 6], ["account is ready", 5], ["thank you for your purchase", 6], ["order is confirmed", 5], ["welcome to the", 3], ["your dashboard", 4], ["set your password", 5], ["get started", 2]],
-      "cta": [["login now", 6], ["access dashboard", 6], ["start learning", 5], ["get started", 3], ["view course", 5]],
-      "url": [["/login", 5], ["/dashboard", 5], ["/members", 4], ["app.", 2]]
+      "name": [
+        [
+          "onboard",
+          4
+        ],
+        [
+          "access",
+          4
+        ],
+        [
+          "login",
+          4
+        ],
+        [
+          "credential",
+          4
+        ],
+        [
+          "welcome",
+          3
+        ],
+        [
+          "purchase",
+          3
+        ],
+        [
+          "order_confirm",
+          4
+        ],
+        [
+          "kyc",
+          3
+        ]
+      ],
+      "body": [
+        [
+          "your login details",
+          6
+        ],
+        [
+          "login credentials",
+          6
+        ],
+        [
+          "here is your access",
+          6
+        ],
+        [
+          "access is activated",
+          6
+        ],
+        [
+          "account is ready",
+          5
+        ],
+        [
+          "thank you for your purchase",
+          6
+        ],
+        [
+          "order is confirmed",
+          5
+        ],
+        [
+          "welcome to the",
+          3
+        ],
+        [
+          "your dashboard",
+          4
+        ],
+        [
+          "set your password",
+          5
+        ],
+        [
+          "get started",
+          2
+        ]
+      ],
+      "cta": [
+        [
+          "login now",
+          6
+        ],
+        [
+          "access dashboard",
+          6
+        ],
+        [
+          "start learning",
+          5
+        ],
+        [
+          "get started",
+          3
+        ],
+        [
+          "view course",
+          5
+        ]
+      ],
+      "url": [
+        [
+          "/login",
+          5
+        ],
+        [
+          "/dashboard",
+          5
+        ],
+        [
+          "/members",
+          4
+        ],
+        [
+          "app.",
+          2
+        ]
+      ]
     },
     {
       "id": "feedback",
       "label": "Feedback / Survey",
       "description": "Asks for a rating, review, testimonial or survey response.",
-      "name": [["feedback", 5], ["survey", 5], ["review", 4], ["nps", 5], ["rating", 4], ["testimonial", 4]],
-      "body": [["share your feedback", 6], ["how was your experience", 6], ["rate your experience", 6], ["fill this survey", 6], ["leave a review", 6], ["two minutes to tell us", 5], ["your honest opinion", 5], ["feedback de", 4]],
-      "cta": [["give feedback", 6], ["share feedback", 6], ["rate us", 6], ["take survey", 6], ["submit review", 6]],
-      "url": [["/feedback", 5], ["/survey", 5], ["forms.gle", 4], ["typeform", 4]]
+      "name": [
+        [
+          "feedback",
+          5
+        ],
+        [
+          "survey",
+          5
+        ],
+        [
+          "review",
+          4
+        ],
+        [
+          "nps",
+          5
+        ],
+        [
+          "rating",
+          4
+        ],
+        [
+          "testimonial",
+          4
+        ]
+      ],
+      "body": [
+        [
+          "share your feedback",
+          6
+        ],
+        [
+          "how was your experience",
+          6
+        ],
+        [
+          "rate your experience",
+          6
+        ],
+        [
+          "fill this survey",
+          6
+        ],
+        [
+          "leave a review",
+          6
+        ],
+        [
+          "two minutes to tell us",
+          5
+        ],
+        [
+          "your honest opinion",
+          5
+        ],
+        [
+          "feedback de",
+          4
+        ]
+      ],
+      "cta": [
+        [
+          "give feedback",
+          6
+        ],
+        [
+          "share feedback",
+          6
+        ],
+        [
+          "rate us",
+          6
+        ],
+        [
+          "take survey",
+          6
+        ],
+        [
+          "submit review",
+          6
+        ]
+      ],
+      "url": [
+        [
+          "/feedback",
+          5
+        ],
+        [
+          "/survey",
+          5
+        ],
+        [
+          "forms.gle",
+          4
+        ],
+        [
+          "typeform",
+          4
+        ]
+      ]
     },
     {
       "id": "renewal_expiry",
       "label": "Renewal / Plan expiry",
       "description": "Subscription or plan is about to lapse, or has lapsed. Asks to renew.",
-      "name": [["renew", 5], ["expiry", 4], ["expiring", 4], ["subscription", 4], ["plan", 2], ["validity", 4], ["grace", 4]],
-      "body": [["your plan expires", 6], ["plan is expiring", 6], ["subscription expires", 6], ["subscription is ending", 6], ["validity ends", 6], ["renew your plan", 6], ["renew now to keep", 6], ["account will be paused", 5], ["lose access on", 5], ["plan khatam", 5]],
-      "cta": [["renew now", 6], ["renew plan", 6], ["extend plan", 5]],
-      "url": [["/renew", 5], ["/billing", 4], ["/subscription", 4]]
+      "name": [
+        [
+          "renew",
+          5
+        ],
+        [
+          "expiry",
+          4
+        ],
+        [
+          "expiring",
+          4
+        ],
+        [
+          "subscription",
+          4
+        ],
+        [
+          "plan",
+          2
+        ],
+        [
+          "validity",
+          4
+        ],
+        [
+          "grace",
+          4
+        ]
+      ],
+      "body": [
+        [
+          "your plan expires",
+          6
+        ],
+        [
+          "plan is expiring",
+          6
+        ],
+        [
+          "subscription expires",
+          6
+        ],
+        [
+          "subscription is ending",
+          6
+        ],
+        [
+          "validity ends",
+          6
+        ],
+        [
+          "renew your plan",
+          6
+        ],
+        [
+          "renew now to keep",
+          6
+        ],
+        [
+          "account will be paused",
+          5
+        ],
+        [
+          "lose access on",
+          5
+        ],
+        [
+          "plan khatam",
+          5
+        ]
+      ],
+      "cta": [
+        [
+          "renew now",
+          6
+        ],
+        [
+          "renew plan",
+          6
+        ],
+        [
+          "extend plan",
+          5
+        ]
+      ],
+      "url": [
+        [
+          "/renew",
+          5
+        ],
+        [
+          "/billing",
+          4
+        ],
+        [
+          "/subscription",
+          4
+        ]
+      ]
     },
     {
       "id": "document_delivery",
       "label": "Document / Resource delivery",
       "description": "Delivers a file or asset: invoice, receipt, certificate, PDF, ebook, slides, bonus resource.",
-      "name": [["invoice", 5], ["receipt", 5], ["certificate", 5], ["pdf", 4], ["ebook", 4], ["guide", 3], ["slides", 4], ["resource", 3], ["bonus", 3], ["download", 4]],
-      "body": [["your invoice", 6], ["payment receipt", 6], ["here is your certificate", 6], ["attached is your", 5], ["download your", 5], ["your copy of", 5], ["the slides are", 5], ["your bonus is ready", 5], ["as promised, here", 5]],
-      "cta": [["download", 5], ["download now", 6], ["view invoice", 6], ["get certificate", 6], ["download pdf", 6]],
-      "url": [["/invoice", 5], ["/certificate", 5], [".pdf", 5], ["drive.google", 3]]
+      "name": [
+        [
+          "invoice",
+          5
+        ],
+        [
+          "receipt",
+          5
+        ],
+        [
+          "certificate",
+          5
+        ],
+        [
+          "pdf",
+          4
+        ],
+        [
+          "ebook",
+          4
+        ],
+        [
+          "guide",
+          3
+        ],
+        [
+          "slides",
+          4
+        ],
+        [
+          "resource",
+          3
+        ],
+        [
+          "bonus",
+          3
+        ],
+        [
+          "download",
+          4
+        ]
+      ],
+      "body": [
+        [
+          "your invoice",
+          6
+        ],
+        [
+          "payment receipt",
+          6
+        ],
+        [
+          "here is your certificate",
+          6
+        ],
+        [
+          "attached is your",
+          5
+        ],
+        [
+          "download your",
+          5
+        ],
+        [
+          "your copy of",
+          5
+        ],
+        [
+          "the slides are",
+          5
+        ],
+        [
+          "your bonus is ready",
+          5
+        ],
+        [
+          "as promised, here",
+          5
+        ]
+      ],
+      "cta": [
+        [
+          "download",
+          5
+        ],
+        [
+          "download now",
+          6
+        ],
+        [
+          "view invoice",
+          6
+        ],
+        [
+          "get certificate",
+          6
+        ],
+        [
+          "download pdf",
+          6
+        ]
+      ],
+      "url": [
+        [
+          "/invoice",
+          5
+        ],
+        [
+          "/certificate",
+          5
+        ],
+        [
+          ".pdf",
+          5
+        ],
+        [
+          "drive.google",
+          3
+        ]
+      ]
     },
     {
       "id": "support_service",
       "label": "Service / Support update",
       "description": "Operational, non-promotional notice: ticket update, schedule change, cancellation, technical issue, OTP-style alerts.",
-      "name": [["ticket", 4], ["issue", 3], ["update", 2], ["alert", 3], ["cancel", 4], ["resched", 5], ["postpone", 5], ["otp", 5], ["status", 3]],
-      "body": [["your ticket", 6], ["we have received your request", 5], ["has been rescheduled", 6], ["has been postponed", 6], ["has been cancelled", 6], ["we are sorry for the inconvenience", 5], ["our team is looking into", 5], ["technical issue", 5], ["new date and time", 5]],
-      "cta": [["view status", 5], ["raise ticket", 5], ["contact support", 5]],
-      "url": [["/support", 4], ["/help", 3], ["/ticket", 5]]
+      "name": [
+        [
+          "ticket",
+          4
+        ],
+        [
+          "issue",
+          3
+        ],
+        [
+          "update",
+          2
+        ],
+        [
+          "alert",
+          3
+        ],
+        [
+          "cancel",
+          4
+        ],
+        [
+          "resched",
+          5
+        ],
+        [
+          "postpone",
+          5
+        ],
+        [
+          "otp",
+          5
+        ],
+        [
+          "status",
+          3
+        ]
+      ],
+      "body": [
+        [
+          "your ticket",
+          6
+        ],
+        [
+          "we have received your request",
+          5
+        ],
+        [
+          "has been rescheduled",
+          6
+        ],
+        [
+          "has been postponed",
+          6
+        ],
+        [
+          "has been cancelled",
+          6
+        ],
+        [
+          "we are sorry for the inconvenience",
+          5
+        ],
+        [
+          "our team is looking into",
+          5
+        ],
+        [
+          "technical issue",
+          5
+        ],
+        [
+          "new date and time",
+          5
+        ]
+      ],
+      "cta": [
+        [
+          "view status",
+          5
+        ],
+        [
+          "raise ticket",
+          5
+        ],
+        [
+          "contact support",
+          5
+        ]
+      ],
+      "url": [
+        [
+          "/support",
+          4
+        ],
+        [
+          "/help",
+          3
+        ],
+        [
+          "/ticket",
+          5
+        ]
+      ]
     }
   ]
 }
