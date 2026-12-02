@@ -36,6 +36,14 @@
         [
           "egistr",
           3
+        ],
+        [
+          "ty",
+          1
+        ],
+        [
+          "reg",
+          2
         ]
       ],
       "body": [
@@ -102,6 +110,70 @@
         [
           "save this message",
           2
+        ],
+        [
+          "your registration for",
+          6
+        ],
+        [
+          "registration for",
+          3
+        ],
+        [
+          "has been successfully recorded",
+          6
+        ],
+        [
+          "successfully recorded",
+          5
+        ],
+        [
+          "your seat for",
+          5
+        ],
+        [
+          "your entry for",
+          5
+        ],
+        [
+          "participation for",
+          4
+        ],
+        [
+          "thank you for signing up",
+          6
+        ],
+        [
+          "signing up for",
+          4
+        ],
+        [
+          "is confirmed",
+          3
+        ],
+        [
+          "you have successfully",
+          4
+        ],
+        [
+          "confirmation that your",
+          4
+        ],
+        [
+          "confirmation message",
+          5
+        ],
+        [
+          "spot is confirmed",
+          7
+        ],
+        [
+          "is confirmed for",
+          5
+        ],
+        [
+          "this is to confirm your",
+          5
         ]
       ],
       "cta": [
@@ -201,6 +273,18 @@
         [
           "pre_webinar",
           2
+        ],
+        [
+          "rem",
+          2
+        ],
+        [
+          "morning",
+          1
+        ],
+        [
+          "confirm",
+          1
         ]
       ],
       "body": [
@@ -258,15 +342,15 @@
         ],
         [
           "gentle reminder",
-          5
+          4
         ],
         [
           "quick reminder",
-          5
+          4
         ],
         [
           "reminder",
-          3
+          2
         ],
         [
           "see you at",
@@ -298,6 +382,130 @@
         ],
         [
           "be on time",
+          3
+        ],
+        [
+          "this is a reminder",
+          4
+        ],
+        [
+          "reminder:",
+          4
+        ],
+        [
+          "is scheduled",
+          4
+        ],
+        [
+          "scheduled for",
+          4
+        ],
+        [
+          "scheduled to begin",
+          5
+        ],
+        [
+          "session invite",
+          6
+        ],
+        [
+          "hours to go",
+          6
+        ],
+        [
+          "minutes to go",
+          6
+        ],
+        [
+          "to go for",
+          4
+        ],
+        [
+          "will be meeting in",
+          6
+        ],
+        [
+          "meeting in next",
+          6
+        ],
+        [
+          "confirm your availability",
+          5
+        ],
+        [
+          "are you attending",
+          6
+        ],
+        [
+          "confirmation required",
+          4
+        ],
+        [
+          "upcoming session",
+          5
+        ],
+        [
+          "upcoming workshop",
+          5
+        ],
+        [
+          "upcoming",
+          2
+        ],
+        [
+          "the scheduled date and time",
+          4
+        ],
+        [
+          "session date & time",
+          3
+        ],
+        [
+          "please carry",
+          4
+        ],
+        [
+          "before the session",
+          4
+        ],
+        [
+          "pre-workshop",
+          4
+        ],
+        [
+          "important video before",
+          5
+        ],
+        [
+          "starts at",
+          3
+        ],
+        [
+          "begins at",
+          3
+        ],
+        [
+          "confirm your participation",
+          4
+        ],
+        [
+          "notification regarding your session",
+          4
+        ],
+        [
+          "message is a reminder",
+          4
+        ],
+        [
+          "update reminder",
+          4
+        ],
+        [
+          "confirm your attendance",
+          4
+        ],
+        [
+          "your scheduled session",
           3
         ]
       ],
@@ -366,7 +574,7 @@
         ],
         [
           "has started",
-          5
+          8
         ],
         [
           "session has begun",
@@ -378,7 +586,7 @@
         ],
         [
           "join now",
-          5
+          6
         ],
         [
           "join the session",
@@ -411,6 +619,78 @@
         [
           "abhi join",
           5
+        ],
+        [
+          "is now live",
+          8
+        ],
+        [
+          "now live",
+          6
+        ],
+        [
+          "now in progress",
+          8
+        ],
+        [
+          "has begun",
+          8
+        ],
+        [
+          "at its full capacity",
+          6
+        ],
+        [
+          "join asap",
+          7
+        ],
+        [
+          "join the live session",
+          7
+        ],
+        [
+          "live now",
+          6
+        ],
+        [
+          "happening now",
+          6
+        ],
+        [
+          "started now",
+          6
+        ],
+        [
+          "is live",
+          7
+        ],
+        [
+          "are live",
+          7
+        ],
+        [
+          "session is live",
+          8
+        ],
+        [
+          "today is live",
+          8
+        ],
+        [
+          "available to join",
+          7
+        ],
+        [
+          "now available to join",
+          8
+        ],
+        [
+          "session has started",
+          9
+        ],
+        [
+          "today has started",
+          9
         ]
       ],
       "cta": [
@@ -473,7 +753,7 @@
       "name": [
         [
           "clos",
-          3
+          5
         ],
         [
           "last_chance",
@@ -518,6 +798,14 @@
         [
           "cloin",
           3
+        ],
+        [
+          "closin",
+          4
+        ],
+        [
+          "promocl",
+          4
         ]
       ],
       "body": [
@@ -620,6 +908,54 @@
         [
           "badhne wali hai",
           5
+        ],
+        [
+          "status is pending",
+          6
+        ],
+        [
+          "current status",
+          3
+        ],
+        [
+          "verify your enrollment",
+          7
+        ],
+        [
+          "enrollment verification",
+          7
+        ],
+        [
+          "pending verification",
+          6
+        ],
+        [
+          "complete verification",
+          6
+        ],
+        [
+          "verification",
+          3
+        ],
+        [
+          "requested flexi genie information",
+          6
+        ],
+        [
+          "your requested",
+          3
+        ],
+        [
+          "seat booking",
+          5
+        ],
+        [
+          "book your seat",
+          4
+        ],
+        [
+          "enrollment request",
+          4
         ]
       ],
       "cta": [
@@ -821,6 +1157,50 @@
         [
           "call book",
           4
+        ],
+        [
+          "tried reaching out",
+          7
+        ],
+        [
+          "couldn't connect",
+          7
+        ],
+        [
+          "could not connect",
+          7
+        ],
+        [
+          "call you",
+          4
+        ],
+        [
+          "callback",
+          5
+        ],
+        [
+          "speak with",
+          4
+        ],
+        [
+          "reach out to you",
+          4
+        ],
+        [
+          "consultation call",
+          7
+        ],
+        [
+          "expert consultation",
+          7
+        ],
+        [
+          "appointment",
+          4
+        ],
+        [
+          "1:1",
+          4
         ]
       ],
       "cta": [
@@ -920,6 +1300,10 @@
         [
           "vod",
           3
+        ],
+        [
+          "rightafter",
+          2
         ]
       ],
       "body": [
@@ -970,6 +1354,46 @@
         [
           "dobara dekh",
           4
+        ],
+        [
+          "session replay",
+          8
+        ],
+        [
+          "thank you for attending",
+          7
+        ],
+        [
+          "recording of",
+          6
+        ],
+        [
+          "recording is now available",
+          8
+        ],
+        [
+          "is now available",
+          2
+        ],
+        [
+          "access the session replay",
+          8
+        ],
+        [
+          "missed the session",
+          6
+        ],
+        [
+          "replay",
+          4
+        ],
+        [
+          "was missed",
+          7
+        ],
+        [
+          "next available session",
+          6
         ]
       ],
       "cta": [
@@ -1111,6 +1535,62 @@
         [
           "payment nahi hua",
           5
+        ],
+        [
+          "payment was not completed",
+          8
+        ],
+        [
+          "payment not completed",
+          8
+        ],
+        [
+          "reserved your seat but",
+          6
+        ],
+        [
+          "complete the payment",
+          7
+        ],
+        [
+          "payment link",
+          5
+        ],
+        [
+          "payment is due",
+          7
+        ],
+        [
+          "payment pending",
+          7
+        ],
+        [
+          "payment process",
+          6
+        ],
+        [
+          "was not completed",
+          6
+        ],
+        [
+          "reserved seat",
+          4
+        ],
+        [
+          "pending payment",
+          7
+        ],
+        [
+          "payment update",
+          5
+        ],
+        [
+          "payment has already been completed",
+          8
+        ],
+        [
+          "related to the payment",
+          6
         ]
       ],
       "cta": [
@@ -1232,6 +1712,18 @@
         [
           "get started",
           2
+        ],
+        [
+          "your access",
+          4
+        ],
+        [
+          "access details",
+          5
+        ],
+        [
+          "login link",
+          5
         ]
       ],
       "cta": [
@@ -1412,6 +1904,10 @@
         [
           "grace",
           4
+        ],
+        [
+          "db",
+          0.5
         ]
       ],
       "body": [
@@ -1454,6 +1950,82 @@
         [
           "plan khatam",
           5
+        ],
+        [
+          "renewal is due",
+          7
+        ],
+        [
+          "subscription renewal",
+          7
+        ],
+        [
+          "renewal date",
+          7
+        ],
+        [
+          "renewal notice",
+          7
+        ],
+        [
+          "renewal status",
+          7
+        ],
+        [
+          "renewal is pending",
+          7
+        ],
+        [
+          "lose access",
+          5
+        ],
+        [
+          "renewal",
+          4
+        ],
+        [
+          "account status",
+          3
+        ],
+        [
+          "due for renewal",
+          8
+        ],
+        [
+          "membership is due",
+          7
+        ],
+        [
+          "renew your",
+          6
+        ],
+        [
+          "days remaining",
+          6
+        ],
+        [
+          "yearly plan",
+          4
+        ],
+        [
+          "top up your account",
+          6
+        ],
+        [
+          "service disruption",
+          4
+        ],
+        [
+          "to expire",
+          7
+        ],
+        [
+          "after expiry",
+          6
+        ],
+        [
+          "expire",
+          3
         ]
       ],
       "cta": [
@@ -1567,6 +2139,14 @@
         [
           "as promised, here",
           5
+        ],
+        [
+          "referral details",
+          4
+        ],
+        [
+          "certificate",
+          4
         ]
       ],
       "cta": [
@@ -1688,6 +2268,34 @@
         [
           "new date and time",
           5
+        ],
+        [
+          "enquiry you submitted",
+          7
+        ],
+        [
+          "inquiry you submitted",
+          7
+        ],
+        [
+          "information you requested",
+          7
+        ],
+        [
+          "your enquiry",
+          5
+        ],
+        [
+          "your inquiry",
+          5
+        ],
+        [
+          "ambassador challenge",
+          5
+        ],
+        [
+          "qualification",
+          3
         ]
       ],
       "cta": [
@@ -1718,6 +2326,16 @@
           5
         ]
       ]
+    },
+    {
+      "id": "generic",
+      "label": "Generic (variable-filled)",
+      "description": "Matched no stage and is mostly placeholders, so its meaning is decided by the variables filled in at send time. Assigned automatically, never by phrase.",
+      "name": [],
+      "body": [],
+      "cta": [],
+      "url": []
     }
-  ]
+  ],
+  "generic_min_placeholders": 4
 }

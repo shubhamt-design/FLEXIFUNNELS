@@ -78,9 +78,29 @@ def _from_meta_components(components: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _aisensy_buttons(rec: dict[str, Any]) -> list[dict[str, Any]]:
-    """AiSensy keeps link/call buttons in callToAction and reply buttons in
-    quickReplies, each with its own spelling of text and target."""
+    """AiSensy keeps buttons in `buttons` on account templates, and in
+    callToAction / quickReplies on older and catalogue ones, each with its own
+    spelling of text and target."""
     buttons: list[dict[str, Any]] = []
+
+    for btn in rec.get("buttons") or []:
+        if not isinstance(btn, dict):
+            continue
+        phone = btn.get("phone_number") or btn.get("phoneNumber") or ""
+        url = btn.get("url") or ""
+        example = btn.get("example")
+        if not url and isinstance(example, list) and example:
+            url = str(example[0])
+        buttons.append(
+            {
+                "type": str(btn.get("type") or ("PHONE_NUMBER" if phone else "URL")).upper(),
+                "text": btn.get("text") or btn.get("buttonText") or btn.get("title") or "",
+                "url": url,
+                "phone_number": phone,
+            }
+        )
+    if buttons:
+        return buttons
 
     cta = rec.get("callToAction") or []
     if isinstance(cta, dict):
@@ -131,7 +151,9 @@ def _from_aisensy(rec: dict[str, Any]) -> dict[str, Any]:
     fmt = str(rec.get("format") or "").upper()
     if fmt and fmt not in ("TEXT", "NONE"):
         header = fmt  # IMAGE / VIDEO / DOCUMENT header, no text of its own
-    header = rec.get("headerText") or rec.get("bannerText") or header
+    # bannerText is a display field (an upper-cased copy of the body on account
+    # templates); reading it as the header double-counted every body phrase.
+    header = rec.get("headerText") or header
 
     return {
         "name": rec.get("name") or rec.get("previewName") or rec.get("label") or "",

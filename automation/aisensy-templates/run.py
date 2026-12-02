@@ -129,12 +129,25 @@ def main() -> int:
                 body = row["body"].strip().replace("\n", "\n  ")
                 fh.write(f"- **Body:**\n\n  {body}\n\n")
 
+    xlsx_path = os.path.join(args.out, "templates.xlsx")
+    try:
+        import workbook
+
+        workbook.write(rows, taxonomy, xlsx_path, f"From AiSensy via {args.source}, {wanted_cat}/{wanted_status}")
+        wrote_xlsx = True
+    except ImportError:
+        wrote_xlsx = False
+
     print(f"fetched {total}, kept {len(rows)} ({wanted_cat}/{wanted_status})")
     for cid in order:
         if grouped.get(cid):
             print(f"  {cid:<22} {len(grouped[cid])}")
     print(f"  {'needs review':<22} {sum(1 for r in rows if r['needs_review'])}")
     print(f"wrote {args.out}/templates.json, templates.csv, library.md")
+    if wrote_xlsx:
+        print(f"wrote {xlsx_path}: one tab per category; drop it into Google Drive to open as a Google Sheet")
+    else:
+        print("skipped templates.xlsx: run 'pip install openpyxl' to get the spreadsheet")
     return 0
 
 

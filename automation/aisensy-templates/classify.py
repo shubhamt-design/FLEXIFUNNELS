@@ -10,7 +10,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Any
+
+# {{1}} in a raw template, [x] / [Name] in AiSensy's sample-filled copy.
+PLACEHOLDER = re.compile(r"\{\{\s*\w+\s*\}\}|\[[^\]]{0,40}\]")
 
 TAXONOMY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "taxonomy.json")
 
@@ -86,6 +90,23 @@ def classify(tpl: dict[str, Any], taxonomy: dict[str, Any]) -> dict[str, Any]:
     margin = float(taxonomy.get("ambiguous_margin", 1.5))
 
     if best["score"] < min_score:
+        # A body that is mostly placeholders ("Hello [x], [x] [x] [x]") has no
+        # meaning until send time. File it as generic rather than unsorted, so
+        # "uncategorized" is left for templates that could be sorted but weren't.
+        placeholders = len(PLACEHOLDER.findall(str(tpl.get("body", ""))))
+        if placeholders >= int(taxonomy.get("generic_min_placeholders", 4)) and any(
+            c["id"] == "generic" for c in taxonomy["categories"]
+        ):
+            return {
+                "category": "generic",
+                "label": "Generic (variable-filled)",
+                "score": best["score"],
+                "runner_up": best["category"],
+                "runner_up_score": best["score"],
+                "needs_review": False,
+                "review_reason": f"{placeholders} placeholders, no stage wording",
+                "evidence": best["evidence"][:8],
+            }
         decision, review, why = "uncategorized", True, "no rule scored high enough"
     elif best["score"] - second["score"] < margin:
         decision, review, why = best["category"], True, f"close call with {second['category']}"

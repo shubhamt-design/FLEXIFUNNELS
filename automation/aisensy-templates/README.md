@@ -8,6 +8,7 @@ Output, in `out/`:
 
 | File | What it is |
 |---|---|
+| `templates.xlsx` | **The spreadsheet.** A Summary tab, one tab per category, and an All templates tab. Drop it into Google Drive and it opens as a Google Sheet. Needs `pip install openpyxl`. |
 | `library.md` | The library, grouped by category, with each template's CTA, body and the phrases that decided it |
 | `templates.csv` | One row per template, for a spreadsheet |
 | `templates.json` | The same with full scores and evidence, for anything downstream |
@@ -21,9 +22,16 @@ touching code:
 `connect_with_mentor` · `replay` · `payment_followup` · `onboarding_access` ·
 `feedback` · `renewal_expiry` · `document_delivery` · `support_service`
 
-Anything that matches nothing lands in `uncategorized`, and anything where two
-buckets came within a hair of each other is flagged `needs_review`. The
-classifier never guesses silently.
+Plus `generic`: a template that matches no stage and is mostly placeholders
+(`Hello [x], [x] [x] [x]`), whose meaning is decided by the variables at send
+time. Anything else that matches nothing lands in `uncategorized`, and a close
+call between two buckets is flagged `needs_review` (the "Check?" column in the
+spreadsheet). The classifier never guesses silently.
+
+The phrase lists were tuned on the account's own 1,003 approved UTILITY
+templates, which use neutral wording ("This is a confirmation that your entry
+for [x] has been successfully recorded", "Your scheduled session for today has
+begun"). On that set: 0 uncategorized, 12 generic, 74 close calls.
 
 ## How a template gets its category
 
@@ -149,6 +157,9 @@ taxonomy edit before you run against the real account.
 | `run.py` | CLI: fetch → filter → classify → write the three outputs |
 | `fetch_templates.py` | The three sources, and normalising Meta/AiSensy shapes into one record |
 | `classify.py` | Scoring and the review flags |
+| `workbook.py` | The spreadsheet: Summary, a tab per category, All templates |
+| `review.py` | Prints the close calls and unsorted ones, for tuning |
+| `inspect_raw.js` | Summarises a capture by name, category and status |
 | `taxonomy.json` | The categories and their phrases — **edit this one** |
 | `aisensy_login_fetch.js` | Browser login, templates-page discovery, network capture |
 | `sample_templates.json` | Fixture for testing |
