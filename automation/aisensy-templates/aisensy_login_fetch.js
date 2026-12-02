@@ -17,7 +17,8 @@
  *                     once-per-expiry chore instead of every run
  *   --otp-wait <s>    seconds to wait for a hand-typed OTP in --headed mode
  *                     (default 300)
- *   --wait <ms>       extra idle time to let lazy pages finish (default 8000)
+ *   --wait <ms>       extra idle time to let lazy pages finish (default 12000)
+ *   --debug           dump every JSON response to debug-responses.json
  */
 
 const fs = require('fs');
@@ -48,8 +49,9 @@ const FALLBACK_PATHS = [
   '/template-messages',
   '/whatsapp-templates',
 ];
-const EXTRA_WAIT = parseInt(flag('wait', '8000'), 10);
+const EXTRA_WAIT = parseInt(flag('wait', '12000'), 10);
 const OTP_WAIT = parseInt(flag('otp-wait', '300'), 10) * 1000;
+const DEBUG = argv.includes('--debug');
 const EMAIL = process.env.AISENSY_EMAIL;
 const PASSWORD = process.env.AISENSY_PASSWORD;
 
@@ -69,18 +71,53 @@ function looksLikeTemplate(o) {
   return Boolean(hasContent && hasMeta);
 }
 
+// Second pass, used only when the strict one finds nothing: a name plus any
+// one template-ish field. Looser, so it can pick up list rows that carry no
+// body, and summary rows that call their fields something else.
+function mightBeTemplate(o) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
+  const name = o.name || o.templateName || o.elementName || o.template_name;
+  if (!name || typeof name !== 'string') return false;
+  const signals = [
+    'components', 'body', 'bodyText', 'templateBody', 'template_body',
+    'status', 'templateStatus', 'template_status',
+    'category', 'templateCategory', 'template_category',
+    'language', 'languageCode', 'language_code',
+  ];
+  return signals.some((k) => o[k] !== undefined);
+}
+
 // Walk any JSON shape and collect arrays of template-looking records.
-function harvest(node, found, depth = 0) {
+function harvest(node, found, depth = 0, pred = looksLikeTemplate) {
   if (depth > 6 || !node || typeof node !== 'object') return;
   if (Array.isArray(node)) {
-    if (node.length && node.filter(looksLikeTemplate).length >= Math.ceil(node.length / 2)) {
-      node.filter(looksLikeTemplate).forEach((t) => found.push(t));
+    if (node.length && node.filter(pred).length >= Math.ceil(node.length / 2)) {
+      node.filter(pred).forEach((t) => found.push(t));
       return;
     }
-    node.forEach((v) => harvest(v, found, depth + 1));
+    node.forEach((v) => harvest(v, found, depth + 1, pred));
     return;
   }
-  Object.values(node).forEach((v) => harvest(v, found, depth + 1));
+  Object.values(node).forEach((v) => harvest(v, found, depth + 1, pred));
+}
+
+// Describe a payload for the diagnostics: where the arrays are and what their
+// first item's fields are called. Enough to spot the template list by eye.
+function describe(node, path = '$', out = [], depth = 0) {
+  if (depth > 5 || !node || typeof node !== 'object') return out;
+  if (Array.isArray(node)) {
+    if (node.length) {
+      const first = node[0];
+      const keys = first && typeof first === 'object' && !Array.isArray(first)
+        ? Object.keys(first).slice(0, 14).join(', ')
+        : typeof first;
+      out.push(`${path}[${node.length}] -> {${keys}}`);
+      node.slice(0, 1).forEach((v) => describe(v, `${path}[0]`, out, depth + 1));
+    }
+    return out;
+  }
+  Object.entries(node).forEach(([k, v]) => describe(v, `${path}.${k}`, out, depth + 1));
+  return out;
 }
 
 (async () => {
@@ -95,17 +132,21 @@ function harvest(node, found, depth = 0) {
 
   const collected = [];
   const seenUrls = [];
+  const payloads = []; // every JSON response, for diagnostics when nothing matches
   page.on('response', async (resp) => {
     const url = resp.url();
     if (!/aisensy\.com/.test(url)) return;
+    // Mostly application/json, but some endpoints answer text/plain with a
+    // JSON body, so try to parse those too rather than ignoring them.
     const ct = (resp.headers()['content-type'] || '').toLowerCase();
-    if (!ct.includes('json')) return;
+    if (!ct.includes('json') && !ct.includes('text/plain')) return;
     let payload;
     try {
       payload = await resp.json();
     } catch {
       return;
     }
+    if (payloads.length < 300) payloads.push({ url, payload });
     const before = collected.length;
     harvest(payload, collected);
     if (collected.length > before) seenUrls.push(`${url} (+${collected.length - before})`);
@@ -238,11 +279,40 @@ function harvest(node, found, depth = 0) {
     if (collected.length === before) break;
   }
 
+  // Nothing matched the strict shape: try the loose one over everything seen.
+  if (!collected.length) {
+    console.log('\nno exact matches; retrying with a looser shape over every response');
+    for (const { url, payload } of payloads) {
+      const before = collected.length;
+      harvest(payload, collected, 0, mightBeTemplate);
+      if (collected.length > before) {
+        console.log(`  ${url} (+${collected.length - before})`);
+      }
+    }
+  }
+
+  // Still nothing: show what the page did load, so the shape can be read off.
+  if (!collected.length) {
+    console.log(`\n--- ${payloads.length} JSON responses seen; here is what they held ---`);
+    for (const { url, payload } of payloads) {
+      const lines = describe(payload);
+      if (!lines.length) continue;
+      console.log(`\n${url.replace(/\?.*$/, '')}`);
+      lines.slice(0, 6).forEach((l) => console.log(`   ${l}`));
+    }
+    if (DEBUG) {
+      fs.writeFileSync('debug-responses.json', JSON.stringify(payloads, null, 2));
+      console.log('\nfull responses written to debug-responses.json (may contain account data)');
+    } else {
+      console.log('\nrerun with --debug to dump the full responses to debug-responses.json');
+    }
+  }
+
   // De-duplicate on name + language.
   const unique = [];
   const seen = new Set();
   for (const t of collected) {
-    const key = `${t.name || t.templateName || t.elementName}|${t.language || t.languageCode || ''}`;
+    const key = `${t.name || t.templateName || t.elementName || t.template_name}|${t.language || t.languageCode || t.language_code || ''}`;
     if (!seen.has(key)) {
       seen.add(key);
       unique.push(t);
