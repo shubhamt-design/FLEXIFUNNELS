@@ -15,8 +15,8 @@ Secrets the run needs, in the environment (never in the repo):
 1. `cd automation/aisensy-templates`
 2. Pull the templates:
    - Meta token available → `python3 run.py --source meta --out out`
-   - otherwise → `node aisensy_login_fetch.js` then
-     `python3 run.py --source file --path templates_raw.json --out out`
+   - otherwise → `node aisensy_login_fetch.js --state .aisensy-session.json`
+     then `python3 run.py --source file --path templates_raw.json --out out`
 3. Read the counts the run prints. Compare with the previous run
    (`git diff --stat out/`):
    - a bucket that dropped to zero usually means a template was renamed or
@@ -40,7 +40,9 @@ Secrets the run needs, in the environment (never in the repo):
 - Read-only. Never create, edit, submit or delete a template in AiSensy.
 - Never commit a credential, a `templates_raw.json` that holds one, or a
   login screenshot.
-- `templates_raw.json`, `login-failed.png` and `no-templates.png` are working
-  files; delete them after a run.
+- `templates_raw.json`, `login-failed.png`, `no-templates.png` and
+  `.aisensy-session.json` are working files. The session file is a
+  credential — it is git-ignored, never commit it, and delete it if the
+  machine it sits on is shared.
 - If the login route hits an OTP, stop and hand it back to a person — rerun
   with `--headed` so they can finish the login. Do not retry in a loop.

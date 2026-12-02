@@ -52,20 +52,35 @@ Three routes. Use whichever you have credentials for.
 
 ```bash
 cd automation/aisensy-templates
-AISENSY_EMAIL='you@flexifunnels.com' AISENSY_PASSWORD='…' node aisensy_login_fetch.js
+export AISENSY_EMAIL='…' AISENSY_PASSWORD='…'
+node aisensy_login_fetch.js --headed --state .aisensy-session.json
 python3 run.py --source file --path templates_raw.json
 ```
 
-It signs in at `app.aisensy.com`, opens the templates page, and keeps the JSON
+It signs in at `app.aisensy.com`, finds the templates page, and keeps the JSON
 the dashboard itself loads — it does not scrape the rendered table, so a
-redesign of the page doesn't break it. Add `--headed` to watch it, which you
-need if the login asks for an OTP.
+redesign of the page doesn't break it.
+
+- It doesn't need to be told where the templates live. With no `--url` it tries
+  `/templates`, `/manage-templates`, `/template-messages`, `/wa-templates`,
+  `/whatsapp-templates`, `/project/templates` and `/dashboard/templates` in
+  turn, and stops at the first one that yields templates — then prints which
+  one worked, so you can pin it with `--url` afterwards.
+- `--state .aisensy-session.json` saves the signed-in session and reuses it on
+  the next run, so an OTP is a once-per-expiry chore rather than every run.
+  **That file is a credential** — it's git-ignored; keep it that way.
+- `--headed` shows the browser. Use it on the first run: if the login asks for
+  an OTP, the script waits two minutes for you to finish it by hand. Headless,
+  it fails fast and tells you to rerun headed.
 
 **The first run needs a human.** Nobody has run this against a live AiSensy
-account yet: the login form (`input[name=email]`, `input[name=password]`,
-a "Continue" button) is confirmed, the templates page URL and its JSON shape
-are not. If it captures nothing it writes `no-templates.png` — check the page
-URL and pass the right one with `--url`.
+account yet. Confirmed against the real page: the login form
+(`input[name=email]`, `input[name=password]`, and a submit button whose label
+is a plain "Continue", not "Continue with Google"). Not yet confirmed: which
+candidate URL is the templates page, and the exact JSON the dashboard returns
+for it — the normaliser handles both the Meta `components` shape and flat
+AiSensy field names, but a third shape would need a line adding. If nothing is
+captured it writes `no-templates.png` and exits non-zero.
 
 ### 2. Meta Cloud API (the system of record, if you have the token)
 
@@ -102,12 +117,24 @@ taxonomy edit before you run against the real account.
 
 ## Options
 
+`run.py`:
+
 ```
 --source   meta | aisensy | file
 --path     JSON file, with --source file
 --category UTILITY (default) | MARKETING | AUTHENTICATION | ALL
 --status   APPROVED (default) | ALL
 --out      output directory (default out/)
+```
+
+`aisensy_login_fetch.js`:
+
+```
+--headed       show the browser (needed if login asks for an OTP)
+--state <file> save and reuse the signed-in session
+--url <url>    skip discovery, use this templates page
+--out <file>   output path (default templates_raw.json)
+--wait <ms>    idle time per page, for lazy loading (default 8000)
 ```
 
 ## Files
@@ -118,7 +145,7 @@ taxonomy edit before you run against the real account.
 | `fetch_templates.py` | The three sources, and normalising Meta/AiSensy shapes into one record |
 | `classify.py` | Scoring and the review flags |
 | `taxonomy.json` | The categories and their phrases — **edit this one** |
-| `aisensy_login_fetch.js` | Browser login + network capture |
+| `aisensy_login_fetch.js` | Browser login, templates-page discovery, network capture |
 | `sample_templates.json` | Fixture for testing |
 | `example-output/` | What the three outputs look like, built from the fixture |
 | `PLAYBOOK.md` | Steps for running this as a scheduled Claude routine |

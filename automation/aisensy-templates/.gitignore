@@ -3,3 +3,4 @@ templates_raw.json
 out/
 *.png
 __pycache__/
+.aisensy-session.json

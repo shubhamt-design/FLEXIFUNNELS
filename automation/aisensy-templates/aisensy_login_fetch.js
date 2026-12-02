@@ -11,7 +11,10 @@
  * Flags:
  *   --headed          watch it work (first run, or when login needs an OTP)
  *   --out <file>      output path (default templates_raw.json)
- *   --url <url>       templates page (default https://app.aisensy.com/templates)
+ *   --url <url>       templates page. Omit it and the script tries the likely
+ *                     paths in turn and keeps whichever one yields templates.
+ *   --state <file>    save/reuse the signed-in session, so an OTP is a
+ *                     once-per-expiry chore instead of every run
  *   --wait <ms>       extra idle time to let lazy pages finish (default 8000)
  */
 
@@ -25,7 +28,20 @@ const flag = (name, fallback) => {
 };
 const HEADED = argv.includes('--headed');
 const OUT = flag('out', 'templates_raw.json');
-const TEMPLATES_URL = flag('url', 'https://app.aisensy.com/templates');
+const TEMPLATES_URL = flag('url', '');
+const STATE_FILE = flag('state', '');
+
+// AiSensy has moved this page before. Rather than hard-code one guess, try each
+// and keep the one that actually produces templates.
+const CANDIDATE_PATHS = [
+  '/templates',
+  '/manage-templates',
+  '/template-messages',
+  '/wa-templates',
+  '/whatsapp-templates',
+  '/project/templates',
+  '/dashboard/templates',
+];
 const EXTRA_WAIT = parseInt(flag('wait', '8000'), 10);
 const EMAIL = process.env.AISENSY_EMAIL;
 const PASSWORD = process.env.AISENSY_PASSWORD;
@@ -62,7 +78,12 @@ function harvest(node, found, depth = 0) {
 
 (async () => {
   const browser = await chromium.launch({ headless: !HEADED });
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const contextOpts = { viewport: { width: 1440, height: 900 } };
+  if (STATE_FILE && fs.existsSync(STATE_FILE)) {
+    contextOpts.storageState = STATE_FILE;
+    console.log(`reusing saved session from ${STATE_FILE}`);
+  }
+  const context = await browser.newContext(contextOpts);
   const page = await context.newPage();
 
   const collected = [];
@@ -85,7 +106,14 @@ function harvest(node, found, depth = 0) {
 
   console.log('opening login page');
   await page.goto('https://app.aisensy.com/login', { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(3000);
 
+  const alreadyIn = !/login|signin/i.test(page.url());
+  if (alreadyIn) {
+    console.log(`saved session still valid, already on ${page.url()}`);
+  }
+
+  if (!alreadyIn) {
   // Field names change; try the usual suspects in order.
   const emailBox = page.locator(
     'input[type="email"], input[name="email"], input[placeholder*="mail" i]'
@@ -109,19 +137,51 @@ function harvest(node, found, depth = 0) {
     submit.click(),
   ]);
 
-  await page.waitForTimeout(4000);
-  if (/login|signin/i.test(page.url())) {
+  // An OTP step needs a person. In --headed mode give them two minutes to
+  // finish it by hand; headless, fail fast and say why.
+  const deadline = Date.now() + (HEADED ? 120000 : 8000);
+  while (Date.now() < deadline && /login|signin|otp|verify/i.test(page.url())) {
+    await page.waitForTimeout(2000);
+  }
+  if (/login|signin|otp|verify/i.test(page.url())) {
     await page.screenshot({ path: 'login-failed.png' }).catch(() => {});
     console.error(`still on ${page.url()} after submitting. If an OTP or captcha is in the way, rerun with --headed and finish it by hand. Screenshot: login-failed.png`);
     await browser.close();
     process.exit(1);
   }
   console.log(`logged in, landed on ${page.url()}`);
+  }
 
-  console.log(`opening ${TEMPLATES_URL}`);
-  await page.goto(TEMPLATES_URL, { waitUntil: 'domcontentloaded' });
-  await page.waitForLoadState('networkidle').catch(() => {});
-  await page.waitForTimeout(EXTRA_WAIT);
+  if (STATE_FILE) {
+    await context.storageState({ path: STATE_FILE });
+    console.log(`saved session to ${STATE_FILE} (treat it as a credential)`);
+  }
+
+  const origin = new URL(page.url()).origin;
+  const targets = TEMPLATES_URL
+    ? [TEMPLATES_URL]
+    : CANDIDATE_PATHS.map((p) => origin + p);
+
+  for (const target of targets) {
+    const before = collected.length;
+    console.log(`opening ${target}`);
+    const resp = await page.goto(target, { waitUntil: 'domcontentloaded' }).catch((e) => {
+      console.log(`  could not open: ${e.message.split('\n')[0]}`);
+      return null;
+    });
+    if (resp && resp.status() >= 400) {
+      console.log(`  HTTP ${resp.status()}, skipping`);
+      continue;
+    }
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(EXTRA_WAIT);
+    const gained = collected.length - before;
+    console.log(`  +${gained} template records`);
+    if (gained > 0) {
+      console.log(`  this is the templates page: ${page.url()}`);
+      break;
+    }
+  }
 
   // Page through the list if the dashboard paginates. Stop when nothing new
   // arrives or the next control disappears.
