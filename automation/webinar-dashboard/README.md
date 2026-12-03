@@ -86,6 +86,19 @@ columns is fine. Renaming these headings breaks the read: Webinar Date,
 Leads Assigned, Total Attendees, Total Registrants…, …Ads Leads…,
 Total Ads Attendees….
 
+## Limits
+
+| What | Limit | This dashboard today |
+|---|---|---|
+| Time to load | Apps Script stops a run after 6 minutes | A few seconds (four sheet reads) |
+| Freshness | Reads are reused for 5 minutes (`CACHE_SECONDS`) | Refresh reads the sheets at once; an open page reloads every 10 minutes |
+| People opening it at once | 30 runs at the same time per deploying account | Most opens are served from the 5-minute reuse, so a whole team is fine |
+| Sheet size | 10 million cells per Google Sheet | The team sheet uses about 67,000 |
+| Webinars | No fixed cap; about 1 KB of data per webinar | 45 webinars ≈ 40 KB. 5 years at 5 a week ≈ 1.3 MB, still a few seconds |
+| Charts | Readable up to about 100 webinars on one screen | Default view is the last 30 days; use Period for longer |
+
+Nothing runs on a timer, so no daily trigger quota applies.
+
 ## Keeping the data clean
 
 The Data checks panel flags these. Fixing them in the sheets fixes the dashboard.
