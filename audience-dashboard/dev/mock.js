@@ -44,7 +44,7 @@
         src('s1', 'August 2026 UTM', [{ name: '11 Oct 2026 7:30 PM Flexi Genie 10 Min Reg team', rows: 339, cols: cols }, { name: '4 Oct 2026 Flexi Genie', rows: 5120, cols: cols }, { name: '27 Sep 2026 TFP Live', rows: 8840, cols: cols }, { name: 'Lead Summary', rows: 0, cols: null }]),
         src('s2', 'TFP Signups: UTM', [{ name: 'TFP Facebook Ads (Training)', rows: 227903, cols: cols }, { name: 'TFP Google Ads (Special)', rows: 57066, cols: cols }, { name: 'Sheet21', rows: 9510, cols: cols }]),
         src('s3', 'PSP Signups: UTM', [{ name: 'PSP Facebook', rows: 41200, cols: cols }]),
-        src('s4', 'June-July 2026 UTM', [{ name: 'Webinar 5 Jul', rows: 6100, cols: cols }])] ,
+        src('s4', 'June-July 2026 UTM', [{ name: 'Webinar 5 Jul', rows: 6100, cols: cols }]), { id: 's5', name: '(not opened yet)', tabs: [], total: 0, error: 'Cannot open this sheet' }] ,
         batches: [{ id: 'B2', name: 'TFP all audience 9th batch', sheet: 'TFP Signups: UTM', tabs: '3 tabs', pulled: 7000, createdAt: new Date(Date.now() - 3e8).toISOString(), by: 'shubham.t@flexifunnels.com', audience: 'TFP all audience 9th batch' },
           { id: 'B1', name: 'Flexi Genie webinar – 11 Oct', sheet: 'TFP Signups: UTM', tabs: '2 tabs', pulled: 10000, createdAt: new Date(Date.now() - 6e8).toISOString(), by: 'arman@flexifunnels.com', audience: '' }] });
     },

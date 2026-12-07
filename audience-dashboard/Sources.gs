@@ -13,7 +13,8 @@
 
 var SOURCES_TAB = '_Sources';
 var BATCHES_TAB = '_Batches';
-var SOURCES_HEADER = ['ID', 'Name', 'Tabs (JSON)', 'Total rows', 'Last scanned', 'Hidden'];
+var SOURCES_HEADER = ['ID', 'Name', 'Tabs (JSON)', 'Total rows', 'Last scanned', 'Hidden', 'Error'];
+var SCAN_BUDGET = 270000;   // ms per scan run (Apps Script stops a run at 6 minutes)
 var BATCHES_HEADER = ['Batch ID', 'Batch name', 'Sheet', 'Tabs', 'Pulled', 'Created at', 'Created by', 'Audience'];
 var USED_HEADER = ['Batch ID', 'Name', 'Email', 'Phone', 'Source tab', 'Sheet'];
 
@@ -57,10 +58,15 @@ function usedSheet_() {
 function scanSourcesNow() { guard_(); return scanSources(); }
 
 function scanSources() {
+  var started = Date.now();
   var sh = db_().getSheetByName(SOURCES_TAB);
   var known = readSources_();
   var byId = {};
   known.forEach(function (s) { byId[s.id] = s; });
+  // sheets without "UTM" in their name that are always listed (CONFIG.EXTRA_SOURCES)
+  (CONFIG.EXTRA_SOURCES || []).forEach(function (id) {
+    if (!byId[id]) byId[id] = { id: id, name: '(not opened yet)', tabs: [], total: 0, scanned: '', hidden: false };
+  });
   var it = DriveApp.searchFiles('title contains "' + CONFIG.SOURCE_SEARCH + '" and mimeType = "' +
     MimeType.GOOGLE_SHEETS + '" and trashed = false');
   while (it.hasNext()) {
@@ -69,25 +75,38 @@ function scanSources() {
     if (!byId[f.getId()]) byId[f.getId()] = { id: f.getId(), name: f.getName(), tabs: [], total: 0, scanned: '', hidden: false };
     byId[f.getId()].name = f.getName();
   }
-  var rows = Object.keys(byId).map(function (id) {
+  // never-scanned / longest-ago first; stop before Google's 6-minute limit (the rest keep their
+  // previous counts and are scanned on the next run)
+  var order = Object.keys(byId).sort(function (a, b) { return String(byId[a].scanned) < String(byId[b].scanned) ? -1 : 1; });
+  var left = 0;
+  order.forEach(function (id) {
     var s = byId[id];
-    if (!s.hidden) {
-      try { scanOne_(s); } catch (e) { s.error = String(e.message || e); }
-    }
-    return [s.id, s.name, JSON.stringify(s.tabs), s.total, s.scanned, s.hidden ? 'yes' : ''];
+    if (s.hidden) return;
+    if (Date.now() - started > SCAN_BUDGET) { left++; return; }
+    try { scanOne_(s); s.error = ''; }
+    catch (e) { s.error = String(e.message || e); s.scanned = new Date().toISOString(); }
   });
+  var rows = order.map(function (id) {
+    var s = byId[id];
+    return [s.id, s.name, JSON.stringify(s.tabs), s.total, s.scanned, s.hidden ? 'yes' : '', s.error || ''];
+  });
+  if (sh.getMaxColumns() < SOURCES_HEADER.length) sh.insertColumnsAfter(sh.getMaxColumns(), SOURCES_HEADER.length - sh.getMaxColumns());
+  if (!sh.getRange(1, SOURCES_HEADER.length).getValue()) sh.getRange(1, 1, 1, SOURCES_HEADER.length).setValues([SOURCES_HEADER]);
   if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, SOURCES_HEADER.length).clearContent();
   if (rows.length) {
     ensureRows_(sh, rows.length + 1);
     sh.getRange(2, 1, rows.length, SOURCES_HEADER.length).setValues(rows);
   }
   PropertiesService.getScriptProperties().setProperty('SOURCES_SCANNED', new Date().toISOString());
-  return { sheets: rows.length };
+  return { sheets: rows.length, notScannedYet: left };
 }
 
 /** Tab names, contact columns and row counts of one spreadsheet (no full read). */
 function scanOne_(s) {
-  var ss = SpreadsheetApp.openById(s.id);
+  var ss;
+  try { ss = SpreadsheetApp.openById(s.id); }
+  catch (e) { throw new Error('Cannot open this sheet: share it with the dashboard owner (view access is enough).'); }
+  s.name = ss.getName();
   s.tabs = ss.getSheets().map(function (sh) {
     var last = sh.getLastRow(), info = { name: sh.getName(), rows: 0, cols: null, start: 1 };
     if (last < 1) return info;
@@ -110,7 +129,7 @@ function readSources_() {
     .filter(function (r) { return r[0]; })
     .map(function (r) {
       return { id: r[0], name: r[1], tabs: JSON.parse(r[2] || '[]'), total: +r[3] || 0,
-        scanned: r[4] ? String(r[4]) : '', hidden: r[5] === 'yes' };
+        scanned: r[4] ? String(r[4]) : '', hidden: r[5] === 'yes', error: r[6] || '' };
     });
 }
 

@@ -31,7 +31,37 @@ var CONFIG = {
     { key: 'past', id: '1xQEivSCmMv4WBpN8fqlLrisj8EXJBy0YLXzWAX58NhI' },   // Active Campaign List Upload 11 - 2026
     { key: 'past12', id: '1Ett6FqSVxHTxg_YbfVjXGVEdGr8w_Zjf9W9hsKl5SLQ' }  // Active Campaign List Upload 12 - 2026
   ],
-  SOURCE_SEARCH: 'UTM',                // lead sheets: every spreadsheet with this in its name
+  SOURCE_SEARCH: 'UTM',
+  // Lead sheets WITHOUT "UTM" in their name that should always be listed on the Lead sheets page.
+  EXTRA_SOURCES: [
+    '1ih2x3nm0kXATF_BjLaKMnv6gV7_-c7ZSD341ERpp9bU', // Monthly - TFP Attendees
+    '1n_YexDAUfAvWLo6AQ9NuoFZzPdXSvXE5-yB3IHnf1CU', // Monthly - PSP Attendees
+    '1caPGr3uMbIPedho1bgqCpcVXTdpvGnIqlc7_ThXwrx4', // All Affiliates Audience / Monthly - Affiliate Promo Attendees 2025
+    '1QnDcldZU99L2CxvA6xl2Rb1ZnVSiaeF3aEEGWspQr8Q', // Monthly - Extra Promo Webinar Attendees 2025
+    '1Utp_E28JQIsRC0sAcXq6LPoJYgSDvstiCMfW0uTPfbg', // Monthly - PSP Challenge Attendees 2025
+    '1DhPyp7G4Gb4npP6OlFpE2BUiz3ZwkwBqqOZuNd7Wcbo', // Monthly - Monthly Promo Attendees 2025
+    '1XOI3qFI2jQfy1NEsqZ2VkXOaP1gTSnWA1-qMpgZECKg', // Monthly - OBA Attendees 2025
+    '1ZDIRO8cvzbv18q7dA0Dq0gWsvrK0DNnOxh0yskZhGiE', // Yearly - Anniversary Promo Attendees 2025
+    '12KzZHoXeEMRpB38kP85y88ckHFf9v46Vw-MHjWYa_VE', // FlexiFunnels Anniversary Promo 2025 - Marketing Team
+    '1Eqw2wQ-v0FRoYHy7FxQTJSDGr_rAEta6HlfhE3PHGOc', // 2nd Anniversary FlexiFunnels Promo Sheet 2024
+    '1FlGzQr6rJXkn0iFg2HkZnFiP7uGGKaLJTDGQ3fcdd7Q', // TFP/PSP/OBA/PROMO All Attendees - Anniversary Promo 2024
+    '1fS-pVWMGAVwoMElrSQgsFW1NEQYpRuq_5FHelAUb_JA', // TFP Webinar - All Attendees 2
+    '1MbxDONrBKXSScX0CiW6nR2Htgu0yVH1XhUW-t1wuROI', // PSP Webinar - All Attendees (2)
+    '1H6YTxsGQ18p12E6NcuvCB4FvZR4xnKAzdPgPGoRqs94', // PSP Webinar - All Attendees (3)
+    '16o6vuDksA-yhZ4fXICu9Z_7CdubwxMW2lsI0vi_HRHk', // TFP EverWebinar Sheet
+    '1Z7J6FYElfBp7TGhu5zhRs3baGsD5F7F6u8ZmeI47Y_g', // Affiliate + Promo Workshop Participant Discovery Form (Responses)
+    '16-6EetzSU8BkgWwq3tmlw2TDXoiJVN0vkw3GfNx1RQ4', // Chats Repository: 15 days challenge
+    '1YoKhc8yoxfrvXLoC_gWhgEqElE-cFNinPzwUJMk5YM0', // Nov Monthly Promo 2024 - TFP & PSP & Affiliate
+    '1uCB0zsGemsqMPFTOOSA9uoB8JPNi6q0hjeaQhzk_2aw', // Marketing Team - Jan Monthly Promo
+    '1tRAnolQK7uqg2UW6u0VMuk3Q-d_x74uQOLky8OJJ7f0', // April 2024 Promo
+    '14lXPyiIpmXKDZmjja4x7t5bzdCy5CmlAbhXAaOz4tmc', // May 2024 Promo
+    '1WUQBpkEGAPfxi1uceTOWPz3R1GWCr5myXOf34LMgto4', // May & June 2024 Promo
+    '1vWzvyM4CBf4EabNqC-2_-RoMS7xFF_lZj405KOQgHDY', // July 2024 Promo
+    '1jZbcFHSTL3URAWgvv00UUXhxkuuRbD8fwdvRxjaJY1s', // August 2024 Promo
+    '1EdFZgKpUYGgFh6KS3j0yMAsqL6VvPLZ98Gp70579MpE', // September 2024 Promo
+    '1oSEHaDjYEdWmgPS7G_fMmiHI_T2uRZd-TXMUD_9KGYE', // October 2024 Promo
+    '192JQjFSpmdSuE26G6GZC-_XlrLdFkkK0cR6o3aA-exo'  // November 2024 Promo
+  ],                // lead sheets: every spreadsheet with this in its name
   IGNORE_EMAIL_DOMAINS: ['flexifunnels.com'], // test / staff entries skipped when pulling leads
   APP_TITLE: 'Audience Dashboard'
 };

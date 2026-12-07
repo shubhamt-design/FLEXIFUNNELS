@@ -2,6 +2,7 @@
 const assert = require('assert');
 const env = require('./gas-sim')();
 const { ctx } = env;
+ctx.CONFIG.EXTRA_SOURCES = [];                     // the real extra sheets don't exist in the simulation
 const eq = (a, b, m) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), b, m);
 
 // Do-not-contact sheets with the same IDs as CONFIG.EXCLUDE_SHEETS
@@ -329,4 +330,22 @@ ctx.getStorageStatus();
 const holder = Object.values(env.files).find(f => f.getSheetByName('Many tabs test'));
 assert.notStrictEqual(holder.id, lastStoreId, 'went to a fresh storage sheet');
 assert.ok(/Data \d/.test(holder.name), holder.name);
+// ---- extra lead sheets (no "UTM" in the name), unreadable sheets, time-limited scans ----
+const extraOk = env.make('Monthly - TFP Attendees - Marketing Team', { 'TFP Missed JUNE': [['Name', 'Email', 'Phone', 'Duration'], ['E1', 'e1@x.com', '9811100001', '0']] });
+ctx.CONFIG.EXTRA_SOURCES = [extraOk.id, 'NO_ACCESS_ID_1234567890abcdef'];
+const srcTab = dataNow.getSheetByName('_Sources'); srcTab.maxCols = 6;             // trimmed by repairStorage earlier
+ctx.scanSources();
+let ss2 = ctx.getSourcesState().sources;
+const ok = ss2.find(x => x.id === extraOk.id);
+assert.strictEqual(ok.name, 'Monthly - TFP Attendees - Marketing Team');
+assert.strictEqual(ok.total, 1);
+const bad = ss2.find(x => x.id === 'NO_ACCESS_ID_1234567890abcdef');
+assert.ok(/share it with the dashboard owner/.test(bad.error), bad.error);
+assert.ok(ss2.some(x => x.name === 'August 2026 UTM'), 'UTM sheets still listed');
+// a scan that runs out of time keeps the earlier counts and reports what is left
+ctx.SCAN_BUDGET = -1;
+const partial = ctx.scanSources();
+assert.ok(partial.notScannedYet > 0);
+assert.strictEqual(ctx.getSourcesState().sources.find(x => x.id === extraOk.id).total, 1, 'previous counts kept');
+ctx.SCAN_BUDGET = 270000;
 console.log('Server tests passed.');

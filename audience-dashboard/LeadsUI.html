@@ -112,7 +112,8 @@
     a.$('lsList').innerHTML = list.length ? list.map(function (s) {
       var n = s.tabs.filter(usable).length;
       return '<li data-id="' + a.esc(s.id) + '"' + (L.sel && L.sel.id === s.id ? ' class="on"' : '') + '><span class="nm">' + a.esc(s.name) +
-        '</span><span class="mt">' + n + ' tab' + (n === 1 ? '' : 's') + ' · ' + a.fmt(s.total) + ' rows</span></li>';
+        '</span><span class="mt">' + (s.error ? '<span style="color:var(--danger)" title="' + a.esc(s.error) + '">⚠ Can’t open — share it with the dashboard owner</span>'
+          : n + ' tab' + (n === 1 ? '' : 's') + ' · ' + a.fmt(s.total) + ' rows') + '</span></li>';
     }).join('') : '<li class="empty">' + (q ? 'No match' : 'No sheets yet — click Rescan Drive.') + '</li>';
   }
 
