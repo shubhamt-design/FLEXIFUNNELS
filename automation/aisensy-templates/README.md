@@ -33,6 +33,25 @@ templates, which use neutral wording ("This is a confirmation that your entry
 for [x] has been successfully recorded", "Your scheduled session for today has
 begun"). On that set: 0 uncategorized, 12 generic, 74 close calls.
 
+## When the login check won't work in the script's browser
+
+AiSensy's login can show Google's "I'm not a robot" check, which often
+refuses to work in a browser a script controls. The tool doesn't try to get
+past it. Instead, log in normally in your own Chrome and export from there:
+
+1. In Chrome, log in to AiSensy yourself and open **Manage → Template Message**.
+2. Press **F12**, open **Console** (Chrome may ask you to type
+   `allow pasting` first), paste all of [`browser_export.js`](browser_export.js)
+   and press Enter.
+3. When it says so, click the **All** tab on the page. It pages through every
+   template with your session and downloads `aisensy-templates-<date>.json`.
+4. Then:
+   ```bash
+   ./refresh.sh --from-downloads
+   ```
+   which picks the newest export from your Downloads folder, sorts it,
+   updates the sheet and prints what changed.
+
 ## Keeping a Google Sheet up to date
 
 One Google Sheet, same link every time: whichever sheet `TemplateSync.gs` is
@@ -238,6 +257,7 @@ taxonomy edit before you run against the real account.
 | `sheet_sync.py` | Sends each run to the Google Sheet |
 | `apps-script/TemplateSync.gs` | Runs inside the Google Sheet and rewrites its tabs |
 | `refresh.sh` | Collect, sort and update the sheet in one command |
+| `browser_export.js` | Paste into Chrome's console to export from your own logged-in session |
 | `changes.py` | Compares each run with the previous one (`out/changes.csv`) |
 | `drafts/` | New template drafts and `check_drafts.py`, the pre-submission checker |
 | `review.py` | Prints the close calls and unsorted ones, for tuning |
