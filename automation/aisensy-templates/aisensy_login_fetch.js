@@ -69,8 +69,10 @@ const NEVER_TEMPLATES = /\/(users|contacts|agents|billing|wallet|subscription|no
 const EMAIL = process.env.AISENSY_EMAIL;
 const PASSWORD = process.env.AISENSY_PASSWORD;
 
-if (!EMAIL || !PASSWORD) {
-  console.error('set AISENSY_EMAIL and AISENSY_PASSWORD');
+// Credentials are needed only when there is no saved session to reuse, or
+// it has expired; that is checked once the login page shows which it is.
+if ((!STATE_FILE || !fs.existsSync(STATE_FILE)) && (!EMAIL || !PASSWORD)) {
+  console.error('no saved session yet: set AISENSY_EMAIL and AISENSY_PASSWORD for the first login');
   process.exit(2);
 }
 
@@ -186,6 +188,13 @@ function describe(node, path = '$', out = [], depth = 0) {
     console.log(`saved session still valid, already on ${page.url()}`);
   }
 
+  if (!alreadyIn && (!EMAIL || !PASSWORD)) {
+    console.error('\nthe saved AiSensy session has expired, so this run needs to log in again.');
+    console.error('set your login in this terminal, then rerun with --headed so you can type the OTP:');
+    console.error('  read -p "AiSensy username: " AISENSY_EMAIL && read -s -p "AiSensy password: " AISENSY_PASSWORD && echo && export AISENSY_EMAIL AISENSY_PASSWORD');
+    await browser.close();
+    process.exit(2);
+  }
   if (!alreadyIn) {
   // Field names change; try the usual suspects in order.
   const emailBox = page.locator(
