@@ -79,6 +79,16 @@ def main() -> int:
 
     rows.sort(key=lambda r: (r["bucket"], r["name"]))
     os.makedirs(args.out, exist_ok=True)
+
+    # Compare with the previous run before overwriting it.
+    import changes as changelog
+
+    previous = changelog.load_previous(args.out)
+    diff = changelog.compare(previous, rows, templates, wanted_cat) if previous is not None else None
+    if diff is not None:
+        changelog.write(diff, args.out)
+        prev_path = os.path.join(args.out, "templates.previous.json")
+        os.replace(os.path.join(args.out, "templates.json"), prev_path)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     with open(os.path.join(args.out, "templates.json"), "w", encoding="utf-8") as fh:
@@ -153,6 +163,12 @@ def main() -> int:
             print(f"  {cid:<22} {len(grouped[cid])}")
     print(f"  {'needs review':<22} {sum(1 for r in rows if r['needs_review'])}")
     print(f"wrote {args.out}/templates.json, templates.csv, library.md")
+    if diff is not None:
+        print("\nsince the last run:")
+        for line in changelog.summary(diff):
+            print(f"  {line}")
+        if diff:
+            print(f"  details: {args.out}/changes.csv")
     if wrote_xlsx:
         print(f"wrote {xlsx_path}: one tab per category; drop it into Google Drive to open as a Google Sheet")
     else:

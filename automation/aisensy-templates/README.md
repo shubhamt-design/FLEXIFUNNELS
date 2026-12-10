@@ -72,6 +72,41 @@ That collects from AiSensy, sorts, writes `out/`, and updates the sheet. Add
 OTP. `python run.py ... --no-sync` skips the sheet; `python sheet_sync.py push`
 re-sends the last run without collecting again.
 
+## What changed since the last run
+
+Every run compares itself with the previous one and prints, for example:
+
+```
+since the last run:
+  new                 42   (registration 12, reminder 30)
+  category changed    37   (reminder 25, registration 12)
+  left the set as:  MARKETING/APPROVED 37
+```
+
+`out/changes.csv` lists each one with its message. **Category changed** with
+`MARKETING/...` means Meta reclassified a template you had as UTILITY; read
+those bodies to see what wording it treats as promotional.
+
+## Writing new UTILITY templates
+
+`drafts/registration_reminder.json` holds 24 drafts (10 registration, 14
+reminder) in the account's proven plain style, also on the sheet's
+**Template drafts** tab with a Status column for tracking submissions.
+
+Check any draft before submitting it in AiSensy:
+
+```bash
+python drafts/check_drafts.py drafts/registration_reminder.json
+python drafts/check_drafts.py --text "Hi {{1}}, your registration for {{2}} is confirmed."
+```
+
+ERROR means WhatsApp will reject it (variable at the start or end, variables
+back to back, gaps in numbering, too many variables for the text, button
+over 25 characters). WARN flags wording Meta tends to move to MARKETING:
+outcomes ("what you'll learn"), money (₹, lakh, $49), "free", "special",
+scarcity ("closes soon", "spots left"), more than one emoji or exclamation
+mark. Passing does not guarantee UTILITY; Meta decides that.
+
 ## How a template gets its category
 
 Each category carries weighted phrases for four fields. A hit scores
@@ -200,6 +235,8 @@ taxonomy edit before you run against the real account.
 | `sheet_sync.py` | Sends each run to the Google Sheet |
 | `apps-script/TemplateSync.gs` | Runs inside the Google Sheet and rewrites its tabs |
 | `refresh.sh` | Collect, sort and update the sheet in one command |
+| `changes.py` | Compares each run with the previous one (`out/changes.csv`) |
+| `drafts/` | New template drafts and `check_drafts.py`, the pre-submission checker |
 | `review.py` | Prints the close calls and unsorted ones, for tuning |
 | `inspect_raw.js` | Summarises a capture by name, category and status |
 | `taxonomy.json` | The categories and their phrases — **edit this one** |

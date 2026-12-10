@@ -1,0 +1,402 @@
+[
+  {
+    "name": "reg_confirm_basic_v1",
+    "type": "Registration",
+    "send_when": "Immediately after signup",
+    "header": "",
+    "body": "Hi {{1}}, your registration for {{2}} is confirmed.\n\nDate: {{3}}\nTime: {{4}}\n\nThe joining link will be sent on this number before the session starts. If you have any questions, reply to this message.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "reg_confirm_with_link_v1",
+    "type": "Registration",
+    "send_when": "Immediately after signup, when the link is ready",
+    "header": "",
+    "body": "Hi {{1}}, your registration for {{2}} is confirmed.\n\nDate and time: {{3}}\nJoining link: {{4}}\n\nPlease save this message so you can find the link on the day. Reply here if the link does not open.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026, 11:00 AM IST",
+      "https://sb.flexifunnels.com/tfp-join"
+    ]
+  },
+  {
+    "name": "reg_confirm_calendar_v1",
+    "type": "Registration",
+    "send_when": "Immediately after signup",
+    "header": "",
+    "body": "Hi {{1}}, this confirms your registration for {{2}} on {{3}} at {{4}}.\n\nUse the button below to add the session to your calendar. Reply to this message if any of your details need to be changed.",
+    "footer": "",
+    "buttons": [
+      {
+        "type": "URL",
+        "text": "Add to calendar",
+        "url": "https://sb.flexifunnels.com/cal/{{1}}",
+        "sample": "tfp-14dec"
+      }
+    ],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "reg_confirm_community_v1",
+    "type": "Registration",
+    "send_when": "Immediately after signup, when updates go to a WhatsApp group",
+    "header": "",
+    "body": "Hi {{1}}, your seat for {{2}} has been reserved.\n\nSession date: {{3}}\nSession time: {{4}}\n\nSession updates and the joining link will be shared in the participants' WhatsApp group. You can join the group using the button below.",
+    "footer": "",
+    "buttons": [
+      {
+        "type": "URL",
+        "text": "Join participants group",
+        "url": "https://chat.whatsapp.com/{{1}}",
+        "sample": "AbCdEf123456"
+      }
+    ],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "reg_entry_recorded_v1",
+    "type": "Registration",
+    "send_when": "Immediately after signup",
+    "header": "",
+    "body": "Hello {{1}},\n\nThis is a confirmation that your registration for {{2}} has been recorded.\n\nScheduled date and time: {{3}}\n\nIf you have any questions about this session, please reply to this message.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026, 11:00 AM IST"
+    ]
+  },
+  {
+    "name": "reg_confirm_series_v1",
+    "type": "Registration",
+    "send_when": "After signup to a multi-day challenge or series",
+    "header": "",
+    "body": "Hi {{1}}, your registration for the {{2}} series is confirmed.\n\nStart date: {{3}}\nDaily session time: {{4}}\nNumber of sessions: {{5}}\n\nThe joining link for each day will be sent on this number. Reply here if you have any questions.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "15 Days First Sale Challenge",
+      "Monday, 15 December 2026",
+      "7:00 PM IST",
+      "15"
+    ]
+  },
+  {
+    "name": "reg_confirm_inperson_v1",
+    "type": "Registration",
+    "send_when": "After signup to an in-person event",
+    "header": "",
+    "body": "Hi {{1}}, your registration for {{2}} is confirmed.\n\nDate: {{3}}\nReporting time: {{4}}\nVenue: {{5}}\n\nPlease carry a valid photo ID for entry. Reply to this message if you need directions or have any questions.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "Founders' ReInvent, Goa",
+      "Friday, 16 January 2027",
+      "8:00 AM",
+      "Crescent Resort, Goa"
+    ]
+  },
+  {
+    "name": "reg_confirm_video_v1",
+    "type": "Registration",
+    "send_when": "Immediately after signup, with a how-to-join video",
+    "header": "VIDEO",
+    "body": "Hi {{1}}, your registration for {{2}} on {{3}} is confirmed.\n\nThe video above shows how to join the session from your phone or laptop. Reply to this message if you have any questions.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026"
+    ]
+  },
+  {
+    "name": "reg_confirm_check_details_v1",
+    "type": "Registration",
+    "send_when": "Immediately after signup, to confirm details",
+    "header": "",
+    "body": "Hi {{1}}, we have received your registration for {{2}} on {{3}} at {{4}}.\n\nPlease confirm that these details are correct using the buttons below.",
+    "footer": "",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Details are correct"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "I need to change them"
+      }
+    ],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "reg_confirm_setup_v1",
+    "type": "Registration",
+    "send_when": "Immediately after signup, for hands-on workshops",
+    "header": "",
+    "body": "Hi {{1}}, your registration for {{2}} is confirmed for {{3}} at {{4}}.\n\nBefore the session, please make sure you have:\n• A laptop or desktop with a stable internet connection\n• The Zoom app installed\n\nReply to this message if you need help setting up.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "rem_day_before_v1",
+    "type": "Reminder",
+    "send_when": "1 day before",
+    "header": "",
+    "body": "Hi {{1}}, this is a reminder that {{2}} is scheduled for tomorrow, {{3}}, at {{4}}.\n\nThe joining link will be sent on this number before the session starts. Reply here if you have any questions.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "14 December",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "rem_day_before_link_v1",
+    "type": "Reminder",
+    "send_when": "1 day before, with the link",
+    "header": "",
+    "body": "Hi {{1}}, this is a reminder for your session {{2}} tomorrow at {{3}}.\n\nJoining link: {{4}}\n\nPlease keep this message handy for tomorrow. Reply here if the link does not open.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "11:00 AM IST",
+      "https://sb.flexifunnels.com/tfp-join"
+    ]
+  },
+  {
+    "name": "rem_morning_of_v1",
+    "type": "Reminder",
+    "send_when": "Morning of the session",
+    "header": "",
+    "body": "Good morning {{1}}, this is a reminder that your session {{2}} is today at {{3}}.\n\nThe joining link will be shared here before the session begins. Reply to this message if you have any questions.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "rem_3hours_v1",
+    "type": "Reminder",
+    "send_when": "3 hours before",
+    "header": "",
+    "body": "Hi {{1}}, your session {{2}} starts in 3 hours, at {{3}}.\n\nJoining link: {{4}}\nWebinar ID: {{5}}\n\nIf you face any issue while joining, reply to this message.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "11:00 AM IST",
+      "https://sb.flexifunnels.com/tfp-join",
+      "856 5082 2627"
+    ]
+  },
+  {
+    "name": "rem_1hour_v1",
+    "type": "Reminder",
+    "send_when": "1 hour before",
+    "header": "",
+    "body": "Hi {{1}}, this is a reminder that {{2}} starts in 1 hour.\n\nStart time: {{3}}\nJoining link: {{4}}\n\nPlease join a few minutes early to check your audio and video.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "11:00 AM IST",
+      "https://sb.flexifunnels.com/tfp-join"
+    ]
+  },
+  {
+    "name": "rem_30min_button_v1",
+    "type": "Reminder",
+    "send_when": "30 minutes before",
+    "header": "",
+    "body": "Hi {{1}}, your session {{2}} starts in 30 minutes, at {{3}}.\n\nUse the button below to join. If the button does not work, reply to this message and we will share the link again.",
+    "footer": "",
+    "buttons": [
+      {
+        "type": "URL",
+        "text": "Join session",
+        "url": "https://sb.flexifunnels.com/{{1}}",
+        "sample": "tfp-join"
+      }
+    ],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "rem_10min_v1",
+    "type": "Reminder",
+    "send_when": "10 minutes before",
+    "header": "",
+    "body": "Hi {{1}}, your session {{2}} begins in 10 minutes.\n\nJoining link: {{3}}\n\nReply to this message if you have trouble joining.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "https://sb.flexifunnels.com/tfp-join"
+    ]
+  },
+  {
+    "name": "rem_confirm_attendance_v1",
+    "type": "Reminder",
+    "send_when": "1 day or a few hours before",
+    "header": "",
+    "body": "Hi {{1}}, this is a reminder for {{2}} on {{3}} at {{4}}.\n\nPlease confirm whether you will attend using the buttons below.",
+    "footer": "",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Yes, I will attend"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "I can't attend"
+      }
+    ],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "11:00 AM IST"
+    ]
+  },
+  {
+    "name": "rem_details_list_v1",
+    "type": "Reminder",
+    "send_when": "1 day before",
+    "header": "",
+    "body": "Dear {{1}},\n\nThis is a reminder about your registered session.\n\nSession: {{2}}\nDate: {{3}}\nTime: {{4}}\nHost: {{5}}\n\nThe joining link will be shared on this number on the day of the session.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "11:00 AM IST",
+      "Saurabh Bhatnagar"
+    ]
+  },
+  {
+    "name": "rem_series_day_v1",
+    "type": "Reminder",
+    "send_when": "Each day of a multi-day series",
+    "header": "",
+    "body": "Hi {{1}}, this is a reminder for Day {{2}} of {{3}}.\n\nTime: {{4}}\nJoining link: {{5}}\n\nThe link is the same for every day of the series. Reply here if you have any questions.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3",
+      "15 Days First Sale Challenge",
+      "7:00 PM IST",
+      "https://flexifunnels.com/join"
+    ]
+  },
+  {
+    "name": "rem_inperson_day_before_v1",
+    "type": "Reminder",
+    "send_when": "1 day before an in-person event",
+    "header": "",
+    "body": "Hi {{1}}, this is a reminder that {{2}} is tomorrow.\n\nReporting time: {{3}}\nVenue: {{4}}\n\nPlease carry a valid photo ID for entry. Reply to this message if you need directions.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "Founders' ReInvent, Goa",
+      "8:00 AM",
+      "Crescent Resort, Goa"
+    ]
+  },
+  {
+    "name": "rem_link_resend_v1",
+    "type": "Reminder",
+    "send_when": "When someone asks for the link again",
+    "header": "",
+    "body": "Hi {{1}}, as requested, here is the joining link for {{2}} on {{3}}.\n\nJoining link: {{4}}\n\nReply to this message if you need any further help.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "https://sb.flexifunnels.com/tfp-join"
+    ]
+  },
+  {
+    "name": "rem_timezone_v1",
+    "type": "Reminder",
+    "send_when": "1 day before, for attendees outside India",
+    "header": "",
+    "body": "Hi {{1}}, this is a reminder that {{2}} is scheduled for {{3}} at {{4}} IST, which is {{5}} in your time zone.\n\nThe joining link will be sent on this number before the session starts.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "8:00 PM",
+      "9:30 AM ET"
+    ]
+  },
+  {
+    "name": "rem_video_v1",
+    "type": "Reminder",
+    "send_when": "1 day before, with a how-to-join video",
+    "header": "VIDEO",
+    "body": "Hi {{1}}, your session {{2}} is scheduled for {{3}} at {{4}}.\n\nThe short video above shows how to join from your phone or laptop. Reply here if you need help joining.",
+    "footer": "",
+    "buttons": [],
+    "samples": [
+      "Anurag",
+      "3-Step TFP Funnels Formula",
+      "Sunday, 14 December 2026",
+      "11:00 AM IST"
+    ]
+  }
+]
