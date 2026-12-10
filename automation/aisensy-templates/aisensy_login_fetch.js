@@ -9,7 +9,9 @@
  * run.py reads with --source file.
  *
  * Flags:
- *   --headed          watch it work (first run, or when login needs an OTP)
+ *   --login           open the login page and let you log in by hand (CAPTCHA,
+ *                     OTP); the session is then saved for later runs
+ *   --headed          watch it work
  *   --out <file>      output path (default templates_raw.json)
  *   --url <url>       templates page. Omit it and the script tries the likely
  *                     paths in turn and keeps whichever one yields templates.
@@ -34,7 +36,10 @@ const flag = (name, fallback) => {
   const i = argv.indexOf(`--${name}`);
   return i !== -1 && argv[i + 1] ? argv[i + 1] : fallback;
 };
-const HEADED = argv.includes('--headed');
+// --login: you log in by hand (username, password, CAPTCHA, OTP) in the
+// browser window; the script only waits, then saves the session and collects.
+const MANUAL_LOGIN = argv.includes('--login');
+const HEADED = argv.includes('--headed') || MANUAL_LOGIN;
 const OUT = flag('out', 'templates_raw.json');
 const TEMPLATES_URL = flag('url', '');
 const STATE_FILE = flag('state', '');
@@ -71,7 +76,7 @@ const PASSWORD = process.env.AISENSY_PASSWORD;
 
 // Credentials are needed only when there is no saved session to reuse, or
 // it has expired; that is checked once the login page shows which it is.
-if ((!STATE_FILE || !fs.existsSync(STATE_FILE)) && (!EMAIL || !PASSWORD)) {
+if (!MANUAL_LOGIN && (!STATE_FILE || !fs.existsSync(STATE_FILE)) && (!EMAIL || !PASSWORD)) {
   console.error('no saved session yet: set AISENSY_EMAIL and AISENSY_PASSWORD for the first login');
   process.exit(2);
 }
@@ -188,14 +193,38 @@ function describe(node, path = '$', out = [], depth = 0) {
     console.log(`saved session still valid, already on ${page.url()}`);
   }
 
-  if (!alreadyIn && (!EMAIL || !PASSWORD)) {
+  if (!alreadyIn && MANUAL_LOGIN) {
+    const mins = Math.round(Math.max(OTP_WAIT, 600000) / 60000);
+    console.log(`\n>>> Log in to AiSensy in the browser window: username, password, the "I'm not a robot" check and the OTP.`);
+    console.log(`>>> This script will not touch the page. Waiting up to ${mins} min for you to reach the dashboard...\n`);
+    const until = Date.now() + Math.max(OTP_WAIT, 600000);
+    let ticks = 0;
+    try {
+      while (Date.now() < until && /login|signin|otp|verify/i.test(page.url())) {
+        await page.waitForTimeout(3000);
+        ticks += 1;
+        if (ticks % 20 === 0) console.log(`    still waiting (${ticks * 3}s)...`);
+      }
+    } catch (e) {
+      console.error('the browser window was closed before the login finished; run it again and leave the window open.');
+      process.exit(1);
+    }
+    if (/login|signin|otp|verify/i.test(page.url())) {
+      console.error('not logged in within the time allowed; run it again when you are ready.');
+      await browser.close();
+      process.exit(1);
+    }
+    console.log(`logged in, landed on ${page.url()}`);
+  }
+
+  if (!alreadyIn && !MANUAL_LOGIN && (!EMAIL || !PASSWORD)) {
     console.error('\nthe saved AiSensy session has expired, so this run needs to log in again.');
-    console.error('set your login in this terminal, then rerun with --headed so you can type the OTP:');
-    console.error('  read -p "AiSensy username: " AISENSY_EMAIL && read -s -p "AiSensy password: " AISENSY_PASSWORD && echo && export AISENSY_EMAIL AISENSY_PASSWORD');
+    console.error('rerun with --login and log in yourself in the browser window (password, CAPTCHA, OTP):');
+    console.error('  ./refresh.sh --login');
     await browser.close();
     process.exit(2);
   }
-  if (!alreadyIn) {
+  if (!alreadyIn && !MANUAL_LOGIN) {
   // Field names change; try the usual suspects in order.
   const emailBox = page.locator(
     'input[type="email"], input[name="email"], input[placeholder*="mail" i]'

@@ -67,9 +67,12 @@ to the same template on the next update.
 ./refresh.sh
 ```
 
-That collects from AiSensy, sorts, writes `out/`, and updates the sheet. Add
-`--headed` when the saved AiSensy session has expired and the login needs an
-OTP. `python run.py ... --no-sync` skips the sheet; `python sheet_sync.py push`
+That collects from AiSensy, sorts, writes `out/`, and updates the sheet. It
+reuses the saved AiSensy session. When that has expired (AiSensy logs you out
+after a few days), run `./refresh.sh --login`: a browser window opens on the
+AiSensy login page and you log in by hand, including the "I'm not a robot"
+check and the OTP. The script doesn't touch the page; it waits for the
+dashboard, saves the new session and carries on. `python run.py ... --no-sync` skips the sheet; `python sheet_sync.py push`
 re-sends the last run without collecting again.
 
 ## What changed since the last run
