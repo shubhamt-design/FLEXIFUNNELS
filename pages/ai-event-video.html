@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b8152a">
-<title>Transform Your Business With AI Agents in 2027</title>
-<meta name="description" content="From the same old results to 100 new customers a month. Watch this before you decide.">
+<meta name="theme-color" content="#0a1328">
+<title>How to Get 100 New Customers a Month in 2027</title>
+<meta name="description" content="Watch how to build a complete, automated 6- to 9-figure business with AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://player.vimeo.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#060b1a; --cyan:#5cdcff; --cyan-light:#a9edff; --text:#fff; --soft:#c3cfe6; }
+  :root { --bg:#060b1a; --cyan:#5cdcff; --cyan-light:#a9edff; --hot:#ff8a6b; --text:#fff; --soft:#c3cfe6; }
   * { box-sizing:border-box; margin:0; }
   html { background:var(--bg); }
   body { position:relative; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; overflow-x:hidden; color:var(--text);
@@ -19,14 +19,23 @@
   #field { position:fixed; inset:0; width:100%; height:100%; pointer-events:none;
            -webkit-mask-image:linear-gradient(90deg,#000 14%,transparent 27%,transparent 73%,#000 86%); mask-image:linear-gradient(90deg,#000 14%,transparent 27%,transparent 73%,#000 86%); }
 
-  header { position:relative; padding:12px 20px; background:linear-gradient(90deg,#a81028,#d2371f); text-align:center; }
-  .bar { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 20px; }
-  .bar strong { font-family:Sora,system-ui,sans-serif; font-size:1.125rem; font-weight:700; line-height:1.3; }
-  .timer { display:flex; gap:6px; }
-  .timer span { min-width:50px; padding:5px 6px 4px; border-radius:7px; background:rgba(0,0,0,.34); font-size:.6875rem; font-weight:600; line-height:1.2; }
-  .timer b { display:block; font-size:1.1875rem; font-weight:700; font-variant-numeric:tabular-nums; }
-  .bonus { margin-top:8px; font-size:.9375rem; font-weight:500; line-height:1.45; text-wrap:balance; }
-  .bonus b { font-weight:700; }
+  header { position:relative; background:linear-gradient(90deg,#0a1328,#0d2350 55%,#0f2f6b); box-shadow:0 10px 40px rgba(0,0,0,.35); }
+  header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:linear-gradient(90deg,var(--hot),var(--cyan)); }
+  .bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:32px; max-width:1240px; margin:0 auto; padding:14px 24px 16px; }
+  .offer { font-family:Sora,system-ui,sans-serif; font-size:1.1875rem; font-weight:700; line-height:1.25; letter-spacing:-.015em; }
+  .offer em { display:block; font-style:normal; color:var(--hot); }
+  .bonus { text-align:center; }
+  .bonus p { font-size:.8125rem; font-weight:500; line-height:1.3; color:var(--soft); }
+  .bonus ul { display:flex; justify-content:center; margin-top:5px; padding:0; list-style:none; }
+  .bonus li { display:flex; align-items:center; gap:9px; padding:0 18px; font-size:.875rem; font-weight:600; line-height:1.2; text-align:left; }
+  .bonus li + li { border-left:1px solid rgba(255,255,255,.16); }
+  .bonus b { font-family:Sora,system-ui,sans-serif; font-size:1.75rem; font-weight:800; line-height:1; color:var(--cyan); }
+  .timer { justify-self:end; display:flex; gap:8px; }
+  .timer span { width:62px; padding:8px 0 6px; border:1px solid rgba(255,138,107,.42); border-radius:10px; background:#070d1d; text-align:center;
+                font-size:.6875rem; font-weight:500; line-height:1.2; color:var(--soft); }
+  .timer b { display:block; margin-bottom:3px; font-family:Sora,system-ui,sans-serif; font-size:1.5rem; font-weight:700; line-height:1.1; color:#fff; font-variant-numeric:tabular-nums; }
+  .closed .bar { grid-template-columns:1fr; text-align:center; }
+  .closed .timer, .closed .bonus { display:none; }
 
   main { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 20px 32px; text-align:center; }
   h1 { max-width:940px; font-family:Sora,system-ui,sans-serif; font-size:clamp(2rem,4.4vw,3.125rem); font-weight:800; line-height:1.14;
@@ -47,29 +56,42 @@
     main { padding:20px 20px 22px; } h1 { font-size:2.25rem; } main p { margin:8px auto 18px; }
     .video { max-width:max(320px,calc((100vh - 336px) * 16 / 9)); } .cta { margin-top:18px; padding-block:12px 11px; }
   }
+  @media (max-width:900px) {
+    .bar { grid-template-columns:1fr auto; gap:12px 14px; padding:12px 16px 14px; }
+    .offer { font-size:1.0625rem; } .timer { grid-column:2; grid-row:1; gap:5px; }
+    .timer span { width:50px; padding:6px 0 5px; border-radius:8px; font-size:.625rem; } .timer b { font-size:1.1875rem; }
+    .bonus { grid-column:1 / -1; padding-top:10px; border-top:1px solid rgba(255,255,255,.12); }
+    .bonus li { gap:7px; padding:0 11px; font-size:.75rem; } .bonus b { font-size:1.375rem; }
+  }
   @media (max-width:900px) { #field { -webkit-mask-image:none; mask-image:none; opacity:.3; } }
   @media (max-width:600px) {
-    header { padding:12px 14px; } .bar strong { font-size:1.0625rem; } .bonus { font-size:.875rem; }
     .video { max-width:none; } .cta { width:100%; padding-inline:14px; }
   }
 </style>
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
-<header>
+<header id="top">
   <div class="bar">
-    <strong id="status">AI Special Opportunity Closing Tonight</strong>
-    <div class="timer" id="timer" role="timer" aria-label="Time left">
+    <div class="offer" id="status">AI Special Opportunity <em>Closing Tonight</em></div>
+    <div class="bonus">
+      <p>Special bonuses, free tonight</p>
+      <ul>
+        <li><b>4</b><span>AI Agentic<br>Platforms</span></li>
+        <li><b>3</b><span>Premium<br>Tools</span></li>
+        <li><b>2x</b><span>Flexi Genie<br>Limits</span></li>
+      </ul>
+    </div>
+    <div class="timer" role="timer" aria-label="Time left">
       <span><b id="h">00</b>Hours</span><span><b id="m">00</b>Minutes</span><span><b id="s">00</b>Seconds</span>
     </div>
   </div>
-  <div class="bonus" id="bonus"><b>Special bonuses, free tonight:</b> 4 AI Agentic Platforms + 3 Premium Tools + Double Flexi Genie Limits</div>
 </header>
 <main>
-  <h1>Transform Your Business With <span>AI Agents</span> in 2027</h1>
-  <p>From the same old results to 100 new customers a month. Watch this before you decide.</p>
+  <h1>How to Get <span>100 New Customers</span> a&nbsp;Month in&nbsp;2027</h1>
+  <p>Watch how to build a complete, automated 6- to 9-figure business with AI.</p>
   <div class="video">
-    <iframe src="https://player.vimeo.com/video/1258752520?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Transform your business with AI agents in 2027"></iframe>
+    <iframe src="https://player.vimeo.com/video/1258752520?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="How to get 100 new customers a month in 2027"></iframe>
   </div>
   <a class="cta" id="offer" href="https://sb.flexifunnels.com/ai-event-agent-offer">Check the Complete Opportunity<small>Start your 2027 transformation with AI</small></a>
 </main>
@@ -84,7 +106,7 @@
     function tick() {
       var left = Math.floor((end - Date.now()) / 1000);
       if (left <= 0) {
-        clearInterval(id); $('timer').hidden = true; $('timer').style.display = 'none'; $('bonus').style.display = 'none';
+        clearInterval(id); $('top').className = 'closed';
         $('status').textContent = 'The AI Special Opportunity Has Closed'; return;
       }
       $('h').textContent = two(Math.floor(left / 3600)); $('m').textContent = two(Math.floor(left / 60) % 60); $('s').textContent = two(left % 60);
