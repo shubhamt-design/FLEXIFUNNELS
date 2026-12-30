@@ -3,95 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0a24">
-<title>Make 2027 the Year You Get 100 New Customers a Month</title>
-<meta name="description" content="Same actions, same results. Watch this before the New Year Special Opportunity closes tonight.">
+<meta name="theme-color" content="#b8152a">
+<title>Transform Your Business With AI Agents in 2027</title>
+<meta name="description" content="From the same old results to 100 new customers a month. Watch this before you decide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://player.vimeo.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --night:#0b0a24; --gold:#ffc94d; --gold-light:#ffe7a8; --text:#fff; --soft:#d3d0ee; }
+  :root { --bg:#060b1a; --cyan:#5cdcff; --cyan-light:#a9edff; --text:#fff; --soft:#c3cfe6; }
   * { box-sizing:border-box; margin:0; }
-  html { background:var(--night); }
-  body { position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:center; overflow-x:hidden; color:var(--text);
-         background:radial-gradient(90% 60% at 50% 108%,#6b3a7d 0%,#34205f 42%,transparent 100%),linear-gradient(#0b0a24,#17133f);
-         font-family:Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
-  #sky { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
-  main { position:relative; width:100%; padding:32px 20px; text-align:center; }
-  h1 { max-width:940px; margin:0 auto; font-family:Sora,system-ui,sans-serif; font-size:clamp(2rem,4.6vw,3.25rem); font-weight:800;
-       line-height:1.14; letter-spacing:-.03em; text-wrap:balance; }
-  h1 span { color:var(--gold); }
-  p { max-width:680px; margin:16px auto 28px; font-size:clamp(1.0625rem,1.6vw,1.25rem); font-weight:500; line-height:1.5;
-      color:var(--soft); text-wrap:balance; }
+  html { background:var(--bg); }
+  body { position:relative; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; overflow-x:hidden; color:var(--text);
+         background:linear-gradient(100deg,#060b1a 30%,#0b2450 100%); font-family:Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  #field { position:fixed; inset:0; width:100%; height:100%; pointer-events:none;
+           -webkit-mask-image:linear-gradient(90deg,#000 14%,transparent 27%,transparent 73%,#000 86%); mask-image:linear-gradient(90deg,#000 14%,transparent 27%,transparent 73%,#000 86%); }
+
+  header { position:relative; padding:12px 20px; background:linear-gradient(90deg,#a81028,#d2371f); text-align:center; }
+  .bar { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 20px; }
+  .bar strong { font-family:Sora,system-ui,sans-serif; font-size:1.125rem; font-weight:700; line-height:1.3; }
+  .timer { display:flex; gap:6px; }
+  .timer span { min-width:50px; padding:5px 6px 4px; border-radius:7px; background:rgba(0,0,0,.34); font-size:.6875rem; font-weight:600; line-height:1.2; }
+  .timer b { display:block; font-size:1.1875rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .bonus { margin-top:8px; font-size:.9375rem; font-weight:500; line-height:1.45; text-wrap:balance; }
+  .bonus b { font-weight:700; }
+
+  main { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 20px 32px; text-align:center; }
+  h1 { max-width:940px; font-family:Sora,system-ui,sans-serif; font-size:clamp(2rem,4.4vw,3.125rem); font-weight:800; line-height:1.14;
+       letter-spacing:-.03em; text-wrap:balance; }
+  h1 span { color:var(--cyan); white-space:nowrap; }
+  main p { max-width:760px; margin:14px auto 24px; font-size:clamp(1.0625rem,1.6vw,1.1875rem); font-weight:500; line-height:1.5; color:var(--soft); text-wrap:balance; }
   /* Width is also limited by screen height, so the button stays in view on laptops. */
-  .video { position:relative; width:100%; max-width:min(860px,max(320px,calc((100vh - 376px) * 16 / 9))); aspect-ratio:16/9; margin:0 auto;
-           overflow:hidden; border-radius:14px; background:#000; box-shadow:0 0 0 3px var(--gold),0 24px 70px rgba(0,0,0,.5); }
+  .video { position:relative; width:100%; max-width:min(860px,max(320px,calc((100vh - 464px) * 16 / 9))); aspect-ratio:16/9;
+           overflow:hidden; border-radius:14px; background:#000; box-shadow:0 0 0 2px var(--cyan),0 20px 60px rgba(0,0,0,.45); }
   .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .cta { position:relative; display:inline-block; margin-top:30px; padding:19px 44px; border-radius:12px; background:var(--gold); color:#1d1503;
-         font-size:1.1875rem; font-weight:700; line-height:1.3; text-decoration:none; transition:background .15s; }
-  .cta:hover { background:var(--gold-light); }
+  .cta { position:relative; margin-top:26px; padding:15px 40px 14px; border-radius:12px; background:var(--cyan); color:#04182a; font-size:1.1875rem;
+         font-weight:700; line-height:1.3; text-decoration:none; transition:background .15s; }
+  .cta small { display:block; margin-top:3px; font-size:.9375rem; font-weight:500; }
+  .cta:hover { background:var(--cyan-light); }
   .cta:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-  @media (max-width:600px) { .video { max-width:none; } .cta { display:block; padding-inline:20px; } }
+  /* Laptops: headline and line on one row each, so the video gets the height. */
+  @media (min-width:1000px) and (max-height:800px) {
+    main { padding:20px 20px 22px; } h1 { font-size:2.25rem; } main p { margin:8px auto 18px; }
+    .video { max-width:max(320px,calc((100vh - 336px) * 16 / 9)); } .cta { margin-top:18px; padding-block:12px 11px; }
+  }
+  @media (max-width:900px) { #field { -webkit-mask-image:none; mask-image:none; opacity:.3; } }
+  @media (max-width:600px) {
+    header { padding:12px 14px; } .bar strong { font-size:1.0625rem; } .bonus { font-size:.875rem; }
+    .video { max-width:none; } .cta { width:100%; padding-inline:14px; }
+  }
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<main>
-  <h1>Make <span>2027</span> the Year You Get 100 New Customers a Month</h1>
-  <p>Same actions, same results. Watch this before the New Year Special Opportunity closes tonight.</p>
-  <div class="video">
-    <iframe src="https://player.vimeo.com/video/1258752520?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Watch this before the New Year Special Opportunity closes"></iframe>
+<canvas id="field" aria-hidden="true"></canvas>
+<header>
+  <div class="bar">
+    <strong id="status">AI Special Opportunity Closing Tonight</strong>
+    <div class="timer" id="timer" role="timer" aria-label="Time left">
+      <span><b id="h">00</b>Hours</span><span><b id="m">00</b>Minutes</span><span><b id="s">00</b>Seconds</span>
+    </div>
   </div>
-  <a class="cta" id="offer" href="https://sb.flexifunnels.com/ai-event-agent-offer">Start My 2027 Now</a>
+  <div class="bonus" id="bonus"><b>Special bonuses, free tonight:</b> 4 AI Agentic Platforms + 3 Premium Tools + Double Flexi Genie Limits</div>
+</header>
+<main>
+  <h1>Transform Your Business With <span>AI Agents</span> in 2027</h1>
+  <p>From the same old results to 100 new customers a month. Watch this before you decide.</p>
+  <div class="video">
+    <iframe src="https://player.vimeo.com/video/1258752520?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Transform your business with AI agents in 2027"></iframe>
+  </div>
+  <a class="cta" id="offer" href="https://sb.flexifunnels.com/ai-event-agent-offer">Check the Complete Opportunity<small>Start your 2027 transformation with AI</small></a>
 </main>
 <script>
   // Carry ad and source tracking (utm, fbclid, etc.) through to the offer page.
   if (location.search) document.getElementById('offer').href += location.search;
 
-  // Fireworks: slow bursts near the edges, behind the content. A still sky for reduced motion.
+  // Same fixed deadline as the offer page: 30 Dec 2026, 11:59 PM India time.
   (function () {
-    var c = document.getElementById('sky'), x = c.getContext('2d'), W, H, stars = [], bursts = [], next = 0, last = 0;
-    var colours = ['255,201,77', '255,231,168', '255,138,122', '168,148,255'];
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function burst(px, py, age) {
-      var n = 70, r = Math.min(W, 1100) * (.1 + Math.random() * .06), p = [];
-      for (var i = 0; i < n; i++) p.push([Math.PI * 2 * (i + Math.random()) / n, .3 + .7 * Math.sqrt(Math.random())]);
-      bursts.push({ x: px, y: py, r: r, p: p, t: age || 0, c: colours[Math.floor(Math.random() * colours.length)] });
+    var end = Date.parse('2026-12-30T23:59:00+05:30'), $ = function (i) { return document.getElementById(i); }, id;
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var left = Math.floor((end - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(id); $('timer').hidden = true; $('timer').style.display = 'none'; $('bonus').style.display = 'none';
+        $('status').textContent = 'The AI Special Opportunity Has Closed'; return;
+      }
+      $('h').textContent = two(Math.floor(left / 3600)); $('m').textContent = two(Math.floor(left / 60) % 60); $('s').textContent = two(left % 60);
     }
+    id = setInterval(tick, 1000); tick();
+  })();
+
+  // Background: scattered points on the left settle into a connected network on the right.
+  (function () {
+    var c = document.getElementById('field'), x = c.getContext('2d'), W, H, G, cols, rows, pts, shift = 0, last = 0;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function size() {
       var d = Math.min(devicePixelRatio || 1, 2);
-      W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
-      stars = []; for (var i = 0; i < 70; i++) stars.push([Math.random() * W, Math.random() * H * .8, Math.random() * 1.1 + .3]);
-      if (still) { bursts = []; burst(W * .1, H * .2, .45); burst(W * .9, H * .28, .5); draw(); }
+      W = innerWidth; H = innerHeight; G = W < 700 ? 38 : 48; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+      cols = Math.ceil(W / G) + 2; rows = Math.ceil(H / G) + 1; pts = [];
+      for (var i = 0; i < cols * rows; i++) pts.push([(Math.random() - .5) * 2, (Math.random() - .5) * 2, Math.random() < .22]);
+      draw();
     }
     function draw() {
       x.clearRect(0, 0, W, H);
-      x.fillStyle = 'rgba(255,255,255,.55)';
-      stars.forEach(function (s) { x.beginPath(); x.arc(s[0], s[1], s[2], 0, 7); x.fill(); });
-      x.lineWidth = 2; x.lineCap = 'round';
-      bursts.forEach(function (b) {
-        var out = 1 - Math.pow(1 - b.t, 3), tail = 1 - Math.pow(1 - Math.max(0, b.t - .13), 3), fall = b.t * b.t * 34;
-        x.strokeStyle = 'rgba(' + b.c + ',' + (1 - b.t * b.t) + ')';
-        x.beginPath();
-        b.p.forEach(function (p) {
-          var cx = Math.cos(p[0]) * b.r * p[1], cy = Math.sin(p[0]) * b.r * p[1];
-          x.moveTo(b.x + cx * tail, b.y + cy * tail + fall); x.lineTo(b.x + cx * out, b.y + cy * out + fall);
-        });
-        x.stroke();
-      });
-    }
-    function tick(now) {
-      var dt = Math.min(now - last, 50); last = now;
-      if (now > next) {
-        var left = Math.random() < .5, edge = Math.random() * .14 + .03;
-        burst(W * (left ? edge : 1 - edge), H * (.08 + Math.random() * (W < 700 ? .1 : .5)));
-        next = now + 1100 + Math.random() * 900;
+      var pos = [], base = Math.floor(shift / G), off = shift - base * G, i, j;
+      for (i = 0; i < cols; i++) for (j = 0; j < rows; j++) {
+        var p = pts[(((i - base) % cols + cols) % cols) * rows + j], gx = (i - 1) * G + off, t = Math.max(0, Math.min(1, (gx / W - .12) / .7));
+        t = t * t * (3 - 2 * t);
+        pos.push([gx + p[0] * G * 1.5 * (1 - t), j * G + p[1] * G * 1.5 * (1 - t), t, p[2]]);
       }
-      bursts.forEach(function (b) { b.t += dt / 2200; });
-      bursts = bursts.filter(function (b) { return b.t < 1; });
-      draw(); requestAnimationFrame(tick);
+      x.lineWidth = 1;
+      for (i = 0; i < cols; i++) for (j = 0; j < rows; j++) {
+        var a = pos[i * rows + j], k = Math.max(0, (a[2] - .55) / .45);
+        if (k > 0) {
+          x.strokeStyle = 'rgba(92,220,255,' + k * .2 + ')'; x.beginPath();
+          if (j + 1 < rows) { x.moveTo(a[0], a[1]); x.lineTo(pos[i * rows + j + 1][0], pos[i * rows + j + 1][1]); }
+          if (i + 1 < cols) { x.moveTo(a[0], a[1]); x.lineTo(pos[(i + 1) * rows + j][0], pos[(i + 1) * rows + j][1]); }
+          x.stroke();
+        }
+        x.fillStyle = a[2] > .5 ? 'rgba(92,220,255,' + (a[3] ? .95 : .5) + ')' : 'rgba(150,165,195,.42)';
+        x.beginPath(); x.arc(a[0], a[1], a[3] && a[2] > .5 ? 3 : 1.7, 0, 7); x.fill();
+      }
     }
+    function tick(now) { shift += Math.min(now - last, 50) * .012; last = now; draw(); requestAnimationFrame(tick); }
     addEventListener('resize', size); size();
     if (!still) requestAnimationFrame(tick);
   })();
